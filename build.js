@@ -3,7 +3,15 @@ const fs=require('fs'),TP=require('./calc.js').TP,SITE='https://tablesizer.com/'
 const ft=i=>{const f=Math.floor(i/12),r=i%12;return f+' ft'+(r?' '+r+' in':'')};
 const SRC={pd:'<a href="https://www.custom-conference-tables.com/about-tables/size-seating-guide/number-of-seats/">Paul Downs seating guide</a>',ofw:'<a href="https://ofwgo.com/choosing-the-right-size-conference-table/">OFW sizing guide</a>',os:'<a href="https://www.officesimpli.com/pages/conference-table-size-calculator">OfficeSimpli</a>'};
 const NAV=[['./','Planner'],['conference-table-dimensions.html','Dimensions'],['conference-table-size-chart.html','Size Chart'],['boardroom-table-sizes.html','Boardroom'],['makers.html','Makers'],['reception-desk-dimensions.html','Reception'],['conference-room-layout-guide.html','Layout Guide']];
-function page(file,title,desc,body,extra=''){const url=SITE+(file==='index.html'?'':file);
+// Article + Organization schema for guide pages (adds machine-readable dateModified, publisher, sameAs).
+const ORG={"@type":"Organization","@id":SITE+"#org",name:"TableSizer",url:SITE,logo:{"@type":"ImageObject",url:SITE+"img/tablesizer-logo.png"},sameAs:["https://github.com/Wilsjac1/tablesizer"],parentOrganization:{"@type":"Organization",name:"Fargo Woodworks",url:"https://fargowoodworks.com/"}};
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function articleLd(file,url,title,desc,body){if(file==='404.html'||file==='credits.html'||!body.includes('class="article"'))return '';
+const h1=(body.match(/<h1>([^<]*)<\/h1>/)||[])[1];const m=body.match(/Last updated ([A-Za-z]+) (\d{1,2}), (\d{4})/);if(!h1||!m)return '';
+const d=m[3]+'-'+String(MONTHS.indexOf(m[1])+1).padStart(2,'0')+'-'+m[2].padStart(2,'0');const img=(body.match(/<img src="img\/([^"]+)"/)||[])[1];
+const a={"@context":"https://schema.org","@type":"Article",headline:h1,description:desc,url,mainEntityOfPage:url,dateModified:d,inLanguage:"en-US",author:{"@type":"Organization",name:"TableSizer",url:SITE},publisher:ORG};if(img)a.image=SITE+'img/'+img;
+return '<script type="application/ld+json">'+JSON.stringify(a)+'<\/script>';}
+function page(file,title,desc,body,extra=''){const url=SITE+(file==='index.html'?'':file);extra=(extra||'')+articleLd(file,url,title,desc,body);body=body.replace(/({"@type":"ListItem","position":2,"name":"[^"]*")}/,(x,p)=>p+',"item":"'+url+'"}');
 const nav=NAV.map(([h,t])=>`<a href="${h}"${(h==='./'?'index.html':h)===file?' aria-current="page"':''}>${t}</a>`).join('');
 return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
