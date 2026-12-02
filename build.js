@@ -219,7 +219,11 @@ fs.writeFileSync('boat-shaped-conference-table.html',page('boat-shaped-conferenc
 fs.writeFileSync('404.html',page('404.html','Page Not Found | TableSizer','The page you requested could not be found.',`<article class="article"><span class="label">404</span><h1>That page has moved.</h1><p class="lede">The size you need is still here.</p><p><a class="btn" href="./#planner">Open the planner</a> &nbsp; <a class="tlink" href="conference-table-size-chart.html">Size chart</a></p></article>`,'<meta name="robots" content="noindex">').replace(/<link rel="canonical"[^>]*>/,''));
 console.log('built');
 
-// Sitemap: content pages only (no credits/404), lastmod = build date.
+// Sitemap: content pages only (no credits/404). lastmod per page = its visible "Last updated" date;
+// pages without one (home, makers) use the file's last git commit date; build date only as a last resort.
 const SITEMAP_PAGES=['','conference-table-dimensions.html','conference-table-size-chart.html','boardroom-table-sizes.html','conference-table-for-12-people.html','round-conference-table-sizes.html','u-shaped-conference-room-layout.html','conference-table-height-clearance.html','boat-shaped-conference-table.html','reception-desk-dimensions.html','conference-room-layout-guide.html','makers.html'];
-const lastmod=new Date().toISOString().slice(0,10);
-fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+SITEMAP_PAGES.map(u=>'<url><loc>'+SITE+u+'</loc><lastmod>'+lastmod+'</lastmod></url>').join('\n')+'\n</urlset>\n');
+const lastmodFor=u=>{const f=u||'index.html';const h=fs.existsSync(f)?fs.readFileSync(f,'utf8'):'';const m=h.match(/Last updated ([A-Za-z]+) (\d{1,2}), (\d{4})/);
+if(m&&MONTHS.includes(m[1]))return m[3]+'-'+String(MONTHS.indexOf(m[1])+1).padStart(2,'0')+'-'+m[2].padStart(2,'0');
+try{const g=require('child_process').execSync('git log -1 --format=%cs -- '+JSON.stringify(f),{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();if(/^\d{4}-\d\d-\d\d$/.test(g))return g}catch(e){}
+return new Date().toISOString().slice(0,10)};
+fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+SITEMAP_PAGES.map(u=>'<url><loc>'+SITE+u+'</loc><lastmod>'+lastmodFor(u)+'</lastmod></url>').join('\n')+'\n</urlset>\n');
