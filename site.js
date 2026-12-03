@@ -30,7 +30,7 @@ window.TABLESIZER_ANALYTICS = { provider: 'goatcounter', goatCounterCode: 'table
   var LOOPS_LIST_ID = 'cmvd1ree84j3i0jvtad881iqp';
   var LOOPS_SIZE_CHART_LIST_ID = 'cmvecnjcxy14j0jx75stg0p3o';
   var LOOPS_SUCCESS = 'You are in. Watch for The Conference Room Brief in your inbox.';
-  var LOOPS_ERROR = 'Something went wrong and your signup was not completed. Your email address is still above — please try again.';
+  var LOOPS_ERROR = 'Something went wrong and your signup was not completed. Your email address is still above. Please try again.';
   function loopsBody(email, mailingLists) {
     var body = new URLSearchParams();
     body.set('email', String(email || '').trim());
@@ -79,8 +79,8 @@ window.TABLESIZER_ANALYTICS = { provider: 'goatcounter', goatCounterCode: 'table
       return res.text().then(function (text) {
         var data = null;
         try { data = JSON.parse(text); } catch (ignore) {}
-        if (res.status === 429) throw new Error('Too many signups right now — please try again in a little while.');
-        if (!res.ok || (data && data.success === false)) throw new Error(data && data.message ? String(data.message) : 'Something went wrong — please try again.');
+        if (res.status === 429) throw new Error('Too many signups right now. Please try again in a little while.');
+        if (!res.ok || (data && data.success === false)) throw new Error(data && data.message ? String(data.message) : 'Something went wrong. Please try again.');
         return data;
       });
     });
@@ -124,7 +124,7 @@ window.TABLESIZER_ANALYTICS = { provider: 'goatcounter', goatCounterCode: 'table
         return res.text().then(function (text) {
           var data = null;
           try { data = JSON.parse(text); } catch (ignore) {}
-          if (res.status === 429) { fail('Too many signups right now. Your email address is still above — please try again in a little while.'); return; }
+          if (res.status === 429) { fail('Too many signups right now. Your email address is still above. Please try again in a little while.'); return; }
           if (!res.ok || (data && data.success === false)) { fail(data && data.message ? String(data.message) : LOOPS_ERROR); return; }
           done();
         });
@@ -132,7 +132,7 @@ window.TABLESIZER_ANALYTICS = { provider: 'goatcounter', goatCounterCode: 'table
     });
   });
   // Save-my-chart forms (inline card + exit pop share this handler via .save-form).
-  var PLAN_ERROR = 'Something went wrong and your size chart was not sent. Your details are still here — please try again.';
+  var PLAN_ERROR = 'Something went wrong and your size chart was not sent. Your details are still here. Please try again.';
   document.querySelectorAll('form.save-form').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       window.tsTrack('plan_email_click', {});
