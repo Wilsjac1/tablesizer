@@ -31,4 +31,9 @@ const GUIDE = {
   'boat-shaped-conference-table.html': svg(268, '<rect class="gh" x="24" y="62" width="220" height="54"/>' + boat(24, 50, 220, 78, 54) + '<path class="cut" d="M134 51V127M24 63V115M244 63V115"/>'),
   'conference-room-layout-guide.html': svg(330, '<path class="ln" d="M250 196H45V24H285V196H282"/><path class="ln" d="M250 196V164A32 32 0 0 1 282 196"/><path class="wl" d="M52 82V138"/>' + set(103, 86, 130, 48, 4)),
 };
-module.exports = { METHOD, GUIDE };
+/** The big drawing beside the guide list: a 20 by 13 ft room with a 10 ft table, every gap marked. */
+const LAYOUT = `<svg class="art big" viewBox="-44 -44 330 252" role="img" aria-label="Floor plan of a 20 by 13 foot meeting room with a 10 foot table, 54 inches behind the chairs and 60 inches at each end">`
+  + '<path class="wl" d="M196 159H-3V-3H243V159H235"/><path class="ln" d="M197 157V121A36 36 0 0 1 233 157"/><path class="fl" d="M48 -5H98V-1H48ZM142 -5H192V-1H142Z"/><path class="ln" d="M3 48V108"/>'
+  + '<rect class="gh" x="24" y="18" width="192" height="120" rx="20"/>' + set(60, 54, 120, 48, 4)
+  + h(0, 240, -24, '20′') + v(-24, 0, 156, '13′') + v(150, 105, 156, '54″') + h(183, 240, 78, '60″') + h(60, 180, 78, '') + '<text class="on" x="120" y="78" dy=".35em">10′</text><text x="120" y="190">Dashed line: the way around the table</text></svg>';
+module.exports = { METHOD, GUIDE, LAYOUT };
