@@ -39,18 +39,18 @@ function draw(r){var u=r.usable,RL=u.RL,RW=u.RW,c=u.c,t=r.fits?r.table:r.max,pad
  if(!t)return '<svg viewBox="0 0 '+(RL+2*pad)+' '+(RW+2*pad)+'"><rect x="'+pad+'" y="'+pad+'" width="'+RL+'" height="'+RW+'" fill="none" stroke="currentColor" stroke-width="4"/></svg>';
  var f=TP.footprint(r.shape,t),tx=pad+c+(u.x-f.x)/2,ty=pad+c+(u.y-f.y)/2,h='';
  h+='<svg viewBox="0 0 '+(RL+2*pad)+' '+(RW+2*pad)+'" style="font-size:'+Math.max(9,(RL+80)/70).toFixed(1)+'px" role="img" aria-label="To-scale top-down plan: '+TP.LABEL[r.shape]+' table '+fmt(t.L)+' by '+fmt(t.W)+' in a '+fmt(RL)+' by '+fmt(RW)+' room, '+TP.chairs(r.shape,t,S.s).length+' chairs">';
- h+='<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line y2="7" stroke="#222" stroke-opacity=".12" stroke-width="1"/></pattern></defs>';
+ h+='<defs><pattern id="wood" patternUnits="userSpaceOnUse" x="0" y="-20" width="430" height="240"><image href="img/walnut.webp" width="430" height="240" preserveAspectRatio="none"/></pattern><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line y2="7" stroke="currentColor" stroke-opacity=".28" stroke-width="1"/></pattern></defs>';
  h+='<rect x="'+pad+'" y="'+pad+'" width="'+RL+'" height="'+RW+'" fill="url(#hatch)"/>';
- h+='<rect x="'+(pad+c)+'" y="'+(pad+c)+'" width="'+u.x+'" height="'+u.y+'" fill="#fff" stroke="#222" stroke-width=".75" stroke-dasharray="4 5"/>';
- h+='<rect x="'+pad+'" y="'+pad+'" width="'+RL+'" height="'+RW+'" fill="none" stroke="#222" stroke-width="3"/><rect x="'+(pad+2.5)+'" y="'+(pad+2.5)+'" width="'+(RL-5)+'" height="'+(RW-5)+'" fill="none" stroke="#222" stroke-width=".6"/>';
- if(u.wall){var wx=pad+RL-u.wall;h+='<rect x="'+wx+'" y="'+(pad+RW*.3)+'" width="'+u.wall+'" height="'+RW*.4+'" fill="#fff" stroke="#222" stroke-width=".8"/><line x1="'+(pad+RL-3)+'" x2="'+(pad+RL-3)+'" y1="'+(pad+RW*.32)+'" y2="'+(pad+RW*.68)+'" stroke="#222" stroke-width="3"/><text x="'+(wx-6)+'" y="'+(pad+RW*.3-6)+'" text-anchor="end">Credenza + display</text>'}
- h+='<g transform="translate('+tx+' '+ty+')"><g fill="#b48a63" stroke="#6e4a2c" stroke-width="1">'+tableSVG(r.shape,t)+'</g>';
- h+='<g fill="#fff" stroke="#222" stroke-width=".8">'+TP.chairs(r.shape,t,S.s).map(chairSVG).join('')+'</g>';
+ h+='<rect x="'+(pad+c)+'" y="'+(pad+c)+'" width="'+u.x+'" height="'+u.y+'" class="floor" stroke="currentColor" stroke-width=".9" stroke-dasharray="4 5"/>';
+ h+='<rect x="'+pad+'" y="'+pad+'" width="'+RL+'" height="'+RW+'" fill="none" stroke="currentColor" stroke-width="3"/><rect x="'+(pad+2.5)+'" y="'+(pad+2.5)+'" width="'+(RL-5)+'" height="'+(RW-5)+'" fill="none" stroke="currentColor" stroke-width=".6"/>';
+ if(u.wall){var wx=pad+RL-u.wall;h+='<rect x="'+wx+'" y="'+(pad+RW*.3)+'" width="'+u.wall+'" height="'+RW*.4+'" class="floor" stroke="currentColor" stroke-width=".8"/><line x1="'+(pad+RL-3)+'" x2="'+(pad+RL-3)+'" y1="'+(pad+RW*.32)+'" y2="'+(pad+RW*.68)+'" stroke="currentColor" stroke-width="3"/><text x="'+(wx-6)+'" y="'+(pad+RW*.3-6)+'" text-anchor="end">Credenza + display</text>'}
+ h+='<g transform="translate('+tx+' '+ty+')"><g fill="url(#wood)" stroke="#2a1408" stroke-width="1">'+tableSVG(r.shape,t)+'</g>';
+ h+='<g class="seat" stroke="currentColor" stroke-width=".8">'+TP.chairs(r.shape,t,S.s).map(chairSVG).join('')+'</g>';
  var lx=r.shape==='round'?t.L/2:r.shape==='u'||r.shape==='v'?f.x/2:t.L/2,ly=f.y/2;
- h+='<text x="'+lx+'" y="'+(ly+4)+'" text-anchor="middle" style="fill:#fff;letter-spacing:.16em">'+(r.shape==='round'?'⌀ '+fmt(t.L):r.shape==='v'?'2 × '+fmt(t.L)+' legs':fmt(t.L)+' × '+fmt(t.W))+'</text></g>';
+ h+='<text x="'+lx+'" y="'+(ly+4)+'" text-anchor="middle" class="ontable">'+(r.shape==='round'?'⌀ '+fmt(t.L):r.shape==='v'?'2 × '+fmt(t.L)+' legs':fmt(t.L)+' × '+fmt(t.W))+'</text></g>';
  // dims
- var y0=pad-18,x0=pad-18;h+='<g stroke="#222" stroke-width=".7"><line x1="'+pad+'" x2="'+(pad+RL)+'" y1="'+y0+'" y2="'+y0+'"/><line x1="'+pad+'" x2="'+pad+'" y1="'+(y0-5)+'" y2="'+(y0+5)+'"/><line x1="'+(pad+RL)+'" x2="'+(pad+RL)+'" y1="'+(y0-5)+'" y2="'+(y0+5)+'"/><line x1="'+x0+'" x2="'+x0+'" y1="'+pad+'" y2="'+(pad+RW)+'"/><line x1="'+(x0-5)+'" x2="'+(x0+5)+'" y1="'+pad+'" y2="'+pad+'"/><line x1="'+(x0-5)+'" x2="'+(x0+5)+'" y1="'+(pad+RW)+'" y2="'+(pad+RW)+'"/></g>';
- h+='<text x="'+(pad+RL/2)+'" y="'+(pad-24)+'" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:6px">'+fmt(RL)+'</text><text transform="translate('+(pad-24)+' '+(pad+RW/2)+') rotate(-90)" text-anchor="middle">'+fmt(RW)+'</text>';
+ var y0=pad-18,x0=pad-18;h+='<g stroke="currentColor" stroke-width=".7"><line x1="'+pad+'" x2="'+(pad+RL)+'" y1="'+y0+'" y2="'+y0+'"/><line x1="'+pad+'" x2="'+pad+'" y1="'+(y0-5)+'" y2="'+(y0+5)+'"/><line x1="'+(pad+RL)+'" x2="'+(pad+RL)+'" y1="'+(y0-5)+'" y2="'+(y0+5)+'"/><line x1="'+x0+'" x2="'+x0+'" y1="'+pad+'" y2="'+(pad+RW)+'"/><line x1="'+(x0-5)+'" x2="'+(x0+5)+'" y1="'+pad+'" y2="'+pad+'"/><line x1="'+(x0-5)+'" x2="'+(x0+5)+'" y1="'+(pad+RW)+'" y2="'+(pad+RW)+'"/></g>';
+ h+='<text x="'+(pad+RL/2)+'" y="'+(pad-24)+'" text-anchor="middle" class="halo">'+fmt(RL)+'</text><text transform="translate('+(pad-24)+' '+(pad+RW/2)+') rotate(-90)" text-anchor="middle">'+fmt(RW)+'</text>';
  h+='<text x="'+(pad+8)+'" y="'+(pad+RW-8)+'">'+fmt(c)+' clearance zone</text></svg>';return h}
 var shapeName=function(sh){return TP.LABEL[sh]};
 function go(){segs.forEach(function(f){f()});
