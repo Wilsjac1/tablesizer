@@ -6,7 +6,7 @@ const pics = {}, INK = '#2b2a27';
 /** The wood photo for a finish, once it has loaded. */
 export function wood(name, ready) {
   if (!['walnut', 'oak', 'smoked', 'black'].includes(name)) return null;
-  if (!pics[name]) { const i = pics[name] = new Image(); i.onload = () => { const t = i.tile = document.createElement('canvas'); t.width = 2048; t.height = 1024; const x = t.getContext('2d'); for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { x.setTransform(a, 0, 0, b, a < 0 ? 2048 : 0, b < 0 ? 1024 : 0); x.drawImage(i, 0, 0, 1024, 512); } x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = 'rgb(255 255 255/.1)'; x.fillRect(0, 0, 2048, 1024); i.ok = true; ready && ready(); }; i.src = `img/tex/${name}.webp`; }
+  if (!pics[name]) { const i = pics[name] = new Image(); i.onload = () => { const t = i.tile = document.createElement('canvas'); t.width = 2048; t.height = 1024; const x = t.getContext('2d'); for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { x.setTransform(a, 0, 0, b, a < 0 ? 2048 : 0, b < 0 ? 1024 : 0); x.drawImage(i, 0, 0, 1024, 512); } x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = 'rgb(' + { walnut: '139 108 85', oak: '205 186 156', smoked: '88 74 63', black: '58 56 53' }[name] + '/.62)'; x.fillRect(0, 0, 2048, 1024); i.ok = true; ready && ready(); }; i.src = `img/tex/${name}.webp`; }
   return pics[name].ok ? pics[name].tile : null;
 }
 const mix = (a, b, k) => { const h = (c, i) => parseInt(c.slice(i, i + 2), 16); return '#' + [1, 3, 5].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * k).toString(16).padStart(2, '0')).join(''); };
@@ -25,6 +25,7 @@ export function drawPlan(c, A, p, k, color, ready) {
   of('SCREEN').forEach((l) => put(l.pts, INK, INK, .6));
   of('CHAIRS').forEach((l) => put(l.pts, color ? (l.part === 'seat' ? mix(cloth, '#ffffff', .22) : cloth) : '#ffffff', INK, .9));
   of('TABLE').forEach((l) => put(l.pts, grain(), INK, 1.5));
+  if (S.sh !== 'u' && S.sh !== 'v') { const [x, y] = p(...R.at), dark = color && ['walnut', 'smoked', 'black'].includes(S.top), z = Math.max(10, Math.min(18, k * 6)); c.fillStyle = dark ? '#ffffff' : INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `500 ${z}px Geist, Arial, sans-serif`; c.fillText(A.size(R.t, S.sh), x, y - z * .62); c.font = `400 ${z * .86}px Geist, Arial, sans-serif`; c.fillText(`${R.seats} seats`, x, y + z * .7); }
   of('PLANT').forEach((l) => put(l.pts, l.closed && color ? (l.part === 'pot' ? '#e4dfd4' : '#c5cbb8') : l.closed ? '#ffffff' : null, INK, l.closed ? .8 : .5, l.closed));
   of('WALLS').forEach((l) => put(l.pts, INK, INK, .6));
   of('WINDOWS').forEach((l) => { const [a, b, d, e] = l.pts; put(rect(a[0], -Z - 6, b[0], -Z), color ? '#f7f5f0' : '#ffffff', INK, 1); put(l.pts, null, INK, .7); void d; void e; });

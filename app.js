@@ -2,7 +2,7 @@
 (function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))},D=document;
 var CHAIR=26; // inches from the table edge to the back of an occupied chair
-var S={l:240,w:168,n:10,s:36,c:48,sh:'rectangle',wall:false,u:'imp',tl:0,tw:0,ox:0,oy:0,door:'2.-94.1',win:true,scr:true,rug:true,plant:true,top:'walnut',base:'black',chair:'cream',floor:'oak',paint:'white',name:''};
+var S={l:252,w:168,n:10,s:36,c:48,sh:'rectangle',wall:false,u:'imp',tl:0,tw:0,ox:0,oy:0,door:'2.-94.1',win:true,scr:true,rug:true,plant:true,top:'walnut',base:'black',chair:'cream',floor:'oak',paint:'white',name:''};
 var START=JSON.parse(JSON.stringify(S)),NUM=['l','w','n','s','c','tl','tw','ox','oy'],YES=['wall','win','scr','rug','plant'],TXT=['door','top','base','chair','floor','paint'];
 function read(search){var q=new URLSearchParams(search),o=JSON.parse(JSON.stringify(START));
  NUM.forEach(function(k){if(q.has(k)&&q.get(k)!==''&&!isNaN(+q.get(k)))o[k]=+q.get(k)});YES.forEach(function(k){if(q.has(k))o[k]=q.get(k)==='1'});
@@ -57,8 +57,8 @@ function go(live){R=api.R=solve(S);var t=R.t;
  $$('[data-set]').forEach(function(b){var k=b.getAttribute('data-set'),v=b.getAttribute('data-v');b.setAttribute('aria-pressed',String(v===null?(k==='door'?!!R.door:!!S[k]):v===String(S[k])))});
  $$('[data-name]').forEach(function(e){var b=$('.sw [data-set='+e.getAttribute('data-name')+'][data-v="'+S[e.getAttribute('data-name')]+'"]');e.textContent=b?b.getAttribute('title'):''});var tw=$('#twField');if(tw)tw.hidden=S.sh==='round'||S.sh==='v';text('#tlLabel',S.sh==='round'?'Diameter':S.sh==='v'?'Each run':'Table length');
  text('#rTable',size(t,S.sh));text('#rSeats',String(R.seats));text('#rClear',fmt(Math.max(0,R.low)));text('#rBehind',fmt(Math.round(R.pass)));
- text('#rPass',R.low>=S.c-.6?(R.pass>=35.5?'Room for a wheelchair behind seated guests':R.pass>=17.5?'Room to walk behind seated guests':'Chairs pull out, tight to pass'):R.low>=30?'Tight':'Blocked');
- var st=$('#rState');if(st)st.setAttribute('data-ok',R.low>=S.c-.6?'yes':R.low>=30?'tight':'no');
+ text('#rPass',R.low>=S.c-.6?(R.pass>=35.5?'Room for a wheelchair behind seated guests':R.pass>=23.5?'Room to walk behind seated guests':'A squeeze behind seated guests'):R.low>=30?'Tight':'Blocked');
+ var st=$('#rState');if(st)st.setAttribute('data-ok',R.low>=S.c-.6?(R.pass>=23.5?'yes':'close'):R.low>=30?'tight':'no');
  var nb=$('#notes');if(nb){var note=R.notes[0];nb.hidden=!note;if(note){text('#noteText',note.text);var fx=$('#noteFix');fx.hidden=!note.fix;fx.textContent=note.fix||''}}
  var un=$('#undo'),re=$('#redo');if(un)un.disabled=!past.length;if(re)re.disabled=!next.length;
  var qs=write(S);if(!live)try{history.replaceState(null,'','?'+qs+(location.hash||''))}catch(e){}

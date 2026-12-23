@@ -6,7 +6,7 @@ export const WALL = 108, THICK = 6, CUT = 3;
 export const FINISH = {
   top: { walnut: ['Walnut', '#6d4e3b'], oak: ['White oak', '#c4a784'], smoked: ['Smoked oak', '#46382e'], black: ['Black oak', '#2b2927'], stone: ['Honed stone', '#d8d4cb'] },
   base: { black: ['Black steel', '#222120'], bronze: ['Dark bronze', '#574536'], match: ['Same wood', '#8a6a52'] },
-  chair: { cream: ['Cream boucle', '#e6dfd2'], olive: ['Olive wool', '#666a52'], saddle: ['Saddle leather', '#7a5a45'], charcoal: ['Charcoal wool', '#3b3a39'], blue: ['Slate wool', '#5b6670'] },
+  chair: { cream: ['Cream boucle', '#e6dfd2'], olive: ['Olive wool', '#666a52'], saddle: ['Saddle leather', '#694b39'], charcoal: ['Charcoal wool', '#3b3a39'], blue: ['Slate wool', '#5b6670'] },
   floor: { oak: ['Oak plank', '#c2aa8a'], dark: ['Dark plank', '#6f5a48'], concrete: ['Concrete', '#aaa7a1'], carpet: ['Wool carpet', '#a69f94'] },
   wall: { white: ['Gallery white', '#eeebe5'], clay: ['Limewash', '#cfc1ae'], olive: ['Deep olive', '#585d49'], ink: ['Soft black', '#393836'] },
 };
@@ -52,7 +52,7 @@ export function tableShape(sh, t) {
 }
 /** Bases sized to the top. A solid panel, an open steel frame or a drum. */
 function baseParts(sh, t, wood) {
-  const H = 28.4, L = t.L, W = t.W, out = [];
+  const H = 27.75, L = t.L, W = t.W, out = [];
   if (sh === 'round') { const r = Math.max(9, L * .2), fl = []; for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2; fl.push(cyl(r * .085, r * .085, H - 1.2, Math.cos(a) * r, 1.2, Math.sin(a) * r, 10)); } fl.push(cyl(r, r, H, 0, 0, 0, 64), cyl(r * 1.16, r * 1.16, 1.2, 0, 0, 0, 72)); return [merge(fl)]; }
   if (sh === 'u' || sh === 'v') { const legs = [], bar = (x, z, a) => { const g = box(2, H, 18); g.rotateY(a); g.translate(x, 0, z); legs.push(g); };
     if (sh === 'u') { const x = L / 2, z = W / 2 - 12, n = Math.max(1, Math.round((L - 24) / 66)); for (let i = 0; i <= n; i++) { const p = -x + 24 + i * (L - 30) / n; bar(p, z, 0); bar(p, -z, 0); } const m = Math.max(1, Math.round((W - 48) / 66)); for (let i = 0; i <= m; i++) bar(-x + 12, -z + 14 + i * (W - 52) / m, Math.PI / 2); }
@@ -75,8 +75,8 @@ function chairParts() {
   shell.computeVertexNormals();
   const seat = slab(rounded(19.6, 20, 4.4), 3.5, 1.25, 6, 14); seat.translate(0, 15.6, 1.2);
   const ring = rounded(19.8, 20.2, 4.5).getSpacedPoints(80).map((q) => new T.Vector3(q.x, 17.5, q.y + 1.2)), welt = new T.TubeGeometry(new T.CatmullRomCurve3(ring.slice(0, -1), true), 120, .17, 6, true);
-  const legs = [cyl(1.15, 1.15, 11, 0, 3.4, 0, 24), cyl(1.9, 1.6, 2.4, 0, 1.9, 0, 24), box(15, .9, 15, 0, 14.6, 1)];
-  for (let i = 0; i < 4; i++) { const g = new T.CylinderGeometry(.62, 1.05, 11.4, 14); g.rotateX(Math.PI / 2 + .07); g.scale(1, .78, 1); g.translate(0, 2.35, 5.9); g.rotateY(Math.PI / 4 + i * Math.PI / 2); const f = cyl(.95, 1.05, 1.9, 0, 0, 11.4, 16); f.rotateY(Math.PI / 4 + i * Math.PI / 2); legs.push(g, f); }
+  const legs = [cyl(1.5, 1.5, 11, 0, 3.4, 0, 24), cyl(2.7, 2.1, 2.6, 0, 1.9, 0, 24), cyl(3.4, 2.2, 1.6, 0, 13, 0, 24), box(15, .9, 15, 0, 14.6, 1)];
+  for (let i = 0; i < 4; i++) { const g = new T.CylinderGeometry(.85, 1.4, 11.4, 14); g.rotateX(Math.PI / 2 + .07); g.scale(1, .78, 1); g.translate(0, 2.35, 5.9); g.rotateY(Math.PI / 4 + i * Math.PI / 2); const f = cyl(1.15, 1.3, 1.9, 0, 0, 11.4, 16); f.rotateY(Math.PI / 4 + i * Math.PI / 2); legs.push(g, f); }
   return { cloth: merge([shell, seat, welt]), legs: merge(legs) };
 }
 /** A small olive tree: three thin stems and a few hundred narrow leaves. */
@@ -103,7 +103,7 @@ export class Model {
     panel(-6, 5, -5, 7, 5, 7); panel(6, 6, 3, 5, 4, 3); panel(0, 9, 0, 6, 6, 4); const pm = new T.PMREMGenerator(gl); sc.environment = pm.fromScene(env, .03).texture; sc.environmentIntensity = .3;
     this.loader = new T.TextureLoader(); this.pics = {};
     const std = (o) => new T.MeshStandardMaterial({ roughness: .8, ...o });
-    this.mat = { top: std({ roughness: .6, envMapIntensity: .55 }), base: std({ roughness: .42 }), cloth: std({ roughness: .95 }), legs: std({ color: '#393632', roughness: .38, metalness: .35 }), floor: std({ roughness: .62 }), wall: std({ color: '#eeebe5', roughness: .95 }), poche: std({ color: '#6b655b', roughness: .95 }), rug: std({ color: '#d5cfc4', roughness: 1 }), trim: std({ color: '#4a4239', roughness: .55 }), bark: std({ color: '#6f6253', roughness: .95 }), day: new T.MeshBasicMaterial({ map: this.daylight(), toneMapped: false }), bowl: std({ color: '#3a3733', roughness: .55 }), leaf: std({ color: '#66705a', roughness: .75 }), pot: std({ color: '#d9d2c6', roughness: .9 }), screen: std({ color: '#2a2927', roughness: .3, emissive: '#2c2b29', emissiveIntensity: .7 }), door: std({ color: '#6b5a4c', roughness: .5 }), glass: new T.MeshStandardMaterial({ color: '#dfe9ee', transparent: true, opacity: .14, roughness: .05 }) };
+    this.mat = { top: std({ roughness: .6, envMapIntensity: .55 }), base: std({ roughness: .42 }), cloth: std({ roughness: .95 }), legs: std({ color: '#393632', roughness: .38, metalness: .35 }), floor: std({ roughness: .62 }), wall: std({ color: '#eeebe5', roughness: .95 }), poche: std({ color: '#6b655b', roughness: .95 }), rug: std({ color: '#d5cfc4', roughness: 1 }), trim: std({ color: '#4a4239', roughness: .55 }), bark: std({ color: '#6f6253', roughness: .95 }), day: new T.MeshBasicMaterial({ map: this.daylight(), toneMapped: false }), leaf: std({ color: '#66705a', roughness: .75 }), pot: std({ color: '#d9d2c6', roughness: .9 }), screen: std({ color: '#2a2927', roughness: .3, emissive: '#2c2b29', emissiveIntensity: .7 }), door: std({ color: '#6b5a4c', roughness: .5 }), glass: new T.MeshStandardMaterial({ color: '#dfe9ee', transparent: true, opacity: .14, roughness: .05 }) };
     const cloth = this.weave(); this.mat.cloth.bumpMap = cloth; this.mat.cloth.bumpScale = .8; this.mat.rug.bumpMap = cloth; this.mat.rug.bumpScale = 2.4;
     this.ground = new T.Mesh(new T.PlaneGeometry(6000, 6000), new T.ShadowMaterial({ opacity: .11, color: '#4a3d30' })); this.ground.rotation.x = -Math.PI / 2; this.ground.position.y = -5.2; this.ground.receiveShadow = true; sc.add(this.ground);
     this.room = new T.Group(); this.table = new T.Group(); sc.add(this.room, this.table);
@@ -174,11 +174,10 @@ export class Model {
   /** Table and chairs. t = {L,W}, at = [x,z] of the middle, chairs = [{x,y,a}] measured from the middle. */
   buildTable(sh, t, at, chairs, base, rug, turn) {
     const g = this.table; this.clear(g); const spin = (o) => { if (turn) o.rotation.y = Math.PI; return o; }; g.position.set(at[0], 0, at[1]); const m = this.mat, key = `${sh}`;
-    const T0 = 1.6; tableShape(sh, t).forEach((s) => { const k = slab(s, T0, .28, 3, 64); k.translate(0, 28.4, 0); spin(this.mesh(grain(k), m.top, g)); });
+    const T0 = 2.25; tableShape(sh, t).forEach((s) => { const k = slab(s, T0, .28, 3, 64); k.translate(0, 27.75, 0); spin(this.mesh(grain(k), m.top, g)); });
     baseParts(sh, t, base === 'match').forEach((b) => spin(this.mesh(base === 'match' ? grain(b, true) : b, m.base, g)));
     const n = chairs.length; [['cloth', this.chairGeo.cloth, m.cloth], ['legs', this.chairGeo.legs, m.legs]].forEach(([, geo, mt]) => { const im = new T.InstancedMesh(geo, mt, n), M = new T.Matrix4(), Q = new T.Quaternion(), up = new T.Vector3(0, 1, 0); im.castShadow = im.receiveShadow = true; im.userData.keep = true; chairs.forEach((c, i) => { M.compose(new T.Vector3(c.x, 0, c.y), Q.setFromAxisAngle(up, -c.a * rad), new T.Vector3(1, 1, 1)); im.setMatrixAt(i, M); }); im.frustumCulled = false; g.add(im); });
     if (rug) { const r = slab(rounded(rug[0], rug[1], 1), .7, .25, 2, 4); this.mesh(r, m.rug, g); }
-    if (sh !== 'u' && sh !== 'v') { const b = new T.LatheGeometry([[0, .5], [3.2, .5], [5.4, 1.4], [7.2, 3.1], [7.6, 3.1], [5.8, 1], [3.4, 0], [0, 0]].map(([a, q]) => new T.Vector2(a, q)), 56); b.translate(0, 30.05, 0); this.mesh(b, m.bowl, g); }
     this.touch();
   }
   /** Frame the room. pad = pixels kept clear for the controls: [top, right, bottom, left]. */
