@@ -1,14 +1,21 @@
-# TableSizer design notes (rev. 3, Dec 23 2026): the blueprint you can edit
+# TableSizer design notes (rev. 4, Dec 23 2026): a scale model you can edit
 
-- **Idea:** the planner is the page. Cobalt field, white line work, and one real walnut top drawn to scale. Results are the biggest type on the screen.
-- **Type:** Schibsted Grotesk only (400 to 700), sentence case. No small tracked capitals, no labels sitting above headings.
-- **Color:** cobalt #1a45d6, deep navy #0c1b52 for text and the footer, pale blue #e8eefe for one band, white everywhere else.
-- **Layout:** full-width bands, no boxed cards. "Every table, at the same scale" on the home page is drawn from real sizes (`WALL` in build.js).
-- **Phone:** the drawing and the numbers come first, then the controls.
-- Rev. 2 (stone background, Cormorant Garamond, tracked capitals) is replaced. Its notes are in git history.
+- **Who it is for:** interior designers and architects. The test for any change: would a designer put this on screen in front of a client?
+- **Idea:** the room is the interface. A 3D scale model fills the screen, with small controls floating over it. No marketing headline, no pop-up, no sign-up before use.
+- **Works like a drawing tool:** drag walls, table edges, the table and the door. Dimension lines can be typed into. One tap goes to a flat floor plan, in color or plain line, with the table size written on it. Present hides every control for a client screen. Undo, saved layouts, and a scaled PDF sheet, PNG and DXF.
+- **Starting room:** 21' x 14', so the first thing people see really works. Verdicts stay honest: under 24" behind a seated guest is "a squeeze".
+- **Color:** gallery white #e6e3dc and #f5f4f0, ink #252522, a quiet olive for "it works", brick red for "it does not". Color comes from the wood, wool and floor. **No blue and no orange anywhere.** The owner rejected a blue version and three recolors of the old layout.
+- **Type:** Geist, 400 and 500. Sentence case.
+- **Phone:** the model, then the numbers, then the controls.
+
+## Files
+
+- `calc.js` sizing rules. `app.js` the planner's state, checks, controls and links. `model3d.js` the 3D room (three.js is in `vendor/`, no outside server). `plan.js` the flat floor plan. `studio.js` dragging, dimension lines, exports. `sheets.js` the PDF, DXF and flat drawing.
+- `guides.js` page text, `sizes.js` the other calculators, `build.js` page layout.
 
 ## For any agent or bot editing this site
 
 - Edit `guides.js`, `sizes.js`, `build.js` or `style.css`, never the built HTML. Then run `node build.js && node test.js`.
-- Pull `main` first. Copies from before Dec 23 2026 hold the old design and must not be pushed back.
+- Do not restyle the planner or add banners, badges or pop-ups to it.
+- Pull `main` first. Copies from before Dec 24 2026 hold an old design and must not be pushed back.
 - One owner: the weekly guide sites agent runs this site from the Production OS playbook `guide-sites`.
