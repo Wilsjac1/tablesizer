@@ -56,8 +56,8 @@ function go(live){R=api.R=solve(S);var t=R.t;
  val('#rl',fmt(S.l));val('#rw',fmt(S.w));val('#tl',fmt(t.L));val('#tw',fmt(t.W));val('#planName',S.name);text('#seatsN',String(S.tl||!S.n?R.seats:S.n));
  $$('[data-set]').forEach(function(b){var k=b.getAttribute('data-set'),v=b.getAttribute('data-v');b.setAttribute('aria-pressed',String(v===null?(k==='door'?!!R.door:!!S[k]):v===String(S[k])))});
  $$('[data-name]').forEach(function(e){var b=$('.sw [data-set='+e.getAttribute('data-name')+'][data-v="'+S[e.getAttribute('data-name')]+'"]');e.textContent=b?b.getAttribute('title'):''});var tw=$('#twField');if(tw)tw.hidden=S.sh==='round'||S.sh==='v';text('#tlLabel',S.sh==='round'?'Diameter':S.sh==='v'?'Each run':'Table length');
- text('#rTable',size(t,S.sh));text('#rSeats',String(R.seats));text('#rClear',fmt(Math.max(0,R.low)));
- text('#rPass',R.low>=S.c-.6?(R.pass>=35.5?'Wheelchair route behind seated guests':'Clear on every side'):R.low>=30?'Tight':'Blocked');
+ text('#rTable',size(t,S.sh));text('#rSeats',String(R.seats));text('#rClear',fmt(Math.max(0,R.low)));text('#rBehind',fmt(Math.round(R.pass)));
+ text('#rPass',R.low>=S.c-.6?(R.pass>=35.5?'Room for a wheelchair behind seated guests':R.pass>=17.5?'Room to walk behind seated guests':'Chairs pull out, tight to pass'):R.low>=30?'Tight':'Blocked');
  var st=$('#rState');if(st)st.setAttribute('data-ok',R.low>=S.c-.6?'yes':R.low>=30?'tight':'no');
  var nb=$('#notes');if(nb){var note=R.notes[0];nb.hidden=!note;if(note){text('#noteText',note.text);var fx=$('#noteFix');fx.hidden=!note.fix;fx.textContent=note.fix||''}}
  var un=$('#undo'),re=$('#redo');if(un)un.disabled=!past.length;if(re)re.disabled=!next.length;

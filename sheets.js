@@ -14,16 +14,24 @@ export function lines(A) {
     if (i === 0 && S.win) { const n = Math.max(1, Math.floor((len - 32) / 62)), step = (len - 32) / n, w = Math.min(62, step) - 10; for (let k = 0; k < n; k++) { const c = 16 + (k + .5) * step, x0 = c - w / 2; if (d && d.wall === 0 && c + w / 2 > len / 2 + d.at - 23 && x0 < len / 2 + d.at + 23) continue; add('WINDOWS', [at(x0, 1.8), at(x0 + w, 1.8), at(x0 + w, 4.2), at(x0, 4.2)]); } }
   });
   if (S.wall) { const l = Math.min(84, S.w - 56) / 2; add('CREDENZA', [[-X, -l], [-X + 20, -l], [-X + 20, l], [-X, l]]); }
-  if (S.scr) { const w = Math.min(84, S.w * .5) / 2; add('SCREEN', [[-X, -w], [-X + 2, -w], [-X + 2, w], [-X, w]]); }
+  if (S.scr) { const w = Math.min(75, S.w * .36) / 2; add('SCREEN', [[-X, -w], [-X + 2, -w], [-X + 2, w], [-X, w]]); }
   const [cx, cz] = R.at, f = R.turn ? -1 : 1; tableShape(S.sh, R.t).forEach((s) => add('TABLE', s.getPoints(48).map((p) => [cx + f * p.x, cz + f * p.y])));
-  R.chairs.forEach((c) => { const a = c.a * Math.PI / 180, put = ([x, y]) => [cx + c.x + x * Math.cos(a) - y * Math.sin(a), cz + c.y + x * Math.sin(a) + y * Math.cos(a)], back = [], inner = []; for (let k = 0; k <= 16; k++) { const t = Math.PI * k / 16; back.push([-11.5 * Math.cos(t), -1 - 11 * Math.sin(t) ** .7]); inner.push([-8.9 * Math.cos(t), -1 - 8.4 * Math.sin(t) ** .7]); } add('CHAIRS', [[-11.5, 8], ...back, [11.5, 8], [8.9, 8], ...inner.reverse(), [-8.9, 8]].map(put)); add('CHAIRS', [[-8.9, 10], [-8.9, -1], [8.9, -1], [8.9, 10]].map(put), false); });
+  if (S.plant && !(d && ((d.wall === 0 && d.at < -X + 60) || (d.wall === 3 && d.at < -Z + 60)))) { const px = -X + 17, pz = -Z + 17, ring = (r, wob) => { const q = []; for (let i = 0; i < 72; i++) { const t = i / 36 * Math.PI, k = r + wob * Math.abs(Math.sin(t * 4.5)); q.push([px + k * Math.cos(t), pz + k * Math.sin(t)]); } return q; };
+    out.push({ layer: 'PLANT', part: 'leaf', closed: true, pts: ring(12.4, 2.2) }); for (let i = 0; i < 9; i++) { const t = (i + .5) / 4.5 * Math.PI; add('PLANT', [[px + 2.6 * Math.cos(t), pz + 2.6 * Math.sin(t)], [px + 11.6 * Math.cos(t), pz + 11.6 * Math.sin(t)]], false); } }
+  R.chairs.forEach((c) => { const a = c.a * Math.PI / 180, put = ([x, y]) => [cx + c.x + x * Math.cos(a) - y * Math.sin(a), cz + c.y + x * Math.sin(a) + y * Math.cos(a)], shell = [], inner = []; for (let k = 0; k <= 24; k++) { const t = Math.PI * k / 24, q = Math.sign(Math.cos(t)) * Math.abs(Math.cos(t)) ** .66, h = Math.sin(t) ** .66; shell.push([-12.2 * q, .6 - 14 * h]); inner.push([-10.4 * q, .6 - 12 * h]); }
+    out.push({ layer: 'CHAIRS', part: 'seat', closed: true, pts: tableShape('seat', { L: 19.6, W: 20 })[0].getPoints(6).map((p) => put([p.x, p.y + 1.2])) }); out.push({ layer: 'CHAIRS', part: 'shell', closed: true, pts: [[-12.2, 5.2], ...shell, [12.2, 5.2], [10.4, 5.2], ...inner.reverse(), [-10.4, 5.2]].map(put) }); });
   return out;
 }
 const num = (v) => (+v.toFixed(3)).toString();
+/** Where a dimension can run from the table to each wall without crossing a chair. */
+export function lanes(A) {
+  const R = A.R, fx = R.f.x / 2, fz = R.f.y / 2, free = (list, want, half) => { const v = list.slice().sort((a, b) => a - b), g = []; for (let i = 1; i < v.length; i++) if (v[i] - v[i - 1] > 27) g.push((v[i] + v[i - 1]) / 2); if (v.length && half - v[v.length - 1] > 13) g.push((half + v[v.length - 1]) / 2 + 6); if (v.length && v[0] + half > 13) g.push((v[0] - half) / 2 - 6); return v.length ? (g.length ? g.sort((a, b) => Math.abs(a - want) - Math.abs(b - want))[0] : half + 0) : want; };
+  const near = (t) => R.chairs.filter(t); return { front: free(near((c) => c.y > fz).map((c) => c.x), fx * .5, fx), back: free(near((c) => c.y < -fz).map((c) => c.x), -fx * .5, fx), right: free(near((c) => c.x > fx).map((c) => c.y), 0, fz), left: free(near((c) => c.x < -fx).map((c) => c.y), 0, fz) };
+}
 /** Dimension lines: from, to, text, and where the text sits. */
 export function sizes(A) {
-  const S = A.S, R = A.R, X = S.l / 2, Z = S.w / 2, [x, z] = R.at, fx = R.f.x / 2, fz = R.f.y / 2, c = R.clear, o = 22, t = (v) => A.fmt(Math.max(0, v));
-  return [[[-X, Z + o], [X, Z + o], t(S.l), 'big'], [[X + o, Z], [X + o, -Z], t(S.w), 'big'], [[x + fx, z], [X, z], t(c.right)], [[x - fx, z], [x - fx - c.left, z], t(c.left)], [[x + fx * .46, z + fz], [x + fx * .46, Z], t(c.front)], [[x - fx * .46, z - fz], [x - fx * .46, -Z], t(c.back)]].filter((d) => Math.hypot(d[0][0] - d[1][0], d[0][1] - d[1][1]) > 8);
+  const S = A.S, R = A.R, X = S.l / 2, Z = S.w / 2, [x, z] = R.at, fx = R.f.x / 2, fz = R.f.y / 2, c = R.clear, o = 22, g = lanes(A), t = (v) => A.fmt(Math.max(0, v));
+  return [[[-X, Z + o], [X, Z + o], t(S.l), 'big'], [[X + o, Z], [X + o, -Z], t(S.w), 'big'], [[x + fx, z + g.right], [X, z + g.right], t(c.right)], [[x - fx, z + g.left], [x - fx - c.left, z + g.left], t(c.left)], [[x + g.front, z + fz], [x + g.front, Z], t(c.front)], [[x + g.back, z - fz], [x + g.back, -Z], t(c.back)]].filter((d) => Math.hypot(d[0][0] - d[1][0], d[0][1] - d[1][1]) > 8);
 }
 export function dxf(A) {
   const o = ['0', 'SECTION', '2', 'HEADER', '9', '$ACADVER', '1', 'AC1009', '9', '$INSUNITS', '70', '1', '0', 'ENDSEC', '0', 'SECTION', '2', 'ENTITIES'], q = (...v) => o.push(...v.map(String));
@@ -31,7 +39,7 @@ export function dxf(A) {
   for (const [a, b, t] of sizes(A)) { q(0, 'LINE', 8, 'DIMENSIONS', 10, num(a[0]), 20, num(-a[1]), 30, 0, 11, num(b[0]), 21, num(-b[1]), 31, 0); q(0, 'TEXT', 8, 'DIMENSIONS', 10, num((a[0] + b[0]) / 2 + 2), 20, num(-(a[1] + b[1]) / 2 + 2), 30, 0, 40, 4, 1, t.replace(/′/g, "'").replace(/″/g, '"')); }
   q(0, 'ENDSEC', 0, 'EOF'); return o.join('\r\n') + '\r\n';
 }
-const LOOK = { WALLS: ['#2e2c29', '#2e2c29'], WINDOWS: ['#ffffff', '#2e2c29'], DOOR: ['none', '#2e2c29'], CREDENZA: ['#cdb9a4', '#2e2c29'], SCREEN: ['#2e2c29', '#2e2c29'], TABLE: ['#a98b72', '#2e2c29'], CHAIRS: ['#ffffff', '#6b675f'] };
+const LOOK = { WALLS: ['#2e2c29', '#2e2c29'], WINDOWS: ['#ffffff', '#2e2c29'], DOOR: ['none', '#2e2c29'], CREDENZA: ['#e4d9ca', '#2e2c29'], SCREEN: ['#2e2c29', '#2e2c29'], TABLE: ['#e4d9ca', '#2e2c29'], CHAIRS: ['#ffffff', '#6b675f'], PLANT: ['#ffffff', '#6b675f'] };
 export function flatSvg(A) {
   const S = A.S, m = 46, d = (l) => 'M' + l.pts.map((p) => p.map(num).join(' ')).join('L') + (l.closed ? 'Z' : '');
   return `<svg id="marks" class="flat" viewBox="${-S.l / 2 - m} ${-S.w / 2 - m} ${S.l + 2 * m} ${S.w + 2 * m}" role="img" aria-label="Scaled floor plan">${lines(A).map((l) => `<path d="${d(l)}" fill="${l.closed ? LOOK[l.layer][0] : 'none'}" stroke="${LOOK[l.layer][1]}" stroke-width=".7"/>`).join('')}${sizes(A).map(([a, b, t]) => `<path d="M${a.map(num)}L${b.map(num)}" stroke="#6b675f" stroke-width=".6"/><text x="${num((a[0] + b[0]) / 2)}" y="${num((a[1] + b[1]) / 2 - 2)}" font-size="7" text-anchor="middle">${t}</text>`).join('')}</svg>`;

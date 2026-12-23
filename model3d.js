@@ -42,6 +42,7 @@ function grain(g, vertical) {
 }
 export function tableShape(sh, t) {
   const L = t.L, W = t.W, s = new T.Shape();
+  if (sh === 'seat') return [rounded(L, W, 4.4)];
   if (sh === 'round') { s.absarc(0, 0, L / 2, 0, Math.PI * 2); return [s]; }
   if (sh === 'racetrack') return [rounded(L, W, W / 2)];
   if (sh === 'boat') { const x = L / 2, y = W / 2, e = 1.5; s.moveTo(-x + e, -y); s.quadraticCurveTo(0, -y - 6, x - e, -y); s.quadraticCurveTo(x, -y, x, -y + e); s.lineTo(x, y - e); s.quadraticCurveTo(x, y, x - e, y); s.quadraticCurveTo(0, y + 6, -x + e, y); s.quadraticCurveTo(-x, y, -x, y - e); s.lineTo(-x, -y + e); s.quadraticCurveTo(-x, -y, -x + e, -y); return [s]; }
@@ -64,24 +65,26 @@ function baseParts(sh, t, wood) {
       const g = new T.ExtrudeGeometry(s, { depth: 4.6, bevelEnabled: true, bevelThickness: .12, bevelSize: .12, bevelOffset: -.12, bevelSegments: 2 }); g.translate(0, 0, -2.3); g.rotateY(Math.PI / 2); g.translate(x, 0, 0); out.push(g); } }
   return [merge(out)];
 }
-/** A barrel-back meeting chair, facing +z. */
+/** A meeting chair, facing +z: a thin wrapped shell, a loose seat cushion with a welt, and a four-point swivel base. */
 function chairParts() {
-  const W = 23, D = 22, th = 2.6, s = new T.Shape(), a = W / 2, b = D / 2;
-  // a U in plan: arms forward, curved behind
-  const arc = (r, c, z0, rev) => { const pts = []; for (let i = 0; i <= 28; i++) { const q = Math.PI * i / 28, e = .72; pts.push([-c * Math.sign(Math.cos(q)) * Math.abs(Math.cos(q)) ** e, z0 - r * Math.sin(q) ** e]); } return rev ? pts.reverse() : pts; };
-  const outer = arc(b + 3, a, 1.5), inner = arc(b + 3 - th, a - th, 1.5, true), front = b - 3.5;
-  s.moveTo(-a, front); outer.forEach(([x, y]) => s.lineTo(x, y)); s.lineTo(a, front); s.lineTo(a - th, front); inner.forEach(([x, y]) => s.lineTo(x, y)); s.lineTo(-a + th, front); s.closePath();
-  const shell = slab(s, 18, .95, 4, 12), p = shell.attributes.position;
-  for (let i = 0; i < p.count; i++) { const y = p.getY(i), z = p.getZ(i), k = T.MathUtils.smoothstep(z, -b * .75, b * .55), top = 1 - .52 * k; const lean = (y / 18) * 1.7 * (1 - k); p.setXYZ(i, p.getX(i), 14 + y * top, z - lean); }
+  const th = 1.55, a = 11.9, r = 12.6, s = new T.Shape(), front = 5.2;
+  const arc = (r, c, rev) => { const pts = []; for (let i = 0; i <= 32; i++) { const q = Math.PI * i / 32, e = .66; pts.push([-c * Math.sign(Math.cos(q)) * Math.abs(Math.cos(q)) ** e, .6 - r * Math.sin(q) ** e]); } return rev ? pts.reverse() : pts; };
+  s.moveTo(-a, front); arc(r, a).forEach(([x, y]) => s.lineTo(x, y)); s.lineTo(a, front); s.lineTo(a - th, front); arc(r - th, a - th, true).forEach(([x, y]) => s.lineTo(x, y)); s.lineTo(-a + th, front); s.closePath();
+  const shell = slab(s, 18, .7, 5, 12), p = shell.attributes.position;
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i), z = p.getZ(i), k = T.MathUtils.smoothstep(z, -10.5, 1.5), lift = y / 18; p.setXYZ(i, p.getX(i) * (1 + .035 * lift), 14.6 + y * (1 - .54 * k), z - lift * 2.1 * (1 - k)); }
   shell.computeVertexNormals();
-  const seat = slab(rounded(W - th * 2 + .6, D - 1.5, 5), 4.6, 1.5, 5, 10); seat.translate(0, 13.6, 1.4);
-  const legs = []; for (const [x, z] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const g = cyl(.62, .42, 14.4, 0, 0, 0, 12); g.rotateZ(x * .1); g.rotateX(z * -.1); g.translate(x * 8.2, 0, z * 7.4 + .5); legs.push(g); }
-  legs.push(box(15.4, 1, 1.1, 0, 12.7, 7.2), box(15.4, 1, 1.1, 0, 12.7, -6.2));
-  return { cloth: merge([shell, seat]), legs: merge(legs) };
+  const seat = slab(rounded(19.6, 20, 4.4), 3.5, 1.25, 6, 14); seat.translate(0, 15.6, 1.2);
+  const ring = rounded(19.8, 20.2, 4.5).getSpacedPoints(80).map((q) => new T.Vector3(q.x, 17.5, q.y + 1.2)), welt = new T.TubeGeometry(new T.CatmullRomCurve3(ring.slice(0, -1), true), 120, .17, 6, true);
+  const legs = [cyl(1.15, 1.15, 11, 0, 3.4, 0, 24), cyl(1.9, 1.6, 2.4, 0, 1.9, 0, 24), box(15, .9, 15, 0, 14.6, 1)];
+  for (let i = 0; i < 4; i++) { const g = new T.CylinderGeometry(.62, 1.05, 11.4, 14); g.rotateX(Math.PI / 2 + .07); g.scale(1, .78, 1); g.translate(0, 2.35, 5.9); g.rotateY(Math.PI / 4 + i * Math.PI / 2); const f = cyl(.95, 1.05, 1.9, 0, 0, 11.4, 16); f.rotateY(Math.PI / 4 + i * Math.PI / 2); legs.push(g, f); }
+  return { cloth: merge([shell, seat, welt]), legs: merge(legs) };
 }
+/** A small olive tree: three thin stems and a few hundred narrow leaves. */
 function plantPart() {
-  const list = []; for (let i = 0; i < 46; i++) { const a = i * 2.399, h = 22 + (i % 12) * 3.6, r = 5 + (i % 7) * 2.1, g = new T.SphereGeometry(1, 10, 6); g.scale(2.3, .22, 6.2); g.rotateX(-.75 + (i % 5) * .22); g.translate(0, h, r); g.rotateY(a); list.push(g); }
-  return merge(list);
+  const list = [], leaf = new T.SphereGeometry(1, 7, 5); leaf.scale(.85, .12, 2.5); let k = 7; const rnd = () => { k = (k * 16807) % 2147483647; return k / 2147483647; };
+  for (let i = 0; i < 520; i++) { const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.cbrt(.25 + .75 * rnd()), q = Math.sqrt(1 - u * u), lobe = i % 4, c = [[0, 62, 0, 12.5], [-6, 52, 4, 9], [7, 55, -3, 9.5], [1, 46, 6, 8]][lobe], g = leaf.clone(); g.rotateX(-1.1 + rnd() * 1.5); g.rotateY(a); g.translate(c[0] + Math.cos(a) * q * r * c[3], c[1] + u * r * c[3] * .95, c[2] + Math.sin(a) * q * r * c[3]); list.push(g); }
+  const stem = []; for (const [x, z, h] of [[0, 0, 56], [-5, 3, 46], [6, -2, 49]]) stem.push(new T.TubeGeometry(new T.QuadraticBezierCurve3(new T.Vector3(x * .15, 13, z * .15), new T.Vector3(x * .1, 30, z * .1), new T.Vector3(x, h, z)), 14, .5, 7));
+  return { leaf: merge(list), stem: merge(stem) };
 }
 
 export class Model {
@@ -89,20 +92,20 @@ export class Model {
     this.host = host; this.onFrame = onFrame;
     const gl = this.gl = new T.WebGLRenderer({ antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; gl.toneMapping = T.NeutralToneMapping; gl.toneMappingExposure = 1.03; host.prepend(gl.domElement);
-    this.small = Math.min(innerWidth, innerHeight) < 700; this.goal = this.small ? 48 : 96;
+    this.small = Math.min(innerWidth, innerHeight) < 700; this.goal = this.small ? 64 : 160;
     const sc = this.scene = new T.Scene(); sc.background = new T.Color('#e9e6df');
     this.cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 4000);
-    this.yaw = 38 * rad; this.pitch = 42 * rad; this.view = { yaw: this.yaw, pitch: this.pitch, zoom: 1 };
-    const L = () => { const l = new T.DirectionalLight(0xffffff, 0); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -.0004; l.shadow.normalBias = .25; sc.add(l, l.target); return l; };
+    this.yaw = 38 * rad; this.pitch = 37 * rad; this.view = { yaw: this.yaw, pitch: this.pitch, zoom: 1 };
+    const L = () => { const l = new T.DirectionalLight(0xffffff, 0); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -.0004; l.shadow.normalBias = .3; sc.add(l, l.target); return l; };
     this.sun = L(); this.sun.color.set('#fff0df'); this.sky = L(); this.sky.color.set('#eaf0f7'); this.sky.shadow.mapSize.set(1024, 1024); this.sky.shadow.normalBias = .5;
     this.hemi = new T.HemisphereLight('#eef2f7', '#d8c9b4', 0); sc.add(this.hemi);
     const env = new T.Scene(); env.background = new T.Color('#8d8983'); const panel = (x, y, z, w, h, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(k, k, k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
-    panel(-6, 5, -5, 7, 5, 9); panel(6, 6, 3, 5, 4, 3); panel(0, 9, 0, 6, 6, 4); const pm = new T.PMREMGenerator(gl); sc.environment = pm.fromScene(env, .03).texture; sc.environmentIntensity = .3;
+    panel(-6, 5, -5, 7, 5, 7); panel(6, 6, 3, 5, 4, 3); panel(0, 9, 0, 6, 6, 4); const pm = new T.PMREMGenerator(gl); sc.environment = pm.fromScene(env, .03).texture; sc.environmentIntensity = .3;
     this.loader = new T.TextureLoader(); this.pics = {};
     const std = (o) => new T.MeshStandardMaterial({ roughness: .8, ...o });
-    this.mat = { top: std({ roughness: .48 }), base: std({ roughness: .42 }), cloth: std({ roughness: .95 }), legs: std({ color: '#2a2622', roughness: .5 }), floor: std({ roughness: .62 }), wall: std({ color: '#eeebe5', roughness: .95 }), poche: std({ color: '#2e2c29', roughness: .9 }), rug: std({ color: '#d5cfc4', roughness: 1 }), trim: std({ color: '#34322f', roughness: .6 }), leaf: std({ color: '#56654a', roughness: .7 }), pot: std({ color: '#d9d2c6', roughness: .9 }), screen: std({ color: '#141414', roughness: .22 }), door: std({ color: '#6b5a4c', roughness: .5 }), glass: new T.MeshStandardMaterial({ color: '#dfe9ee', transparent: true, opacity: .14, roughness: .05 }) };
+    this.mat = { top: std({ roughness: .6, envMapIntensity: .55 }), base: std({ roughness: .42 }), cloth: std({ roughness: .95 }), legs: std({ color: '#393632', roughness: .38, metalness: .35 }), floor: std({ roughness: .62 }), wall: std({ color: '#eeebe5', roughness: .95 }), poche: std({ color: '#6b655b', roughness: .95 }), rug: std({ color: '#d5cfc4', roughness: 1 }), trim: std({ color: '#4a4239', roughness: .55 }), bark: std({ color: '#6f6253', roughness: .95 }), day: new T.MeshBasicMaterial({ map: this.daylight(), toneMapped: false }), bowl: std({ color: '#3a3733', roughness: .55 }), leaf: std({ color: '#66705a', roughness: .75 }), pot: std({ color: '#d9d2c6', roughness: .9 }), screen: std({ color: '#2a2927', roughness: .3, emissive: '#2c2b29', emissiveIntensity: .7 }), door: std({ color: '#6b5a4c', roughness: .5 }), glass: new T.MeshStandardMaterial({ color: '#dfe9ee', transparent: true, opacity: .14, roughness: .05 }) };
     const cloth = this.weave(); this.mat.cloth.bumpMap = cloth; this.mat.cloth.bumpScale = .8; this.mat.rug.bumpMap = cloth; this.mat.rug.bumpScale = 2.4;
-    this.ground = new T.Mesh(new T.PlaneGeometry(6000, 6000), new T.ShadowMaterial({ opacity: .2, color: '#4a3d30' })); this.ground.rotation.x = -Math.PI / 2; this.ground.position.y = -5.2; this.ground.receiveShadow = true; sc.add(this.ground);
+    this.ground = new T.Mesh(new T.PlaneGeometry(6000, 6000), new T.ShadowMaterial({ opacity: .11, color: '#4a3d30' })); this.ground.rotation.x = -Math.PI / 2; this.ground.position.y = -5.2; this.ground.receiveShadow = true; sc.add(this.ground);
     this.room = new T.Group(); this.table = new T.Group(); sc.add(this.room, this.table);
     const cp = chairParts(); this.chairGeo = cp; this.leafGeo = plantPart();
     // light collector
@@ -115,6 +118,8 @@ export class Model {
     this.n = 0; this.raf = 0; this.now = {};
     new ResizeObserver(() => this.size()).observe(host); this.size();
   }
+  /** What the windows look out on: pale sky above, soft garden haze below. */
+  daylight() { const c = document.createElement('canvas'); c.width = 4; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128); [[0, '#eef1ef'], [.45, '#fbf8f0'], [.68, '#e6e5d8'], [1, '#c9ccba']].forEach(([a, b]) => g.addColorStop(a, b)); x.fillStyle = g; x.fillRect(0, 0, 4, 128); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; }
   weave() { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), d = x.createImageData(128, 128); for (let i = 0; i < 128 * 128; i++) { const v = 110 + Math.random() * 90; d.data.set([v, v, v, 255], i * 4); } x.putImageData(d, 0, 0); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(.12, .12); return t; }
   pic(n) { if (!this.pics[n]) { const t = this.pics[n] = this.loader.load(`img/tex/${n}.webp`, () => this.touch()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = n.startsWith('floor') ? T.RepeatWrapping : T.MirroredRepeatWrapping; t.anisotropy = 8; } return this.pics[n]; }
   targets(w, h) { const o = { type: this.type, minFilter: T.NearestFilter, magFilter: T.NearestFilter }; return { shot: new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, samples: 4 }), a: new T.WebGLRenderTarget(w, h, { ...o, depthBuffer: false }), b: new T.WebGLRenderTarget(w, h, { ...o, depthBuffer: false }) }; }
@@ -125,11 +130,11 @@ export class Model {
   /** Something changed: draw a quick frame now, then let the light build up again. */
   touch() { this.n = 0; if (!this.raf) this.raf = requestAnimationFrame(() => this.tick()); }
   finish(f) {
-    const m = this.mat, wood = (mt, k) => { const has = TEX[k]; mt.map = has ? this.pic(k) : null; mt.color.set(has ? '#ffffff' : FINISH.top[k][1]); mt.roughness = has ? .5 : .32; mt.needsUpdate = true; };
+    const m = this.mat, wood = (mt, k) => { const has = TEX[k]; mt.map = has ? this.pic(k) : null; mt.color.set(has ? (k === 'walnut' ? '#eadfd2' : '#ffffff') : FINISH.top[k][1]); mt.roughness = has ? .62 : .32; mt.needsUpdate = true; };
     wood(m.top, f.top); if (f.base === 'match') wood(m.base, f.top); else { m.base.map = null; m.base.color.set(FINISH.base[f.base][1]); m.base.roughness = .42; m.base.metalness = .25; m.base.needsUpdate = true; }
     m.cloth.color.set(FINISH.chair[f.chair][1]); m.cloth.roughness = f.chair === 'saddle' ? .55 : .95; m.cloth.bumpScale = f.chair === 'saddle' ? .15 : .9;
-    const plank = f.floor === 'oak' || f.floor === 'dark'; m.floor.map = plank ? this.pic('floor-oak') : null; m.floor.color.set(f.floor === 'dark' ? '#7d6b5e' : plank ? '#f3f1f2' : FINISH.floor[f.floor][1]); m.floor.roughness = f.floor === 'carpet' ? 1 : .6; m.floor.bumpMap = f.floor === 'carpet' ? this.mat.cloth.bumpMap : null; m.floor.needsUpdate = true;
-    m.wall.color.set(FINISH.wall[f.wall][1]); m.door.map = null; this.touch();
+    const plank = f.floor === 'oak' || f.floor === 'dark'; m.floor.map = plank ? this.pic('floor-oak') : null; m.floor.color.set(f.floor === 'dark' ? '#86705f' : plank ? '#f3f1f2' : FINISH.floor[f.floor][1]); m.floor.roughness = f.floor === 'carpet' ? 1 : .6; m.floor.bumpMap = f.floor === 'carpet' ? this.mat.cloth.bumpMap : null; m.floor.needsUpdate = true;
+    m.wall.color.set(FINISH.wall[f.wall][1]); m.wall.emissive.set(FINISH.wall[f.wall][1]); m.wall.emissiveIntensity = f.wall === 'white' || f.wall === 'clay' ? .2 : .06; m.door.map = null; this.touch();
   }
   mesh(g, m, parent, cast = true) { const o = new T.Mesh(g, m); o.castShadow = cast; o.receiveShadow = true; parent.add(o); return o; }
   clear(g) { for (const c of [...g.children]) { c.traverse((o) => { if (o.geometry && !o.userData.keep) o.geometry.dispose(); }); g.remove(c); } }
@@ -149,21 +154,20 @@ export class Model {
       holes.filter((h) => h[4] === 'win').forEach((h) => { const q = new T.Path(); q.moveTo(h[0], h[1]); q.lineTo(h[0], h[1] + h[3]); q.lineTo(h[0] + h[2], h[1] + h[3]); q.lineTo(h[0] + h[2], h[1]); q.closePath(); sh.holes.push(q); });
       const wg = new T.ExtrudeGeometry(sh, { depth: THICK, bevelEnabled: false }); wg.translate(0, 0, -THICK); this.mesh(wg, m.wall, full);
       const cap = new T.BoxGeometry(out * 2, .25, THICK); cap.translate(0, WALL + .12, -THICK / 2); this.mesh(cap, m.poche, full, false);
-      holes.filter((h) => h[4] === 'win').forEach((h) => { const [a, y, w, hh] = h, F = 1.3, fr = (cx, cy, fw, fh) => { const b = new T.BoxGeometry(fw, fh, 2.2); b.translate(cx, cy, -THICK * .6); return b; }; this.mesh(merge([fr(a + F / 2, y + hh / 2, F, hh), fr(a + w - F / 2, y + hh / 2, F, hh), fr(a + w / 2, y + F / 2, w, F), fr(a + w / 2, y + hh - F / 2, w, F), fr(a + w / 2, y + hh / 2, F * .8, hh)]), m.trim, full); const gl = new T.PlaneGeometry(w, hh); gl.translate(a + w / 2, y + hh / 2, -THICK * .6); this.mesh(gl, m.glass, full, false).receiveShadow = false; const sill = new T.BoxGeometry(w + 2, 1, 5.4); sill.translate(a + w / 2, y - .5, -1.2); this.mesh(sill, m.wall, full); });
+      holes.filter((h) => h[4] === 'win').forEach((h) => { const [a, y, w, hh] = h, F = .95, fr = (cx, cy, fw, fh) => { const b = new T.BoxGeometry(fw, fh, 2.2); b.translate(cx, cy, -THICK * .6); return b; }; this.mesh(merge([fr(a + F / 2, y + hh / 2, F, hh), fr(a + w - F / 2, y + hh / 2, F, hh), fr(a + w / 2, y + F / 2, w, F), fr(a + w / 2, y + hh - F / 2, w, F), fr(a + w / 2, y + hh / 2, F * .8, hh)]), m.trim, full); const gl = new T.PlaneGeometry(w, hh); gl.translate(a + w / 2, y + hh / 2, -THICK * .6); this.mesh(gl, m.day, full, false).receiveShadow = false; const sill = new T.BoxGeometry(w + 2, 1, 5.4); sill.translate(a + w / 2, y - .5, -1.2); this.mesh(sill, m.wall, full); });
       // low version with dark cut faces
       const segs = [], bits = doors.length ? [[-out, doors[0][0]], [doors[0][0] + doors[0][2], out]] : [[-out, out]]; bits.forEach(([a, b]) => { if (b - a < .1) return; const c = new T.BoxGeometry(b - a, CUT, THICK); c.translate((a + b) / 2, CUT / 2, -THICK / 2); segs.push(c); }); if (segs.length) this.mesh(merge(segs), m.poche, low);
       holes.filter((h) => h[4] === 'win').forEach((h) => { const b = new T.BoxGeometry(h[2], .3, 2); b.translate(h[0] + h[2] / 2, CUT + .15, -THICK / 2); this.mesh(b, m.wall, low, false); });
       if (doors.length) { const d = doors[0], leaf = new T.Group(), lg = box(d[2], 83, 1.75, d[2] / 2, .3, -.9, .1), hinge = D.hinge < 0 ? 0 : 1; // leaf swings into the room, open 78 degrees
         if (hinge) lg.translate(-d[2], 0, 0); this.mesh(lg, m.door, leaf); const kn = new T.SphereGeometry(1.1, 16, 12); kn.translate((hinge ? -1 : 1) * (d[2] - 3), 37, 1); this.mesh(kn, m.trim, leaf); leaf.position.set(hinge ? d[0] + d[2] : d[0], 0, 0); leaf.rotation.y = (hinge ? 1 : -1) * 78 * rad; 
-        const L2 = leaf.clone(); full.add(leaf); const lowLeaf = new T.BoxGeometry(d[2], CUT, 1.75); lowLeaf.translate((hinge ? -1 : 1) * d[2] / 2, CUT / 2, -.9); L2.clear(); this.mesh(lowLeaf, m.door, L2); low.add(L2);
-        const arc = []; for (let k = 0; k <= 32; k++) { const a = k / 32 * Math.PI / 2; arc.push(new T.Vector3((hinge ? d[0] + d[2] - Math.cos(a) * d[2] : d[0] + Math.cos(a) * d[2]), .35, Math.sin(a) * d[2])); } const ag = new T.TubeGeometry(new T.CatmullRomCurve3(arc), 40, .28, 5); const am = this.mesh(ag, m.trim, g, false); this.place(am, i, x, z); }
+        const L2 = leaf.clone(); full.add(leaf); const lowLeaf = new T.BoxGeometry(d[2], CUT, 1.75); lowLeaf.translate((hinge ? -1 : 1) * d[2] / 2, CUT / 2, -.9); L2.clear(); this.mesh(lowLeaf, m.door, L2); low.add(L2); }
       this.place(full, i, x, z); this.place(low, i, x, z); g.add(full, low); this.walls.push({ full, low, n: [[0, -1], [1, 0], [0, 1], [-1, 0]][i] });
     }
     // the short left wall carries the screen and the credenza
     const W3 = this.walls[3].full;
-    if (s.screen) { const w = Math.min(84, RW * .5), h = w * .5625; this.mesh(box(w, 1.6, h, 0, 0, 0, .2).rotateX(Math.PI / 2).translate(0, 40 + h / 2, 1.7), m.screen, W3); }
+    if (s.screen) { const w = Math.min(75, RW * .36), h = w * .5625; this.mesh(box(w, 1.2, h, 0, 0, 0, .2).rotateX(Math.PI / 2).translate(0, 42 + h / 2, 1.3), m.screen, W3); }
     if (s.credenza) { const len = Math.min(84, RW - 56), d = 20, cz = new T.Group(), body = grain(box(d, 25, len, -x + d / 2 + .6, 4, 0, .15), true); this.mesh(body, m.top, cz); for (let k = 0; k < 4; k++) { const q = len / 4; this.mesh(grain(box(.7, 24, q - .5, -x + d + .85, 4.5, -len / 2 + q * (k + .5), .1), true), m.top, cz); } this.mesh(merge([-1, 1].flatMap((a) => [box(1, 4, 1, -x + 4, 0, a * (len / 2 - 5)), box(1, 4, 1, -x + d - 3, 0, a * (len / 2 - 5))])), m.trim, cz); g.add(cz); }
-    if (s.plant) { const px = -x + 17, pz = -z + 17; if (!(D && ((D.wall === 0 && D.at < -x + 60) || (D.wall === 3 && D.at < -z + 60)))) { this.mesh(cyl(8.4, 6.6, 15, px, 0, pz), m.pot, g); const l = this.leafGeo.clone(); l.translate(px, 0, pz); this.mesh(l, m.leaf, g); } }
+    if (s.plant) { const px = -x + 17, pz = -z + 17; if (!(D && ((D.wall === 0 && D.at < -x + 60) || (D.wall === 3 && D.at < -z + 60)))) { this.mesh(cyl(8.4, 6.6, 15, px, 0, pz), m.pot, g); const l = this.leafGeo.leaf.clone(), st = this.leafGeo.stem.clone(); l.translate(px, 0, pz); st.translate(px, 0, pz); this.mesh(l, m.leaf, g); this.mesh(st, m.bark, g); } }
     this.touch();
   }
   place(o, i, x, z) { if (i === 0) o.position.z = -z; if (i === 2) { o.position.z = z; o.rotation.y = Math.PI; } if (i === 1) { o.position.x = x; o.rotation.y = -Math.PI / 2; } if (i === 3) { o.position.x = -x; o.rotation.y = Math.PI / 2; } }
@@ -174,7 +178,7 @@ export class Model {
     baseParts(sh, t, base === 'match').forEach((b) => spin(this.mesh(base === 'match' ? grain(b, true) : b, m.base, g)));
     const n = chairs.length; [['cloth', this.chairGeo.cloth, m.cloth], ['legs', this.chairGeo.legs, m.legs]].forEach(([, geo, mt]) => { const im = new T.InstancedMesh(geo, mt, n), M = new T.Matrix4(), Q = new T.Quaternion(), up = new T.Vector3(0, 1, 0); im.castShadow = im.receiveShadow = true; im.userData.keep = true; chairs.forEach((c, i) => { M.compose(new T.Vector3(c.x, 0, c.y), Q.setFromAxisAngle(up, -c.a * rad), new T.Vector3(1, 1, 1)); im.setMatrixAt(i, M); }); im.frustumCulled = false; g.add(im); });
     if (rug) { const r = slab(rounded(rug[0], rug[1], 1), .7, .25, 2, 4); this.mesh(r, m.rug, g); }
-    if (sh !== 'u' && sh !== 'v') { const y = 30, v = [[0, 0], [2.6, 0], [3.9, 2.2], [4.1, 5], [3, 8.4], [1.7, 10.4], [1.9, 11.4]].map(([a, b]) => new T.Vector2(a, b)); const lg = new T.LatheGeometry(v, 40); lg.translate(0, y, 0); this.mesh(lg, m.pot, g); const st = []; for (let i = 0; i < 9; i++) { const a = i * 2.4, q = new T.SphereGeometry(1, 8, 6); q.scale(1.3, .2, 3.1); q.rotateX(-.9); q.translate(0, 16 + (i % 4) * 3, 2.6 + (i % 3)); q.rotateY(a); st.push(q); const s2 = cyl(.1, .1, 9 + (i % 4) * 3, 0, 8, 0, 5); s2.rotateX(.12); s2.rotateY(a); st.push(s2); } const lf = merge(st); lf.translate(0, y, 0); this.mesh(lf, m.leaf, g); }
+    if (sh !== 'u' && sh !== 'v') { const b = new T.LatheGeometry([[0, .5], [3.2, .5], [5.4, 1.4], [7.2, 3.1], [7.6, 3.1], [5.8, 1], [3.4, 0], [0, 0]].map(([a, q]) => new T.Vector2(a, q)), 56); b.translate(0, 30.05, 0); this.mesh(b, m.bowl, g); }
     this.touch();
   }
   /** Frame the room. pad = pixels kept clear for the controls: [top, right, bottom, left]. */
@@ -200,10 +204,10 @@ export class Model {
     const R = Math.hypot(this.s.RL, this.s.RW) / 2 + 24, fit = (l) => { const c = l.shadow.camera; c.left = c.bottom = -R; c.right = c.top = R; c.near = 10; c.far = 1400; c.updateProjectionMatrix(); };
     const hal = (n, b) => { let f = 1, r = 0; while (n > 0) { f /= b; r += f * (n % b); n = Math.floor(n / b); } return r; };
     const live = i === 0, a = hal(i, 2), b = hal(i, 3), sd = new T.Vector3(...(this.plan ? [-.5, 1, -.42] : [-.42, .86, -.66])).normalize();
-    if (!live) { const w = .035; sd.x += (a - .5) * w * 2; sd.z += (b - .5) * w * 2; sd.normalize(); }
-    this.sun.position.copy(sd).multiplyScalar(700); fit(this.sun); this.sun.intensity = 3.1;
+    if (!live) { const w = .13; sd.x += (a - .5) * w * 2; sd.z += (b - .5) * w * 2; sd.normalize(); }
+    this.sun.position.copy(sd).multiplyScalar(700); fit(this.sun); this.sun.intensity = 2.25;
     const e = live ? 0 : hal(i, 5), z = live ? 1 : .12 + .88 * e, t = 2 * Math.PI * hal(i, 7), r = Math.sqrt(1 - z * z); this.sky.position.set(Math.cos(t) * r * 700, z * 700, Math.sin(t) * r * 700); fit(this.sky);
-    this.sky.visible = !live; this.sky.intensity = 3.25; this.hemi.intensity = live ? 2.0 : .8;
+    this.sky.visible = !live; this.sky.intensity = 3.7; this.hemi.intensity = live ? 2.3 : .95;
     return [hal(i, 11), hal(i, 13)];
   }
   pass(rt, i) { const j = this.light(i), gl = this.gl; this.camera(i > 0 ? j : null); gl.setRenderTarget(rt.shot); gl.render(this.scene, this.cam);
@@ -221,8 +225,8 @@ export class Model {
     while (this.busy) await new Promise((r) => setTimeout(r, 60)); this.busy = true;
     const keep = { w: this.w, h: this.h, pad: this.pad, view: { ...this.view }, plan: this.plan, pr: this.gl.getPixelRatio() }, rt = this.targets(w, h);
     this.w = w; this.h = h; this.pad = [h * .06, w * .05, h * .06, w * .05]; if (plan !== this.plan) { this.plan = plan; Object.assign(this.view, plan ? { yaw: 0, pitch: 89.9 * rad } : { yaw: this.yaw, pitch: this.pitch }); }
-    for (let i = 0; i < n; i++) { this.pass(rt, i); if (i % 4 === 3) { step && step(i / n); await new Promise((r) => setTimeout(r)); } } this.camera(null); const px = (x, y, z) => this.project(x, y, z), marks = this.markers ? this.markers(px, this) : null;
+    for (let i = 0; i < n; i++) { this.pass(rt, i); if (i % 4 === 3) { step && step(i / n); await new Promise((r) => setTimeout(r)); } } this.camera(null); const px = (x, y, z) => this.project(x, y, z), o = px(0, 0, 0), ax = px(100, 0, 0), az = px(0, 0, 100), at = (x, z) => [o[0] + ((ax[0] - o[0]) * x + (az[0] - o[0]) * z) / 100, o[1] + ((ax[1] - o[1]) * x + (az[1] - o[1]) * z) / 100], ppi = 1 / this.k, marks = this.markers ? this.markers(px, this) : null;
     this.gl.setPixelRatio(1); this.gl.setSize(w, h, false); this.present(rt); const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(this.gl.domElement, 0, 0);
-    Object.values(rt).forEach((t) => t.dispose()); this.w = keep.w; this.h = keep.h; this.pad = keep.pad; this.view = keep.view; this.plan = keep.plan; this.gl.setPixelRatio(keep.pr); this.gl.setSize(keep.w, keep.h, false); this.busy = false; this.size(); return { canvas: c, marks, k: this.k };
+    Object.values(rt).forEach((t) => t.dispose()); this.w = keep.w; this.h = keep.h; this.pad = keep.pad; this.view = keep.view; this.plan = keep.plan; this.gl.setPixelRatio(keep.pr); this.gl.setSize(keep.w, keep.h, false); this.busy = false; this.size(); return { canvas: c, marks, at, k: ppi };
   }
 }

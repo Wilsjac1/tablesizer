@@ -1,24 +1,31 @@
 /* Joins the planner (app.js) to the 3D model: dragging, dimension lines and the files you can take away. */
 import { Model, THICK, FINISH } from './model3d.js';
-import { sheetPdf, dxf } from './sheets.js';
+import { sheetPdf, dxf, lanes } from './sheets.js';
+import { drawPlan } from './plan.js';
 const A = window.TableSizer, host = document.getElementById('stage'), $ = (s) => document.querySelector(s), svg = $('#marks'), phone = () => innerWidth < 900;
 A.names = (k) => (FINISH[k][A.S[k === 'wall' ? 'paint' : k]] || [''])[0];
-let model, plan = false, drag = null, last = '', furn = '';
+let model, plan = false, color = true, flat = null, drag = null, last = '', furn = '';
 const NS = 'http://www.w3.org/2000/svg', H = 30;
 
 /** Every line and number drawn over the model. p projects inches to pixels. */
 function marks(p, all) {
   const S = A.S, R = A.R, X = S.l / 2, Z = S.w / 2, o = 15 + THICK, out = [], line = (a, b, text, kind, id) => { const q = p(...a), r = p(...b); out.push({ a: q, b: r, text, kind, id }); };
   line([-X, 0, Z + o], [X, 0, Z + o], A.fmt(S.l), 'room', 'l'); line([X + o, 0, Z], [X + o, 0, -Z], A.fmt(S.w), 'room', 'w');
-  const [x, z] = R.at, fx = R.f.x / 2, fz = R.f.y / 2, c = R.clear, k = (v) => v >= S.c - .6 ? 'ok' : v >= 30 ? 'tight' : 'bad', L = -X + (S.wall ? 20 : 0);
+  const [x, z] = R.at, fx = R.f.x / 2, fz = R.f.y / 2, c = R.clear, k = (v) => v >= S.c - .6 ? 'ok' : v >= 30 ? 'tight' : 'bad', L = -X + (S.wall ? 20 : 0), n = lanes(A);
   const add = (side, a, b) => { const q = k(c[side]); if (all || q !== 'ok') line(a, b, A.fmt(Math.max(0, c[side])), q); };
-  if (c.front > 3) add('front', [x + fx * .46, 0, z + fz], [x + fx * .46, 0, Z]); if (c.right > 3) add('right', [x + fx, 0, z], [X, 0, z]);
-  if (c.back > 3) add('back', [x - fx * .46, 0, z - fz], [x - fx * .46, 0, -Z]); if (c.left > 3) add('left', [x - fx, 0, z], [L, 0, z]);
+  if (c.front > 3) add('front', [x + n.front, 0, z + fz], [x + n.front, 0, Z]); if (c.right > 3) add('right', [x + fx, 0, z + n.right], [X, 0, z + n.right]);
+  if (c.back > 3) add('back', [x + n.back, 0, z - fz], [x + n.back, 0, -Z]); if (c.left > 3) add('left', [x - fx, 0, z + n.left], [L, 0, z + n.left]);
   return out;
+}
+/** The drawn plan sits over the model and fades in once the camera is straight above. */
+function paper(m) {
+  if (!flat) { flat = document.createElement('canvas'); flat.className = 'flat2d'; flat.setAttribute('aria-hidden', 'true'); svg.before(flat); } const on = plan && m.view.pitch > 1.55; flat.classList.toggle('on', on); if (!on) return;
+  const r = Math.min(devicePixelRatio || 1, 2), W = Math.round(m.w * r), Hh = Math.round(m.h * r); if (flat.width !== W || flat.height !== Hh) { flat.width = W; flat.height = Hh; } const c = flat.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0); c.fillStyle = color ? getComputedStyle(host).getPropertyValue('--stage') : '#ffffff'; c.fillRect(0, 0, m.w, m.h); host.classList.toggle('line', !color);
+  drawPlan(c, A, (x, z) => m.project(x, 0, z), 1 / m.k, color, () => model.touch());
 }
 const el = (n, at, parent) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); parent.append(e); return e; };
 function draw(m) {
-  const p = (x, y, z) => m.project(x, y, z), S = A.S, R = A.R, list = marks(p, plan || !!drag); svg.setAttribute('viewBox', `0 0 ${m.w} ${m.h}`); svg.replaceChildren();
+  const p = (x, y, z) => m.project(x, y, z), S = A.S, R = A.R, list = marks(p, plan || !!drag); svg.setAttribute('viewBox', `0 0 ${m.w} ${m.h}`); svg.replaceChildren(); paper(m);
   for (const d of list) {
     const g = el('g', { class: 'dim ' + d.kind }, svg), [x1, y1] = d.a, [x2, y2] = d.b, L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L * 5, ny = (x2 - x1) / L * 5;
     el('path', { d: `M${x1} ${y1}L${x2} ${y2}M${x1 - nx} ${y1 - ny}L${x1 + nx} ${y1 + ny}M${x2 - nx} ${y2 - ny}L${x2 + nx} ${y2 + ny}` }, g);
@@ -58,7 +65,7 @@ function edit(id, g) { // type a room size straight onto its dimension line
   let done = false; const end = (ok) => { if (done) return; done = true; const v = i.value; i.remove(); if (ok) { const f = $(id === 'l' ? '#rl' : '#rw'); f.value = v; f.dispatchEvent(new Event('change')); } }; i.addEventListener('blur', () => end(true)); i.addEventListener('keydown', (e) => { if (e.key === 'Enter') end(true); if (e.key === 'Escape') end(false); e.stopPropagation(); });
 }
 function hint() { const h = $('#hint'); if (h) h.remove(); }
-function pads() { const b = host.getBoundingClientRect(), i = $('#inspector').getBoundingClientRect(); model.aim(phone() ? [16, 12, 12, 12] : plan ? [72, 34, 100, i.right - b.left + 26] : [64, 30, 66, i.right - b.left + 26]); }
+function pads() { const b = host.getBoundingClientRect(), i = $('#inspector').getBoundingClientRect(); model.aim($('#planner').classList.contains('present') ? [40, 40, 56, 40] : phone() ? [16, 12, 12, 12] : plan ? [72, 34, 100, i.right - b.left + 26] : [64, 30, 66, i.right - b.left + 26]); }
 function sync(S, R, live) {
   model.finish({ top: S.top in TOPS ? S.top : 'walnut', base: S.base, chair: S.chair, floor: S.floor, wall: S.paint });
   const room = JSON.stringify([S.l, S.w, S.door, S.win, S.scr, S.wall, S.plant]); if (room !== last) { last = room; model.buildRoom({ RL: S.l, RW: S.w, door: R.door, windows: S.win, credenza: S.wall, screen: S.scr, plant: S.plant }); }
@@ -66,14 +73,14 @@ function sync(S, R, live) {
   model.table.position.set(R.at[0], 0, R.at[1]); model.touch();
 }
 const TOPS = { walnut: 1, oak: 1, smoked: 1, black: 1, stone: 1 };
-function view(p) { plan = p; document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.view === 'plan') === p))); pads(); model.setView(p, matchMedia('(prefers-reduced-motion:reduce)').matches); }
+function view(p) { plan = p; host.classList.toggle('drawn', p); if (!p) host.classList.remove('line'); const ps = $('#planStyle'); if (ps) ps.hidden = !p; document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.view === 'plan') === p))); pads(); model.setView(p, matchMedia('(prefers-reduced-motion:reduce)').matches); }
 
 function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 const file = (x) => (A.S.name || 'tablesizer-room').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + x;
 /** Draws the dimension lines onto an exported picture. */
-function ink(ph, w) {
+function ink(ph, w, bg = '#e6e3dc') {
   const c = ph.canvas.getContext('2d'), k = w / 1100; c.font = `500 ${13 * k}px Geist, Arial, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
-  for (const d of ph.marks) { const [x1, y1] = d.a, [x2, y2] = d.b, L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L * 5 * k, ny = (x2 - x1) / L * 5 * k; c.strokeStyle = '#6b675f'; c.lineWidth = k; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.moveTo(x1 - nx, y1 - ny); c.lineTo(x1 + nx, y1 + ny); c.moveTo(x2 - nx, y2 - ny); c.lineTo(x2 + nx, y2 + ny); c.stroke(); const m = c.measureText(d.text).width + 16 * k, x = (x1 + x2) / 2, y = (y1 + y2) / 2; c.fillStyle = '#e2dfd8'; c.fillRect(x - m / 2, y - 11 * k, m, 22 * k); c.fillStyle = '#252522'; c.fillText(d.text, x, y + k); }
+  for (const d of ph.marks) { const [x1, y1] = d.a, [x2, y2] = d.b, L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L * 5 * k, ny = (x2 - x1) / L * 5 * k; c.strokeStyle = '#6b675f'; c.lineWidth = k; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.moveTo(x1 - nx, y1 - ny); c.lineTo(x1 + nx, y1 + ny); c.moveTo(x2 - nx, y2 - ny); c.lineTo(x2 + nx, y2 + ny); c.stroke(); const m = c.measureText(d.text).width + 16 * k, x = (x1 + x2) / 2, y = (y1 + y2) / 2; c.fillStyle = bg; c.fillRect(x - m / 2, y - 11 * k, m, 22 * k); c.fillStyle = '#252522'; c.fillText(d.text, x, y + k); }
 }
 let working = false;
 async function act(what) {
@@ -82,7 +89,7 @@ async function act(what) {
 async function make(what) {
   const step = (f) => A.toast(`Finishing the picture, ${Math.round(f * 100)}%`);
   A.toast(what === 'dxf' ? 'Saving the CAD file.' : 'Finishing the picture.'); await new Promise((r) => setTimeout(r, 60)); if (window.tsTrack) window.tsTrack('plan_download', { tool: what });
-  if (what === 'png') { const ph = await model.photo(2400, 1500, { plan, step }); ink(ph, 2400); ph.canvas.toBlob((b) => save(b, file('.png')), 'image/png'); }
+  if (what === 'png') { const ph = await model.photo(2400, 1500, plan ? { plan, n: 1 } : { plan, step }); if (plan) { const c = ph.canvas.getContext('2d'); c.fillStyle = '#ffffff'; c.fillRect(0, 0, 2400, 1500); drawPlan(c, A, ph.at, ph.k, color); } ink(ph, 2400, plan ? '#ffffff' : '#e6e3dc'); ph.canvas.toBlob((b) => save(b, file('.png')), 'image/png'); }
   if (what === 'pdf') { const ph = await model.photo(1500, 1100, { plan: false, step }); save(sheetPdf(A, ph.canvas), file('.pdf')); }
   if (what !== 'dxf') A.toast('Saved to your downloads.');
   if (what === 'dxf') save(new Blob([dxf(A)], { type: 'application/dxf' }), file('.dxf'));
@@ -92,6 +99,8 @@ try {
   A.on(sync); pads(); view(false); model.setView(false, true); new ResizeObserver(pads).observe($('#inspector')); addEventListener('resize', pads);
   host.addEventListener('pointerdown', down); host.addEventListener('pointermove', move); host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
   document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => view(b.dataset.view === 'plan'))); document.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => act(b.dataset.act)));
+  document.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => { color = b.dataset.plan === 'color'; document.querySelectorAll('[data-plan]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); model.touch(); }));
+  const show = (on) => { $('#planner').classList.toggle('present', on); pads(); model.snapTo = true; model.touch(); }; $('#present').addEventListener('click', () => show(true)); $('#presentOff').addEventListener('click', () => show(false)); addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
   addEventListener('keydown', (e) => { if (!/INPUT|TEXTAREA/.test(e.target.tagName) && !e.metaKey && !e.ctrlKey && e.key.toLowerCase() === 'p') view(!plan); });
   A.thumb = async () => { const p = await model.photo(320, 208, { n: 10 }); return p.canvas.toDataURL('image/jpeg', .72); };
   host.dataset.ready = '1';
