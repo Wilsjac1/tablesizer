@@ -25,7 +25,7 @@ export function drawPlan(c, A, p, k, color, ready) {
   of('SCREEN').forEach((l) => put(l.pts, INK, INK, .6));
   of('CHAIRS').forEach((l) => put(l.pts, color ? (l.part === 'seat' ? mix(cloth, '#ffffff', .22) : cloth) : '#ffffff', INK, .9));
   of('TABLE').forEach((l) => put(l.pts, grain(), INK, 1.5));
-  if (S.sh !== 'u' && S.sh !== 'v') { const [x, y] = p(...R.at), dark = color && ['walnut', 'smoked', 'black'].includes(S.top), z = Math.max(10, Math.min(18, k * 6)); c.fillStyle = dark ? '#ffffff' : INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `500 ${z}px Geist, Arial, sans-serif`; c.fillText(A.size(R.t, S.sh), x, y - z * .62); c.font = `400 ${z * .86}px Geist, Arial, sans-serif`; c.fillText(`${R.seats} seats`, x, y + z * .7); }
+  if (!A.quiet && S.sh !== 'u' && S.sh !== 'v') { const [x, y] = p(...R.at), dark = color && ['walnut', 'smoked', 'black'].includes(S.top), z = Math.max(10, Math.min(18, k * 6)); c.fillStyle = dark ? '#ffffff' : INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `500 ${z}px Geist, Arial, sans-serif`; c.fillText(A.size(R.t, S.sh), x, y - z * .62); c.font = `400 ${z * .86}px Geist, Arial, sans-serif`; c.fillText(`${R.seats} seats`, x, y + z * .7); }
   of('PLANT').forEach((l) => put(l.pts, l.closed && color ? (l.part === 'pot' ? '#e4dfd4' : '#c5cbb8') : l.closed ? '#ffffff' : null, INK, l.closed ? .8 : .5, l.closed));
   of('WALLS').forEach((l) => put(l.pts, INK, INK, .6));
   of('WINDOWS').forEach((l) => { const [a, b, d, e] = l.pts; put(rect(a[0], -Z - 6, b[0], -Z), color ? '#f7f5f0' : '#ffffff', INK, 1); put(l.pts, null, INK, .7); void d; void e; });
