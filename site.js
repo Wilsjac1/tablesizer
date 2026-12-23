@@ -1,10 +1,19 @@
 /* TableSizer analytics — privacy-friendly, cookieless. GoatCounter pageviews come from the standard static snippet in each page <head> (build.js). This file only bridges custom events (planner_used, quote_click, newsletter_click, plan_download) to window.goatcounter.count(). See ANALYTICS.md. */
 window.TABLESIZER_ANALYTICS = { provider: 'goatcounter', goatCounterCode: 'tablesizer', cloudflareToken: '' };
 (function (cfg) {
+  // Anonymous counts for our own scoreboard: which page, which tool, where the visit came from. No cookies, no ids.
+  var HIT_URL = 'https://fargowoodworks1.com/api/public/guide/hit';
+  var OUTBOUND = { quote_click: 1 }, TOOL = { planner_used: 1, sizer_used: 1, plan_download: 1 };
+  function hit(kind, detail) {
+    if (location.hostname !== 'tablesizer.com' || !window.navigator || navigator.webdriver || !navigator.sendBeacon) return;
+    try { navigator.sendBeacon(HIT_URL, JSON.stringify({ site: 'tablesizer', kind: kind, path: location.pathname, detail: detail || '', ref: document.referrer || '' })); } catch (err) {}
+  }
+  hit('view');
   window.__tsEvents = [];
   window.tsTrack = function (name, data) {
     var payload = { event: name, data: data || {}, page: location.pathname, ts: new Date().toISOString() };
     window.__tsEvents.push(payload);
+    if (OUTBOUND[name] || TOOL[name]) hit(OUTBOUND[name] ? 'outbound' : 'tool', (data && data.tool) || name);
     if (cfg.provider === 'goatcounter') {
       var tries = 0;
       (function send() {
