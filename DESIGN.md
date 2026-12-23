@@ -6,11 +6,14 @@
 - **Starting room:** 21' x 14', so the first thing people see really works. Verdicts stay honest: under 24" behind a seated guest is "a squeeze".
 - **Color:** gallery white #e6e3dc and #f5f4f0, ink #252522, a quiet olive for "it works", brick red for "it does not". Color comes from the wood, wool and floor. **No blue and no orange anywhere.** The owner rejected a blue version and three recolors of the old layout.
 - **Type:** Geist, 400 and 500. Sentence case.
+- **Below the planner:** each section has its own layout (plan cards, plan sheet, scale-model rooms, rule drawings, furniture on one floor line, guide index). Do not turn them back into matching card grids. Intro lines sit under their heading.
+- **Pictures:** made for this site only. Never use a photo that is on the Fargo Woodworks website (`test.js` checks the old ones stay out), and no stock photos. New photos need the owner's yes first.
 - **Phone:** the model, then the numbers, then the controls.
 
 ## Files
 
 - `calc.js` sizing rules. `app.js` the planner's state, checks, controls and links. `model3d.js` the 3D room (three.js is in `vendor/`, no outside server). `plan.js` the flat floor plan. `studio.js` dragging, dimension lines, exports. `sheets.js` the PDF, DXF and flat drawing.
+- `art.js` the to-scale line drawings, `below.js` the live plan cards and plan sheet under the planner, `img/rooms` and `img/family` the scale-model pictures.
 - `guides.js` page text, `sizes.js` the other calculators, `build.js` page layout.
 
 ## For any agent or bot editing this site

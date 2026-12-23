@@ -53,6 +53,7 @@ function text(sel,v){var e=$(sel);if(e&&e.textContent!==v)e.textContent=v}
 function val(sel,v){var e=$(sel);if(e&&D.activeElement!==e)e.value=v}
 function size(t,sh){return sh==='round'?fmt(t.L)+' round':sh==='v'?'2 × '+fmt(t.L):fmt(t.L)+' × '+fmt(t.W)}
 function go(live){R=api.R=solve(S);var t=R.t;
+ R.options=[{shape:S.sh,label:TP.LABEL[S.sh],L:t.L,W:t.W,seats:R.seats}].concat(R.options.filter(function(o){return o.shape!==S.sh})); // the table on screen comes first
  val('#rl',fmt(S.l));val('#rw',fmt(S.w));val('#tl',fmt(t.L));val('#tw',fmt(t.W));val('#planName',S.name);text('#seatsN',String(S.tl||!S.n?R.seats:S.n));
  $$('[data-set]').forEach(function(b){var k=b.getAttribute('data-set'),v=b.getAttribute('data-v');b.setAttribute('aria-pressed',String(v===null?(k==='door'?!!R.door:!!S[k]):v===String(S[k])))});
  $$('[data-name]').forEach(function(e){var b=$('.sw [data-set='+e.getAttribute('data-name')+'][data-v="'+S[e.getAttribute('data-name')]+'"]');e.textContent=b?b.getAttribute('title'):''});var tw=$('#twField');if(tw)tw.hidden=S.sh==='round'||S.sh==='v';text('#tlLabel',S.sh==='round'?'Diameter':S.sh==='v'?'Each run':'Table length');
@@ -69,14 +70,14 @@ function go(live){R=api.R=solve(S);var t=R.t;
  $$('[data-save-size]').forEach(function(e){e.textContent=sizeLabel+' '+short(S.sh)+' table'});$$('[data-save-seats]').forEach(function(e){e.textContent=R.seats+' people'});$$('[data-save-room]').forEach(function(e){e.textContent=fmt(S.l)+' \u00d7 '+fmt(S.w)+' room'});
  $$('form.save-form').forEach(function(f){f.setAttribute('data-size-label',sizeLabel);f.querySelectorAll('[data-plan-field]').forEach(function(h){var k=h.getAttribute('data-plan-field');if(planState[k]!=null)h.value=planState[k]})});
  var qt=$('#quote');if(qt)qt.href='https://fargowoodworks.com/?'+new URLSearchParams({utm_source:'tablesizer',utm_medium:'referral',utm_campaign:'planner',shape:S.sh,length_in:t.L,width_in:t.W,seats:R.seats,size:t.L+'x'+t.W+'in'}).toString();
- var opt=$('#options');if(opt&&!live){opt.innerHTML=R.options.map(function(x,i){return '<button type="button" data-opt="'+i+'"><b>'+x.label+'</b><span>'+size(x,x.shape)+'</span><span>'+x.seats+' seats</span></button>'}).join('')}
+ var opt=$('#options');if(opt&&!live){opt.innerHTML=R.options.map(function(x,i){return '<button type="button" data-opt="'+i+'"><canvas width="720" height="500"></canvas><b>'+x.label+'</b><span>'+size(x,x.shape)+'</span><span>'+x.seats+' seats</span></button>'}).join('')}
  text('#whySize',R.seats+' people at '+S.s+'\u2033 of table edge each, with '+fmt(Math.max(0,R.low))+' from the table to the nearest wall. '+({rectangle:'A rectangle gives the most seats per foot of room.',boat:'The boat shape widens the middle so people can see down the table.',racetrack:'Rounded ends soften the table and keep the straight-side seats.',round:'At a round table every seat is the same distance from the middle.',u:'The U seats the outside edge only and opens toward the screen.',v:'The V angles both runs toward the screen.'})[S.sh]);
  text('#ph',TP.LABEL[S.sh]+' table '+size(t,S.sh)+', '+R.seats+' seats, in a '+fmt(S.l)+' by '+fmt(S.w)+' room. '+(R.notes[0]?R.notes[0].text:'It fits, with '+fmt(R.low)+' to the nearest wall.'));
  ears.forEach(function(f){f(S,R,!!live)});if(used)track('planner_used')}
 var used=false;
 
 /* ---------- controls ---------- */
-var api=window.TableSizer={S:S,R:null,set:function(p,l){used=true;set(p,l)},fmt:fmt,size:size,door:door,write:write,read:read,on:function(f){ears.push(f);if(R)f(S,R,false)},toast:toast};
+var api=window.TableSizer={S:S,R:null,set:function(p,l){used=true;set(p,l)},fmt:fmt,size:size,alt:function(o){var s=Object.assign({},S,{sh:o.shape,tl:0,tw:0,ox:0,oy:0});return{S:s,R:solve(s),size:size,quiet:true}},door:door,write:write,read:read,on:function(f){ears.push(f);if(R)f(S,R,false)},toast:toast};
 function field(id,fn){var e=$(id);if(!e)return;e.addEventListener('focus',function(){if(e.select)e.select()});e.addEventListener('keydown',function(v){if(v.key==='Enter')e.blur();if(v.key==='ArrowUp'||v.key==='ArrowDown'){v.preventDefault();var i=parse(e.value);if(i){fn(Math.round(i)+(v.key==='ArrowUp'?6:-6));var k={'#rl':S.l,'#rw':S.w,'#tl':R.t.L,'#tw':R.t.W}[id];e.value=fmt(k)}}});e.addEventListener('change',function(){var i=parse(e.value);if(i>0)fn(Math.round(i));else toast('Try a size like 20 or 20\u2032 6\u2033');setTimeout(function(){e.value=fmt({'#rl':S.l,'#rw':S.w,'#tl':R.t.L,'#tw':R.t.W}[id])})})}
 field('#rl',function(i){api.set({l:i})});field('#rw',function(i){api.set({w:i})});
 field('#tl',function(i){api.set({tl:Math.max(30,Math.min(S.l-24,i)),tw:S.sh==='round'||S.sh==='v'?0:R.t.W})});field('#tw',function(i){api.set({tl:R.t.L,tw:Math.max(24,Math.min(S.w-24,i))})});
@@ -87,8 +88,8 @@ if(D.addEventListener)D.addEventListener('click',function(e){var b=e.target.clos
  if(b.id==='less')seat(-1);if(b.id==='more')seat(1);if(b.id==='undo')step(past,next);if(b.id==='redo')step(next,past);
  if(b.id==='noteFix'&&R.notes[0])api.set(R.notes[0].set);
  if(b.id==='fill')api.set({n:0,tl:0,tw:0,ox:0,oy:0});
- if(b.hasAttribute('data-opt')){var o=R.options[+b.getAttribute('data-opt')];if(o)api.set({sh:o.shape,tl:0,tw:0,ox:0,oy:0})}
- if(b.hasAttribute('data-room')){var q=TP.PRESETS[+b.getAttribute('data-room')];api.set({l:q.roomL,w:q.roomW,n:q.seats,sh:q.shape,wall:!!q.wall,c:q.clearance||48,s:q.id==='huddle'||q.id==='training'?30:36,tl:0,tw:0,ox:0,oy:0});track('preset',{preset:q.id})}
+ if(b.hasAttribute('data-opt')){var o=R.options[+b.getAttribute('data-opt')];if(o&&o.shape!==S.sh)api.set({sh:o.shape,tl:0,tw:0,ox:0,oy:0})}
+ if(b.hasAttribute('data-room')){var q=TP.PRESETS[+b.getAttribute('data-room')];api.set({l:q.roomL,w:q.roomW,n:q.seats,sh:q.shape,wall:!!q.wall,c:q.clearance||48,s:q.id==='huddle'||q.id==='training'?30:36,tl:0,tw:0,ox:0,oy:0});track('preset',{preset:q.id});if(b.hasAttribute('data-open'))$('#planner').scrollIntoView()}
  if(b.hasAttribute('data-tab')){$$('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',String(x===b))});$$('[data-pane]').forEach(function(x){x.hidden=x.getAttribute('data-pane')!==b.getAttribute('data-tab')})}
  if(b.id==='share'){(navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(function(){toast('Link copied. It opens this exact room.')},function(){toast('Copy the address from your browser bar.')})}
  if(b.id==='keep')keep();if(b.hasAttribute('data-load')){var row=shelf()[+b.getAttribute('data-load')];if(row){held=JSON.stringify(S);S=api.S=read('?'+row.q);past.push(held);held=null;next=[];go()}}
