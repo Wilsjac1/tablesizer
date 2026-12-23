@@ -2,14 +2,15 @@
 
 - **Who it is for:** interior designers and architects. The test for any change: would a designer put this on screen in front of a client?
 - **Idea:** the room is the interface. A 3D scale model fills the screen, with small controls floating over it. No marketing headline, no pop-up, no sign-up before use.
-- **Works like a drawing tool:** drag walls, table edges, the table and the door. Dimension lines can be typed into. One tap goes to a true plan. Undo, saved layouts, and a scaled PDF sheet, PNG and DXF.
-- **Color:** gallery white #e2dfd8 and #f5f4f0, ink #252522, a quiet olive for "it works", brick red for "it does not". Color comes from the wood, wool and floor. **No blue and no orange anywhere.** The owner rejected a blue version and three recolors of the old layout.
+- **Works like a drawing tool:** drag walls, table edges, the table and the door. Dimension lines can be typed into. One tap goes to a flat floor plan, in color or plain line, with the table size written on it. Present hides every control for a client screen. Undo, saved layouts, and a scaled PDF sheet, PNG and DXF.
+- **Starting room:** 21' x 14', so the first thing people see really works. Verdicts stay honest: under 24" behind a seated guest is "a squeeze".
+- **Color:** gallery white #e6e3dc and #f5f4f0, ink #252522, a quiet olive for "it works", brick red for "it does not". Color comes from the wood, wool and floor. **No blue and no orange anywhere.** The owner rejected a blue version and three recolors of the old layout.
 - **Type:** Geist, 400 and 500. Sentence case.
 - **Phone:** the model, then the numbers, then the controls.
 
 ## Files
 
-- `calc.js` sizing rules. `app.js` the planner's state, checks, controls and links. `model3d.js` the 3D room (three.js is in `vendor/`, no outside server). `studio.js` dragging, dimension lines, exports. `sheets.js` the PDF, DXF and flat drawing.
+- `calc.js` sizing rules. `app.js` the planner's state, checks, controls and links. `model3d.js` the 3D room (three.js is in `vendor/`, no outside server). `plan.js` the flat floor plan. `studio.js` dragging, dimension lines, exports. `sheets.js` the PDF, DXF and flat drawing.
 - `guides.js` page text, `sizes.js` the other calculators, `build.js` page layout.
 
 ## For any agent or bot editing this site
