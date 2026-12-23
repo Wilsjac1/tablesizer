@@ -217,7 +217,9 @@ export class Model {
     this.raf = 0; if (!this.s || !this.w || this.busy) return;
     const v = this.view, w = this.want || v; let moving = false; for (const k of ['yaw', 'pitch']) { const g = w[k] - v[k]; if (Math.abs(g) > .001) { v[k] += g * .16; moving = true; } else v[k] = w[k]; }
     if (moving) this.n = 0;
-    this.pass(this.rt, this.n); this.present(this.rt); if (this.n === 0) this.onFrame && this.onFrame(this); if (this.gliding) { moving = true; this.gliding = false; this.n = -1; }
+    // Settle as fast as this computer allows: more light samples per frame while frames stay quick.
+    const now = performance.now(), gap = now - (this.last || 0); this.last = now; this.per = Math.max(1, Math.min(6, (this.per || 1) + (gap < 19 ? 1 : gap > 27 ? -2 : 0)));
+    this.pass(this.rt, this.n); if (this.n > 1 && !moving) for (let i = 1; i < this.per && this.n < this.goal - 1; i++) this.pass(this.rt, ++this.n); this.present(this.rt); if (this.n === 0) this.onFrame && this.onFrame(this); if (this.gliding) { moving = true; this.gliding = false; this.n = -1; }
     this.n++; if (moving || this.n < this.goal) this.raf = requestAnimationFrame(() => this.tick());
   }
   /** A finished picture at any size, as a canvas. */
