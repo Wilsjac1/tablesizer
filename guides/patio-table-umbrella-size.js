@@ -1,0 +1,34 @@
+module.exports = ({ S, ft, a, table, list, ART }) => {
+  const D = S.TOOLS.patio.data, PL = a('https://purpleleafshop.com/blogs/news/choose-patio-umbrella-size', 'Purple Leaf'), CH = a('https://www.chairish.com/blog/what-size-patio-umbrella-do-i-need/', 'Chairish'),
+    OUT = a('https://liveouter.com/blogs/outdoor-furniture/how-to-choose-the-right-outdoor-dining-table-size', 'Outer'), SL = a('https://slonebrothers.com/patio-table-dimensions/', 'Slone Brothers'),
+    EF = a('https://engineerfix.com/how-heavy-should-an-umbrella-base-be/', 'Engineer Fix'), LIFE = a('https://www.webstaurantstore.com/documents/specsheets/lifetime_44-inch_round_picnic_table_-_specsheet.pdf', 'Lifetime picnic table');
+  const um = (L, W) => { const u = D.umbrella({ L, W }); return (u.count > 1 ? 'Two, ' : '') + D.name(u.d); }, patio = (t) => { const n = D.needs(t); return n.L === n.W ? ft(n.L) + ' square' : `${ft(n.L)} × ${ft(n.W)}`; };
+  const chair = (x, m) => `<path class="ln" d="M${x} 78L${x + 2 * m} 95H${x + 18 * m}M${x + 2 * m} 95V112M${x + 16 * m} 95V112"/>`;
+  const side = ART.svg(196, '<path class="wl thin" d="M4 112H186"/><path class="ln" d="M95 6V108"/><path d="M95 8Q62 12 47 28H143Q128 12 95 8Z" fill="#56614d"/>' + chair(52, 1) + chair(138, -1) + '<path class="ln" d="M78 85V112M112 85V112"/>' + ART.box(71, 83, 48, 2.5, .3) + ART.box(83, 107, 24, 5, 1) + '<path class="gh" d="M47 30V70M71 44V82M143 30V70M119 44V82"/>' + ART.h(47, 71, 50, '24″', 2) + ART.h(119, 143, 50, '24″', 2) + ART.v(168, 28, 112, '7 ft', 2) + ART.h(47, 143, 121, '8 ft umbrella', 2) + ART.h(71, 119, 74, '48″', 2));
+  const six = D.tableFor('rect', 6);
+  return {
+    file: 'patio-table-umbrella-size.html', tool: 'patio', group: 'games', updated: 'December 24, 2026',
+    short: 'Patio table and umbrella size', title: 'Patio Umbrella Size & Patio Table Size Calculator | TableSizer',
+    desc: 'Patio umbrella size is your table plus 4 ft: 8 ft for a 48 inch table, 10 ft for a 6 ft table. Enter your patio and guests to size the table and the shade.',
+    h1: 'Patio table and umbrella size',
+    lede: `Add 4 ft to the longest side of the table to get the umbrella size. A 48 inch table takes an ${um(48, 48)} umbrella and a 6 ft table takes a ${um(72, 38)} one. For the table itself, allow 24 inches of edge for each person and 36 inches of open patio on every side.`,
+    card: ['patio', 'Patio table', '72 × 38 in, 10 ft umbrella'],
+    related: ['picnic-table-dimensions.html', 'dining-table-dimensions.html', 'round-table-sizes.html', 'folding-table-sizes.html'],
+    body: `<h2>Patio umbrella size chart</h2><figure style="margin:0 0 24px;max-width:42rem">${side}<figcaption class="note">A 48 inch table with an 8 ft umbrella, to scale. The shade reaches 24 inches past the table on each side.</figcaption></figure>
+${table(['Table', 'Table plus 4 ft', 'Umbrella to buy'], [[30, 30, 1], [36, 36, 1], [42, 42, 1], [48, 48, 1], [54, 54, 1], [60, 60, 1], [72, 38], [84, 42], [96, 42], [120, 42]].map(([L, W, r]) => [r ? `${L} in round` : `${ft(L)} × ${W} in`, ft(L + 48), um(L, W)]))}
+<p>The 2 ft overhang on each side is the rule ${PL} gives. ${CH} pairs a 4 ft table with an 8 ft umbrella too, and says anything from 7 1/2 to 9 ft works. Purple Leaf's own chart goes one size up for small rounds, with 9 ft over a 40 to 48 inch table. For a square table, Purple Leaf says to measure corner to corner. If you are between sizes, go larger. The sun moves, and the shade slides off the table with it.</p>
+<h2>Patio table size by number of people</h2>${table(['People', 'Rectangle', 'Patio it needs', 'Round', 'Patio it needs'], [2, 4, 6, 8, 10, 12].map((n) => { const r = D.tableFor('rect', n), o = D.tableFor('round', n); return [String(n), `${r.L} × ${r.W} in`, patio(r), o.L > 72 ? 'Too big to reach across' : `${o.L} in`, o.L > 72 ? 'Use a rectangle' : patio(o)]; }))}
+<p>${OUT} plans on the same 24 inches a person and 36 inches from the table to a wall or rail. ${SL} goes as low as 30 to 34 inches. Outdoor armchairs are often wider than dining chairs, so measure yours. If they are over 24 inches wide, use the chair width in place of the 24.</p>
+<h2>How to measure the patio</h2><ol><li>Measure the open floor, not the slab. Take off planters, the grill, steps and the swing of any door.</li><li>Take 6 ft off the length and 6 ft off the width. What is left is the largest table that works.</li><li>Tape that size on the ground, set out two chairs and pull them back.</li><li>If people walk behind the chairs to reach the yard, leave 42 to 48 inches on that side.</li></ol>
+<h2>Umbrella height, hole and base</h2>${list(`<b>Height.</b> The edge should sit about 7 ft off the ground so nobody ducks (${PL}). Check that it clears eaves and branches when it opens and tilts.`, `<b>Hole.</b> Measure the pole and the hole before you order. The hole in one ${LIFE} is 1.7 inches across, so even a slightly thicker pole will not go in.`, `<b>Base under a table.</b> ${EF} gives 30 to 50 lb for a 6 to 7 ft umbrella, 50 to 75 lb up to 9 ft, and 75 to 110 lb up to 11 ft. ${CH} goes a little lighter: 50 to 60 lb for 8 ft and 75 lb for 10 ft.`, '<b>Base on its own.</b> With no table to steady the pole, go heavier than those numbers and follow the umbrella maker. Close it when the wind picks up, whatever the base weighs.')}
+<h2>Long tables and tight patios</h2><p>One round umbrella works up to a table about 9 ft long. Past that, use two, or a rectangle one that matches the table. A rectangle umbrella also suits a narrow patio, where a big round one would hang over the edge or hit the house.</p>
+<p>No room for a base in the middle? A side-post umbrella leaves the table clear, but ${EF} puts its base at 150 lb or more for a 10 ft canopy. Plan where that base will sit so nobody trips on it. For a table with fixed benches, see ${a('picnic-table-dimensions.html', 'picnic table dimensions')}.</p>`,
+    faq: [
+      ['What size umbrella do I need for my patio table?', 'Take the longest side of the table and add 4 ft. That gives 2 ft of shade past the table on each side. Then buy the next size up that stores sell.'],
+      ['What size umbrella for a 48 inch round table?', 'An 8 ft umbrella. A 9 ft one is also a good choice if you want shade over the chairs for more of the day.'],
+      ['What size umbrella for a 6 ft patio table?', `A ${um(72, 38)} umbrella. A 72 inch table plus 48 inches is exactly 10 ft.`],
+      ['What size patio do I need for a table for 6?', `At least ${patio(six).replace(' × ', ' by ')} for a ${six.L} by ${six.W} inch table, or 10 ft square for a 48 inch round. Both leave 36 inches on every side.`],
+      ['How heavy should a patio umbrella base be?', 'Under a table, about 50 to 75 lb for a 9 ft umbrella and 75 to 110 lb for an 11 ft one. An umbrella that stands alone needs more.'],
+    ],
+  };
+};

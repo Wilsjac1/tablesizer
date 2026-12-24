@@ -1,0 +1,15 @@
+import sys; sys.path.insert(0,"/tmp/pics")
+from lib import *
+begin()
+# tall counter piece with two levels: 36 counter and 42 bar
+box(0,14,0,64,18,2.8,'black',.2)
+box(0,14,2.8,66,20,31.4,'offwhite',.3)
+for i in range(17): box(-32+4*i,3.7,3.6,3.3,.8,29.6,'oak',.25,grain='z')
+top(-16.5,8,35,34,36,'walnut',1.8,.8)
+box(17,14,34.2,32,20,6,'offwhite',.3)
+top(17,8,35,34,42,'walnut',1.8,.8)
+bowl(-20,10,36,5.4,'white')
+vase(22,12,42,9,2.9,'clay',4)
+stool(-16.5,-20,0,'cream','oak',26)
+stool(17,-20,0,'saddle','black',30)
+render('stool')

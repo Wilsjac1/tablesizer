@@ -1,0 +1,32 @@
+module.exports = ({ S, ft, a, table, SRC, ART }) => {
+  const T = S.TOOLS.sideboard, z = T.size, P = T.PIECE;
+  const ff = a('https://furniturefair.net/blogs/lc/sideboard-vs-buffet-vs-credenza', 'Furniture Fair'), ei = a('https://www.elizabethinteriors.com/blogs/interior-design-tips/sideboard-vs-buffet-vs-credenza', 'Elizabeth Interiors'), lo = a('https://loomlan.com/pages/sideboard-guide', 'LOOMLAN');
+  const di = a('https://designingidea.com/sideboard-dimensions/', 'Designing Idea'), ge = a('https://blog.gebesa.com/en-us/how-credenzas-optimize-workspace', 'Gebesa');
+  const by = (L, place) => { const r = z(place, 'sideboard', L, 480, 120); return [`${ft(L)}`, `${r.len} in`, r.lo >= 96 ? 'Two in a row' : `${r.lo} to ${Math.min(r.hi, 96)} in`]; };
+  const piece = (x, k) => { const H = P[k].H, b = k === 'credenza' ? 5 : k === 'buffet' ? 7 : 3, w = 54; return ART.box(x, 62 - H, w, H - b, 0.6) + `<path class="ln" d="M${x + 3} ${62 - b}V62M${x + w - 3} ${62 - b}V62"/><path class="cut" d="M${x + w / 2} ${63 - H}V${61 - b}"/>` + `<text x="${x + w / 2}" y="${62 - H - 9}" dy=".35em">${H}″</text><text x="${x + w / 2}" y="73" dy=".35em">${k[0].toUpperCase() + k.slice(1)}</text>`; };
+  const pic = ART.svg(216, `<path class="wl thin" d="M6 62H210"/>` + piece(14, 'sideboard') + piece(81, 'buffet') + piece(148, 'credenza') + '<path class="gh" d="M6 32H210"/>').replace(/viewBox="[^"]*"/, 'viewBox="0 8 216 72"');
+  return {
+    file: 'sideboard-credenza-size.html', tool: 'sideboard', group: 'dining', updated: 'December 24, 2026', short: 'Sideboard and credenza size',
+    title: 'Sideboard, Buffet & Credenza Dimensions | TableSizer', desc: 'Sideboards are usually 60 to 72 inches long, 30 to 36 high and 16 to 22 deep. Size one to your table or wall and see the walkway that is left.',
+    h1: 'Sideboard, buffet and credenza dimensions', lede: 'Most sideboards are 60 to 72 inches long, 30 to 36 inches high and 16 to 22 inches deep. Pick one about three quarters as long as your table, and leave at least 36 inches between its front and the table edge.',
+    card: ['sideboard', 'Sideboard', '54 × 20 in, by a 6 ft table'], related: ['dining-room-size.html', 'dining-table-dimensions.html', 'dining-rug-size.html', 'conference-table-dimensions.html'],
+    body: `<h2>Sideboard, buffet or credenza?</h2><figure style="margin:0 0 24px;max-width:42rem">${pic}<figcaption class="note">The heights our calculator uses, seen from the front. The dashed line is a 30 inch table top.</figcaption></figure>
+${table(['Piece', 'Usual height', 'Usual depth', 'What sets it apart'], [['Sideboard', P.sideboard.range + ' in', '16 to 22 in', 'Short legs or a base on the floor, most storage'], ['Buffet', P.buffet.range + ' in', '18 to 22 in', 'Longer legs, a better height for serving'], ['Credenza', P.credenza.range + ' in', '16 to 20 in', 'Low and long, often with sliding doors']])}
+<p>The words overlap, and stores use them loosely. ${ei} lists credenzas at 24 to 32 inches high, while ${ff} says 30 to 34. Go by the tape measure, not the name.</p>
+<h2>What length goes with your table</h2>${table(['Table', 'Good length', 'Range that works'], [60, 72, 84, 96, 108, 120].map((L) => by(L, 'dining')))}
+<p>The range is 65 to 85 percent of the table, from ${ff}. ${lo} puts it another way: 12 to 24 inches shorter than the table. For a 6 ft table both come out at about 48 to 60 inches. We aim for the middle and round down to 6 inches.</p>
+<p>The wall gets a vote too. Keep at least 6 inches open at each end. Elizabeth Interiors suggests 12 to 18, which looks better if you have it. Leave out any part of the wall where a door swings or a heat register blows.</p>
+<h2>How much space to leave in front</h2><ul><li><b>36 inches</b> from the cabinet to the table edge is the least. ${SRC.nkba} use the same number to edge past someone seated.</li><li><b>42 to 48 inches</b> lets people serve from it, and lets doors open while others stay seated (${ff}).</li></ul>
+<p>Hinged doors swing out about 16 to 18 inches and drawers nearly as far. If the space is tight, look for sliding doors or a 16 inch deep piece. The ${a('dining-room-size.html', 'dining room size calculator')} takes the sideboard off the room before it picks a table.</p>
+<h2>Choosing a height and depth</h2><p>${di} says a sideboard should be at least as tall as the dining table. A few inches taller is easier on your back when you serve. Buffets at 36 inches match a kitchen counter. Under a window, a credenza at 30 inches or lower usually clears the sill, but measure it.</p>
+<p>Depth is about plates. The back panel and frame use up 2 to 3 inches, so an 18 inch cabinet holds about 15 inches inside. Measure your largest platter before you choose. Go shallower only when the walkway needs it.</p>
+<h2>Credenza dimensions for a meeting room</h2>${table(['Meeting table', 'Good length', 'Range that works'], [96, 120, 144, 168].map((L) => by(L, 'conf')))}
+<p>Office credenzas run 48 to 96 inches wide and 16 to 24 inches deep, and ${ge} builds them at 24, 30 and 41 inches high. Thirty lines up with the table. The taller one works as a standing counter for coffee and lunch. Past 96 inches, put two in a row.</p>
+<p>If a screen hangs above it, check that the top of the credenza and anything on it stay below the picture. If electronics go inside, ask for vents and a cable opening in the back. Our ${a('conference-room-layout-guide.html', 'conference room layout guide')} covers the rest of the room.</p>`,
+    faq: [['What are the standard dimensions of a sideboard?', 'About 60 to 72 inches long, 30 to 36 inches high and 16 to 22 inches deep. Small ones start around 36 to 48 inches long.'],
+      ['How tall is a buffet table?', 'Usually 32 to 38 inches. 36 inches is a comfortable height for serving and sits about 6 inches above a dining table.'],
+      ['How long should a sideboard be for a 6 ft table?', `About ${z('dining', 'sideboard', 72, 480, 120).len} inches. Anything from 48 to 60 inches looks right, as long as the wall leaves at least 6 inches free at each end.`],
+      ['How much space do you need between a sideboard and a dining table?', 'At least 36 inches from the front of the sideboard to the table edge. Allow 42 to 48 inches if people serve from it while others sit.'],
+      ['What is the difference between a credenza and a sideboard?', 'A credenza is lower, often 24 to 34 inches high, and usually long and slim. A sideboard is 30 to 36 inches high with more storage. Many stores use both names for the same piece.']],
+  };
+};

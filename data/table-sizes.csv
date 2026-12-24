@@ -1,0 +1,328 @@
+id,group,seller,product,shape,length_in,width_in,height_in,seats_min,seats_max,extends,url
+1,dining,Bassett Furniture,Atlas Round Dining Table,round,48,48,30,2,4,no,https://www.bassettfurniture.com/pdp/dining-tables/atlas-round-dining-table/70038.html
+2,dining,Bassett Furniture,Harvest Rectangle Dining Table,rect,72,42,30,4,6,no,https://www.bassettfurniture.com/pdp/dining-tables/harvest-rectangle-dining-table/69057.html
+3,dining,Bassett Furniture,HideAway Solid Maple Gathering Extendable Dining Table,rect,64,57,30,8,8,yes,https://www.bassettfurniture.com/pdp/dining-tables/hideaway-solid-maple-gathering-extendable-dining-table/72833.html
+4,dining,Bassett Furniture,Andora Dining Table,rect,96,40,30,,,no,https://www.bassettfurniture.com/pdp/dining-tables/andora-dining-table/72563.html
+5,dining,Bassett Furniture,Radford Dining Table,rect,90,42,30,,,no,https://www.bassettfurniture.com/pdp/dining-tables/radford-dining-table/73660.html
+6,dining,Bassett Furniture,Crossbuck Live Edge Rectangle Dining Table,rect,90,42,30,6,8,no,https://www.bassettfurniture.com/pdp/dining-tables/crossbuck-live-edge-rectangle-dining-table/69067.html
+7,dining,Bassett Furniture,Catalina Woven Round Dining Table with Glass Top,round,54,54,30,,,no,https://www.bassettfurniture.com/pdp/dining-tables/catalina-woven-round-dining-table-with-glass-top/73448.html
+8,dining,Bassett Furniture,Erin Round Marble Dining Table,round,36,36,30,,,no,https://www.bassettfurniture.com/pdp/dining-tables/erin-round-marble-dining-table/73455.html
+9,dining,Bassett Furniture,Copenhagen Round Dining Table,round,48,48,30,,,no,https://www.bassettfurniture.com/pdp/dining-tables/copenhagen-round-dining-table/72455.html
+10,dining,Bassett Furniture,Astor Rectangle Dining Table,rect,108,42,30,6,8,no,https://www.bassettfurniture.com/pdp/dining-tables/astor-rectangle-dining-table/70031.html
+11,dining,Bassett Furniture,Coventry Round Dining Table,round,48,48,30,4,6,no,https://www.bassettfurniture.com/pdp/dining-tables/coventry-round-dining-table/71937.html
+12,dining,Bassett Furniture,Harvest Live Edge Rectangle Dining Table,rect,72,42,30,4,6,no,https://www.bassettfurniture.com/pdp/dining-tables/harvest-live-edge-rectangle-dining-table/69734.html
+13,dining,Bassett Furniture,Newbury Coved Dining Table,rect,96,40,30,8,8,no,https://www.bassettfurniture.com/pdp/dining-tables/newbury-coved-dining-table/72856.html
+14,dining,Bassett Furniture,HideAway Solid Maple Rectangle Extendable Dining Table,rect,72,42,30,,,yes,https://www.bassettfurniture.com/pdp/dining-tables/hideaway-solid-maple-rectangle-extendable-dining-table/72831.html
+15,dining,Bassett Furniture,Origins Nichols Round Dining Table,round,44,44,30,2,4,no,https://www.bassettfurniture.com/pdp/dining-tables/origins-nichols-round-dining-table/71594.html
+16,dining,Bassett Furniture,Crossbuck Rectangle Dining Table,rect,72,42,30,4,6,no,https://www.bassettfurniture.com/pdp/dining-tables/crossbuck-rectangle-dining-table/69063.html
+17,dining,Bassett Furniture,Rowan Round Dining Table,round,48,48,30,2,4,no,https://www.bassettfurniture.com/pdp/dining-tables/rowan-round-dining-table/69769.html
+18,dining,Bassett Furniture,HideAway Solid Maple Boat Shaped Extendable Dining Table,boat,72,42,30,,,yes,https://www.bassettfurniture.com/pdp/dining-tables/hideaway-solid-maple-boat-shaped-extendable-dining-table/72832.html
+19,dining,Bassett Furniture,HideAway Solid Maple Oval Extendable Dining Table,oval,62,42,30,,,yes,https://www.bassettfurniture.com/pdp/dining-tables/hideaway-solid-maple-oval-extendable-dining-table/72830.html
+20,dining,Bassett Furniture,Liam Round Dining Table,round,48,48,30,2,4,no,https://www.bassettfurniture.com/pdp/dining-tables/liam-round-dining-table/70821.html
+21,dining,Ethan Allen,Cameron Rustic Dining Table,rect,86,42,30,,8,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-rustic-dining-table/156824B.html
+22,dining,Ethan Allen,Cameron Rustic Round Dining Table,round,48,48,30,,,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-rustic-round-dining-table/156763.html
+23,dining,Ethan Allen,Teresa Glass-Top Round Dining Table,round,54,54,30,,,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/teresa-round-glass-dining-table/196004.html
+24,dining,Ethan Allen,Piermont Round Extension Dining Table,round,48,48,30.25,,4,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/piermont-round-extension-dining-table/C56213.html
+25,dining,Ethan Allen,Piermont Round Extension Dining Table,round,60,60,30.25,,6,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/piermont-round-extension-dining-table/C56213.html
+26,dining,Ethan Allen,Aelin Rectangular Extension Dining Table,rect,72,38,30,,6,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/aelin-rectangular-extension-dining-table/C56544.html
+27,dining,Ethan Allen,Cameron Dining Table,rect,86,42,30,,,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-dining-table/156714B.html
+28,dining,Ethan Allen,Cooper Round Dining Table,round,42,42,30,,4,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cooper-round-dining-table/156733.html
+29,dining,Ethan Allen,Cooper Round Dining Table,round,48,48,30,,,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cooper-round-dining-table/156733.html
+30,dining,Ethan Allen,Corin Rough-Sawn Round Extension Dining Table,round,48,48,30,,4,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/corin-rough-sawn-round-extension-dining-table/CorinRndTableRS.html
+31,dining,Ethan Allen,Corin Rough-Sawn Round Extension Dining Table,round,60,60,30,,6,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/corin-rough-sawn-round-extension-dining-table/CorinRndTableRS.html
+32,dining,Ethan Allen,Piermont Extension Dining Table with Double Pedestal,rect,68,38,30.25,,6,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/piermont-extension-dining-table/C56203.html
+33,dining,Ethan Allen,Cameron Round Dining Table,round,42,42,30,,4,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-round-dining-table/156743.html
+34,dining,Ethan Allen,Cameron Round Dining Table,round,48,48,30,,,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-round-dining-table/156743.html
+35,dining,Ethan Allen,"Corin Trestle Dining Table, Fixed Top",rect,86,44,30,,8,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/corin-trestle-dining-table/C56324.html
+36,dining,Ethan Allen,Abbott Double Pedestal Dining Table,rect,74,46,30,,,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/abbott-dining-table/346414.html
+37,dining,Ethan Allen,Stanton Dining Table,round,60,60,30,,4,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/stanton-round-dining-table/276003.html
+38,dining,Ethan Allen,Stanton Dining Table,round,72,72,30,,6,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/stanton-round-dining-table/276003.html
+39,dining,Ethan Allen,Cameron Extension Dining Table,rect,86,42,30,,,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-extension-dining-table/156704B.html
+40,dining,Ethan Allen,Gracedale Round Dining Table,round,48,48,29.75,4,4,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/gracedale-round-dining-table/366203.html
+41,dining,Ethan Allen,Gracedale Round Dining Table,round,60,60,29.75,6,6,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/gracedale-round-dining-table/366203.html
+42,dining,Ethan Allen,Hazelton Modern Round Dining Table,round,36,36,30,,2,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/hazelton-round-dining-table/146733.html
+43,dining,Ethan Allen,Hazelton Modern Round Dining Table,round,48,48,30,,4,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/hazelton-round-dining-table/146733.html
+44,dining,Ethan Allen,Hazelton Modern Round Dining Table,round,60,60,30,,6,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/hazelton-round-dining-table/146733.html
+45,dining,Ethan Allen,Aelin Round Dining Table,round,48,48,30.5,,4,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/aelin-round-dining-table/C56543.html
+46,dining,Ethan Allen,Aelin Round Dining Table,round,60,60,30.5,,6,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/aelin-round-dining-table/C56543.html
+47,dining,Ethan Allen,Sanders Dining Table,rect,76,46,30,,,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/sanders-dining-table/306123.html
+48,dining,Ethan Allen,Barrymore Expandable Oak Dining Table,rect,72,42,30,,,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/barrymore-oak-dining-table/366334.html
+49,dining,Ethan Allen,Corin Round Extension Dining Table,round,48,48,30,,4,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/corin-round-extension-dining-table/C56343.html
+50,dining,Ethan Allen,Corin Round Extension Dining Table,round,60,60,30,,6,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/corin-round-extension-dining-table/C56343.html
+51,dining,Ethan Allen,Andie Dining Table,rect,81.25,44,30,4,6,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/andie-dining-table/196003.html
+52,dining,Ethan Allen,Cameron Extension Rustic Dining Table,rect,86,42,30,,,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-extension-rustic-dining-table/156804B.html
+53,dining,Ethan Allen,Hoyt Rectangular Dining Table,rect,75,36,30,,8,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/hoyt-rectangular-dining-table/146743.html
+54,dining,Ethan Allen,Cooper Rustic Round Dining Table,round,60,60,30,,,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cooper-rustic-round-dining-table/156753.html
+55,dining,Chilton Furniture,Rigby Dining Table,round,48,48,30,4,4,no,https://www.chiltons.com/products/rigby-dining-table-white-oak
+56,dining,Chilton Furniture,Hygge Dining Table,rect,84,42,30,,,no,https://www.chiltons.com/products/hygge-dining-table-maple
+57,dining,Chilton Furniture,Hygge Dining Table,rect,78,36,30,,,no,https://www.chiltons.com/products/hygge-dining-table-maple
+58,dining,Chilton Furniture,Knox Dining Table,rect,76,36,30,6,6,no,https://www.chiltons.com/products/knox-dining-table-walnut
+59,dining,Chilton Furniture,Shaker Round Dining Table,round,42,42,30,,,no,https://www.chiltons.com/products/shaker-round-dining-table-cherry-maine
+60,dining,Chilton Furniture,Shaker Round Dining Table,round,48,48,30,,,no,https://www.chiltons.com/products/shaker-round-dining-table-cherry-maine
+61,dining,Chilton Furniture,Shaker Round Dining Table,round,60,60,30,,,no,https://www.chiltons.com/products/shaker-round-dining-table-cherry-maine
+62,dining,Chilton Furniture,Union Dining Table,rect,81,38,30,6,8,no,https://www.chiltons.com/products/union-dining-table-walnut
+63,dining,Chilton Furniture,Highland Dining Table,rect,84,36,30,,,no,https://www.chiltons.com/products/highland-dining-table-white-oak
+64,dining,Chilton Furniture,Atlas Dining Table,rect,72,38,30,6,8,no,https://www.chiltons.com/products/atlas-dining-table-cherry
+65,dining,Chilton Furniture,Shaker Rectangular Extension Dining Table,rect,48,42,30,,,yes,https://www.chiltons.com/products/shaker-rectangular-extension-dining-table-walnut
+66,dining,Rooms To Go,Eris Round Dining Table,round,42,42,30,,,no,https://www.roomstogo.com/furniture/product/eris-white-and-black-round-dining-table/4222149P
+67,dining,Rooms To Go,Demerest IV Dining Table,rect,47.25,35.5,29.75,,,no,https://www.roomstogo.com/furniture/product/demerest-iv-off-white-dining-table/85082914
+68,dining,Rooms To Go,Winslow Rectangle Dining Table,rect,78,41.75,30.25,,,no,https://www.roomstogo.com/furniture/product/winslow-brown-cherry-finish-rectangle-dining-table/42193538
+69,dining,Rooms To Go,Westover Hills II Rectangle Dining Table,rect,76,36,30,,,no,https://www.roomstogo.com/furniture/product/westover-hills-ii-brown-rectangle-dining-table/4206711P
+70,dining,Rooms To Go,"Linton Park Round Dining Table, 48 in",round,48,48,30,,,no,https://www.roomstogo.com/furniture/product/linton-park-silver-round-dining-table/4207904P
+71,dining,Rooms To Go,Gasteiger Rectangular Dining Table,rect,120,42,30,,,no,https://www.roomstogo.com/furniture/product/gasteiger-black-rectangular-dining-table/85001279
+72,dining,Rooms To Go,Sanpat II Dining Table,rect,98,44,30.5,,,no,https://www.roomstogo.com/furniture/product/sanpat-ii-brown-dining-table/85000669
+73,dining,Rooms To Go,Axia 54 in Square Dining Table,square,54,54,29.5,,,no,https://www.roomstogo.com/furniture/product/axia-black-54--square-dining-table/4323003P
+74,dining,Rooms To Go,Viola Rectangular Dining Table,rect,72,40,30.5,,,no,https://www.roomstogo.com/furniture/product/viola-black-rectangular-marble-top-dining-table/42168131
+75,dining,Rooms To Go,Ziercher II Dining Table,round,37.75,37.75,29.5,,,no,https://www.roomstogo.com/furniture/product/ziercher-ii-walnut-dining-table/85032402
+76,dining,Rooms To Go,Kendall Oval Dining Table,oval,88,42,30,,,no,https://www.roomstogo.com/furniture/product/kendall-natural-oval-dining-table/4202029P
+77,dining,Rooms To Go,Grand Falls Dining Table,rect,78,38,30,,,no,https://www.roomstogo.com/furniture/product/grand-falls-natural-brown-dining-table/4218108P
+78,dining,Rooms To Go,Julian Square Leg Table,square,40,40,30,,,yes,https://www.roomstogo.com/furniture/product/julian-natural-square-dining-table/42140929
+79,dining,Rooms To Go,Rosepointan Dining Table,rect,79,35,29.75,,,no,https://www.roomstogo.com/furniture/product/rosepointan-white-dining-table/84804561
+80,dining,Rooms To Go,Wannalancet Dining Table,round,34.5,34.5,30,,,no,https://www.roomstogo.com/furniture/product/wannalancet-natural-dining-table/85001166
+81,dining,Rooms To Go,Provence Round Dining Table,round,54,54,30,,,no,https://www.roomstogo.com/furniture/product/provence-brown-round-dining-table/4220323P
+82,dining,Rooms To Go,Mokema Dining Table,rect,68,32.5,30,,,no,https://www.roomstogo.com/furniture/product/mokema-blue-dining-table/85012222
+83,dining,Rooms To Go,Rosolli Round Dining Table,round,47,47,30,,,no,https://www.roomstogo.com/furniture/product/rosolli-black-round-dining-table/42201208
+84,dining,Rooms To Go,Treepine Dining Table,rect,50.25,27.75,29.75,,,no,https://www.roomstogo.com/furniture/product/treepine-white-dining-table/40100151
+85,dining,Rooms To Go,Szold Dining Table,oval,80,42.25,30.75,,,no,https://www.roomstogo.com/furniture/product/szold-black-dining-table/85042352
+86,dining,Rooms To Go,Bastone Dining Table,rect,71,39,30.5,,,no,https://www.roomstogo.com/furniture/product/bastone-silver-dining-table/4225466P
+87,dining,Rooms To Go,Logan Fields Dining Table,rect,92,42,30.75,,,no,https://www.roomstogo.com/furniture/product/logan-fields-dark-brown-dining-table/4209420P
+88,dining,Rooms To Go,Sausalito Dining Table,rect,76,44,30,,,yes,https://www.roomstogo.com/furniture/product/sausalito-brown-dining-table/42133760
+89,dining,Rooms To Go,Padina Dining Table,square,38.25,38.25,30.25,,,no,https://www.roomstogo.com/furniture/product/padina-white-dining-table/40100062
+90,dining,Rooms To Go,Casselton Round Dining Table,round,54,54,30,,,no,https://www.roomstogo.com/furniture/product/casselton-brown-54-in.-round-dining-table/42260822
+91,dining,Rooms To Go,Fritcha Dining Table,oval,94.5,44.25,30.5,,,no,https://www.roomstogo.com/furniture/product/fritcha-brown-dining-table/40283575
+92,dining,Rooms To Go,Narain Dining Table,square,35.5,35.5,30.5,,,no,https://www.roomstogo.com/furniture/product/narain-brown-dining-table/40200127
+93,dining,World Market,Handler Round Wood Mid Century Dining Table,round,42,42,31,,4,no,https://www.worldmarket.com/p/handler-round-wood-mid-century-dining-table-137865.html
+94,dining,World Market,Solebay Round Wood Dining Table,round,59,59,31,,6,no,https://www.worldmarket.com/p/solebay-round-wood-dining-table-57009634.html
+95,dining,World Market,Samvel A Frame Trestle Farmhouse Dining Table,rect,57,36,30,,6,no,https://www.worldmarket.com/p/samvel-brown-wood-a-frame-trestle-farmhouse-dining-table-57013403.html
+96,dining,World Market,Safia Round Wood Fluted Pedestal Dining Table,round,54,54,30,,4,no,https://www.worldmarket.com/p/safia-round-wood-fluted-pedestal-dining-table-57012305.html
+97,dining,World Market,Isabel Walnut Mid Century Extension Dining Table,rect,48,42,30,4,4,yes,https://www.worldmarket.com/p/isabel-walnut-mid-century-extension-dining-table-622501.html
+98,dining,World Market,Ashentree Round Pine Wood Pedestal Dining Table,round,42,42,29.88,,4,no,https://www.worldmarket.com/p/ashentree-round-pine-wood-pedestal-dining-table-57011495.html
+99,dining,World Market,Marlborough Reclaimed Pine Block Leg Dining Table,rect,84,39,30,,8,no,https://www.worldmarket.com/p/marlborough-reclaimed-pine-wood-block-leg-dining-table-57010122.html
+100,dining,World Market,Regan Reclaimed Wood Asymmetrical Dining Table,irregular,84,39,30,,7,no,https://www.worldmarket.com/p/regan-antique-reclaimed-wood-asymmetrical-dining-table-57008813.html
+101,dining,World Market,Hornby Wood Pillar Leg Geo Dining Table,rect,98,44,30.3,,8,no,https://www.worldmarket.com/p/hornby-wood-pillar-leg-geo-dining-table-127249.html
+102,dining,World Market,Kenne Ash Wood Waterfall Dining Table,rect,64,34,30,,4,no,https://www.worldmarket.com/p/kenne-ash-wood-waterfall-dining-table-57011120.html
+103,dining,World Market,Bicknell Natural Wood Trestle Dining Table,rect,84,39,30,,6,no,https://www.worldmarket.com/p/bicknell-natural-wood-trestle-dining-table-57010116.html
+104,dining,World Market,Anders Reclaimed Pine and Metal Dining Table,rect,72,42,31,,6,no,https://www.worldmarket.com/p/anders-reclaimed-pine-and-metal-dining-table-57001532.html
+105,dining,World Market,Indio Round Reclaimed Pine Dining Table,round,42,42,30,,,no,https://www.worldmarket.com/p/indio-round-natural-gray-reclaimed-pine-dining-table-122342.html
+106,dining,World Market,Indio Round Reclaimed Pine Dining Table,round,55,55,30,,,no,https://www.worldmarket.com/p/indio-round-natural-gray-reclaimed-pine-dining-table-122342.html
+107,dining,World Market,Oxford Matte White and Natural Wood Dining Table,rect,63,31.5,30.12,,6,no,https://www.worldmarket.com/p/oxford-matte-white-and-natural-wood-dining-table-119568.html
+108,dining,World Market,Oxford Matte White and Natural Wood Dining Table,rect,79.14,42.92,29.93,,8,no,https://www.worldmarket.com/p/oxford-matte-white-and-natural-wood-dining-table-119568.html
+109,dining,World Market,Sienna Round Reclaimed Pine and Iron Dining Table,round,42,42,30,,4,no,https://www.worldmarket.com/p/sienna-round-reclaimed-pine-and-iron-dining-table-42-inch-129780.html
+110,dining,World Market,James Round Wood Mid Century Dining Table,round,41.25,41.25,29.25,,4,no,https://www.worldmarket.com/p/james-round-wood-mid-century-dining-table-57010313.html
+111,dining,World Market,Post Reclaimed Pine Trestle Dining Table,rect,96,39,30,,8,no,https://www.worldmarket.com/p/post-antique-natural-reclaimed-pine-trestle-dining-table-57014296.html
+112,dining,World Market,Alain Reclaimed Pine Wood Dining Table,rect,84,42,30,,8,no,https://www.worldmarket.com/p/alain-reclaimed-pine-wood-dining-table-57001363.html
+113,dining,World Market,Helena Wood Pillar Leg Dining Table,rect,90,42,30.3,,8,no,https://www.worldmarket.com/p/helena-wood-pillar-leg-dining-table-132014.html
+114,dining,World Market,Fenton Rounded Splayed Leg Dining Table,rect,79.87,40,30,,6,no,https://www.worldmarket.com/p/fenton-warm-walnut-rounded-splayed-leg-dining-table-637081.html
+115,dining,World Market,Leopold Reclaimed Pine Grooved Leg Dining Table,rect,84,40,30,,6,no,https://www.worldmarket.com/p/leopold-brushed-ebony-reclaimed-pine-grooved-leg-dining-table-57012233.html
+116,dining,World Market,Ameline Reclaimed Pine Dining Table,rect,96,39,30,,8,no,https://www.worldmarket.com/p/ameline-java-brown-reclaimed-pine-dining-table-57013759.html
+117,dining,World Market,Safia Wood Fluted Slab Leg Extension Dining Table,rect,66,40,30,,,yes,https://www.worldmarket.com/p/safia-wood-fluted-slab-leg-extension-dining-table-57012304.html
+118,dining,World Market,Cailen Live Edge Wood and Resin Dining Table,rect,72,36,30.2,,6,no,https://www.worldmarket.com/p/cailen-mocha-live-edge-wood-and-resin-dining-table-589815.html
+119,dining,World Market,Banjar Round Wood Pedestal Dining Table,round,42,42,30,,4,no,https://www.worldmarket.com/p/banjar-round-charred-ember-wood-pedestal-dining-table-135897.html
+120,dining,World Market,Banjar Round Wood Pedestal Dining Table,round,60,60,30,,6,no,https://www.worldmarket.com/p/banjar-round-charred-ember-wood-pedestal-dining-table-135897.html
+121,dining,World Market,Stenhouse Wood Modern Dining Table,rect,63,35.5,30,,6,no,https://www.worldmarket.com/p/stenhouse-wood-modern-dining-table-122881.html
+122,dining,World Market,Stenhouse Wood Modern Dining Table,rect,84.5,36,30,,8,no,https://www.worldmarket.com/p/stenhouse-wood-modern-dining-table-122881.html
+123,dining,Modway,Amistad 60 Inch Marble Dining Table,rect,60,36,30.4,4,6,no,https://modway.com/products/amistad-60-inch-marble-dining-table-by-modway-eei-7515
+124,dining,Modway,Crossroads 47 in Round Wood Dining Table,round,47,47,29,,4,no,https://modway.com/products/crossroads-47-round-wood-dining-table-by-modway-eei-3847
+125,dining,Modway,Caspian 72 in Oval Concrete Dining Table,oval,72,36.1,30,6,8,no,https://modway.com/products/caspian-72-oval-concrete-dining-table
+126,dining,Modway,Lippa Oval Artificial Marble Dining Table,oval,48,27.5,28.5,,,no,https://modway.com/products/lippa-oval-artificial-marble-dining-table-by-modway-eei-2021
+127,dining,Modway,Lippa Square Wood Dining Table,square,48,48,28.5,4,4,no,https://modway.com/products/lippa-square-wood-dining-table-by-modway-eei-1125
+128,dining,Modway,Oracle 69 in Rectangle Dining Table,rect,69,34,29.5,,8,no,https://modway.com/products/oracle-69-rectangle-dining-table
+129,dining,Modway,Zinque 36 in Artificial Marble Dining Table,not stated,35.5,35.5,30,,,no,https://modway.com/products/zinque-36-artificial-marble-dining-table-1
+130,dining,Modway,Verne 28 in Square Dining Table,square,27.5,27.5,29,,,no,https://modway.com/products/verne-28-square-dining-table
+131,dining,Modway,Amuse 40 in Dining Table,not stated,39.5,39.5,29.5,4,4,no,https://modway.com/products/amuse-40-dining-table
+132,dining,Modway,Ardor 96 in Live Edge Acacia Wood Dining Table,rect,96,42,30,10,10,no,https://modway.com/products/ardor-96-live-edge-acacia-wood-acacia-wood-dining-table
+133,dining,Modway,Amistad 86 Inch Marble Dining Table,rect,86,39,30.4,8,10,no,https://modway.com/products/amistad-86-inch-marble-dining-table-by-modway-eei-7514
+134,dining,Modway,Lippa Round 60 in Dining Table,round,60,60,28.5,4,4,no,https://modway.com/products/lippa-round-60-dining-table-by-modway-eei-1120
+135,dining,Modway,Verne 24 in Square Dining Table,square,24,24,29,,,no,https://modway.com/products/verne-24-square-dining-table-1
+136,dining,Modway,Lippa Oval Artificial Travertine Dining Table,oval,60,35.5,29,6,6,no,https://modway.com/products/lippa-oval-artificial-travertine-dining-table-by-modway-eei-6757
+137,dining,Modway,Ashlan 110 in Rectangle Dining Table,rect,110.3,39.5,29.6,10,10,no,https://modway.com/products/ashlan-110-rectangle-dining-table-by-modway-eei-7463
+138,dining,Modway,Ashcroft 69 in Rectangular Dining Table,rect,69.3,33.9,29.5,4,6,no,https://modway.com/products/ashcroft-69-rectangular-dining-table-by-modway-eei-7466
+139,dining,Modway,Column 47 in Round Pine Wood Dining Table,round,47,47,30,,,no,https://modway.com/products/column-47-round-pine-wood-dining-table
+140,dining,Modway,Stitch 71 in Round Pine Wood Dining Table,round,71,71,29.5,,,no,https://modway.com/products/stitch-71-round-pine-wood-dining-table
+141,dining,Nathan James,Solace Wood Dining Table,rect,68.5,32.3,29.4,6,6,no,https://nathanjames.com/products/wood-dining-table-for-6-with-u-shaped-legs
+142,dining,Nathan James,Briggs Dining Table,rect,69.9,31.5,30,6,6,no,https://nathanjames.com/products/wood-modern-farmhouse-dining-table
+143,dining,Nathan James,Willow Dining Table,rect,70,31.5,30,6,6,no,https://nathanjames.com/products/bohemian-natural-wood-rattan-dining-table
+144,dining,Greenington,Aria Dining Table,rect,72,36,29.5,,,no,https://greenington.com/products/aria-dining-table
+145,dining,Greenington,Aria Dining Table,rect,84,42,29.5,,,no,https://greenington.com/products/aria-dining-table
+146,dining,Greenington,Sitka Dining Table,not stated,36,36,30,,,no,https://greenington.com/products/sitka-dining-table-1
+147,dining,Greenington,Soho Dining Table,round,36,36,28.66,,,no,https://greenington.com/products/soho-dining-table
+148,dining,Greenington,Hudson Dining Table,rect,78,42,29.5,,,yes,https://greenington.com/products/hudson-dining-table
+149,dining,Greenington,Erikka Dining Table,rect,78,36,30,,,yes,https://greenington.com/products/erikka-dining-table
+150,dining,Greenington,Luna Dining Table,not stated,48,48,30,4,6,no,https://greenington.com/products/luna-dining-table-caviar
+151,dining,Greenington,Sonoma Dining Table,rect,79.75,40,30,,,no,https://greenington.com/products/sonoma-dining-table
+152,dining,Greenington,Hanna Dining Table,rect,72,36,30,6,6,no,https://greenington.com/products/hanna-dining-table-1
+153,dining,Greenington,Marseilles Dining Table,rect,60,36,30,,,no,https://greenington.com/products/marseilles-dining-table
+154,dining,Greenington,Marseilles Dining Table,rect,72,36,30,,,no,https://greenington.com/products/marseilles-dining-table
+155,dining,Greenington,Marseilles Dining Table,rect,84,40,30,,,no,https://greenington.com/products/marseilles-dining-table
+156,dining,Greenington,Azara Dining Table,rect,72.12,36.06,29.53,,,no,https://greenington.com/products/azara-dining-table
+157,dining,Greenington,Suuri Dining Table,round,60,60,30,,,no,https://greenington.com/products/suuri-dining-table
+158,dining,Greenington,Currant Dining Table,rect,72,36,30,,,yes,https://greenington.com/products/currant-dining-table-black-walnut
+159,dining,Greenington,Vetra Dining Table,rect,84,38,29.5,,,no,https://greenington.com/products/vetra-dining-table
+160,dining,Hooker Furnishings,Driftwood 72in Round Dining Table,round,72,72,30,,,no,https://hookerfurnishings.com/driftwood-72in-round-dining-table-6820-75203-85
+161,dining,Hooker Furnishings,Driftwood 60 in Round Dining Table,round,60,60,30,,,no,https://hookerfurnishings.com/driftwood-60in-round-dining-table-6820-75223-85
+162,dining,Hooker Furnishings,Eleana Round Dining Table,round,48,48,30,,,no,https://hookerfurnishings.com/eleana-round-dining-table-7252-75213-00
+163,dining,Hooker Furnishings,Castella 60in Round Dining Table,round,60,60,30,,6,no,https://hookerfurnishings.com/castella-60in-round-dining-table-5878-75203-80
+164,dining,Hooker Furnishings,Rhapsody Rectangle Dining Table,rect,88,46,30,,,yes,https://hookerfurnishings.com/rhapsody-rectangle-dining-table-5070-75207
+165,dining,Hooker Furnishings,Rhapsody 60 in. Round Dining Table,round,60,60,30,,6,no,https://hookerfurnishings.com/rhapsody-60-in-round-dining-table-5070-75203
+166,dining,Hooker Furnishings,Serenity Topsail Rectangle Dining Table,rect,86,44,30.25,,,yes,https://hookerfurnishings.com/serenity-topsail-rectangle-dining-table-with-2-18in-leaves-6350-75207-80
+167,dining,Hooker Furnishings,Eleana Round Dining Table with One 20-inch Leaf,round,54,54,30,,,yes,https://hookerfurnishings.com/eleana-round-dining-table-with-one-20-inch-leaf-7252-75203-85
+168,dining,Hooker Furnishings,Nouveau Chic Round Pedestal Dining Table,round,60,60,30,,,no,https://hookerfurnishings.com/nouveau-chic-round-pedestal-dining-table-6500-75203-80
+169,dining,Hooker Furnishings,Westwood Round Dining Table,round,54,54,30,,,no,https://hookerfurnishings.com/westwood-round-dining-table-6133-75212-80
+170,dining,Hooker Furnishings,Modern Mood Round Dining Table,round,54,54,30.5,,,yes,https://hookerfurnishings.com/modern-mood-round-dining-table-with-1-18in-leaf-6850-75201-80
+171,dining,Hooker Furnishings,Charleston Round Pedestal Dining Table,round,54,54,30,,,yes,https://hookerfurnishings.com/charleston-round-pedestal-dining-table-with-1-20in-leaf-6750-75203-00
+172,dining,Hooker Furnishings,Driftwood 48in Round Dining Table,round,48,48,30,,,no,https://hookerfurnishings.com/driftwood-48in-round-dining-table-6820-75213-85
+173,dining,Hooker Furnishings,Chatelet Round Dining Table,round,54,54,30,,,yes,https://hookerfurnishings.com/chatelet-round-dining-table-with-one-20-leaf-5350-75203
+174,dining,DutchCrafters,Oxford Reclaimed Barn Wood Dining Table,square,42,42,30,,,no,https://www.dutchcrafters.com/Oxford-Reclaimed-Barn-Wood-Dining-Table/p/61714
+175,dining,DutchCrafters,Alpharetta Extension Trestle Dining Table,rect,66,42,30,,,yes,https://www.dutchcrafters.com/Amish-Alpharetta-Extension-Trestle-Dining-Table/p/69883
+176,dining,DutchCrafters,Rough-Cut Maple and Hickory Log Trestle Dining Table,rect,72,42,30,,,no,https://www.dutchcrafters.com/Amish-Handcrafted-Thomas-Rustic-Maple-and-Hickory-Twig-Trestle-Dining-Table/p/78273
+177,dining,DutchCrafters,Rustic Hickory Twig Trestle Table,rect,60,42,30,,,no,https://www.dutchcrafters.com/Amish-Rustic-Hickory-Twig-Trestle-Table/p/41003
+178,dining,DutchCrafters,Farmhouse Single Pedestal Dining Table,round,48,48,30,,,no,https://www.dutchcrafters.com/Amish-Handcrafted-Barrington-Farmhouse-Single-Pedestal-Dining-Table/p/54931
+179,dining,DutchCrafters,Farmhouse Turned Leg Dining Table,rect,60,42,30,,,no,https://www.dutchcrafters.com/Amish-Handcrafted-Harvest-Farmhouse-Turned-Leg-Dining-Table/p/48523
+180,dining,DutchCrafters,Rectangular Trestle Extension Dining Table,rect,72,44,30,,,yes,https://www.dutchcrafters.com/Amish-Jafferson-Valley-Solid-Wood-Trestle-Extension-Dining-Table/p/64105
+181,dining,DutchCrafters,Rectangular Trestle Extension Dining Table,rect,84,44,30,,,yes,https://www.dutchcrafters.com/Amish-Jafferson-Valley-Solid-Wood-Trestle-Extension-Dining-Table/p/64105
+182,dining,DutchCrafters,Modern Crescent Trestle Dining Table,rect,48,36,30,,,no,https://www.dutchcrafters.com/Amish-Modern-Crescent-Trestle-Dining-Table/p/79581
+183,dining,DutchCrafters,Charleston Trestle Dining Table,rect,72,42,30,,,no,https://www.dutchcrafters.com/Amish-Charleston-Trestle-Dining-Table/p/80307
+184,dining,DutchCrafters,Hardwood Traditional Leg Dining Table,rect,60,42,30,,,no,https://www.dutchcrafters.com/Amish-Solid-Wood-Traditional-Leg-Dining-Table/p/48482
+185,dining,DutchCrafters,Custom Made Shaker Leg Dining Table,rect,60,42,30,,,no,https://www.dutchcrafters.com/Amish-Handcrafted-Custom-Denver-Solid-Wood-Leg-Dining-Table/p/48472
+186,dining,DutchCrafters,Modern Farmhouse Dining Table,rect,84,42,30,,,no,https://www.dutchcrafters.com/Amish-Handcrafted-Durango-Large-Rectangular-Trestle-Dining-Table/p/78452
+187,dining,DutchCrafters,Flare Leg Dining Table,rect,60,42,30,,,no,https://www.dutchcrafters.com/Amish-Handcrafted-Newbury-Solid-Wood-Flare-Leg-Dining-Table/p/48506
+188,dining,DutchCrafters,Quick Ship Modern Dining Table,rect,72,42,30,,,no,https://www.dutchcrafters.com/Amish-Lexington-Modern-Twisted-Leg-Dining-Table-Quick-Ship/p/64405
+189,dining,Vermont Woods Studios,Exeter Round Solid Top Dining Table by Copeland,round,48,48,30,,,no,https://vermontwoodsstudios.com/products/exeter-round-solid-top-dining-table
+190,dining,Vermont Woods Studios,Exeter Round Solid Top Dining Table by Copeland,round,54,54,30,,,no,https://vermontwoodsstudios.com/products/exeter-round-solid-top-dining-table
+191,dining,Vermont Woods Studios,Exeter Round Solid Top Dining Table by Copeland,round,60,60,30,,,no,https://vermontwoodsstudios.com/products/exeter-round-solid-top-dining-table
+192,dining,Vermont Woods Studios,Butterfly Solid Top Dining Table by Copeland,rect,72,42,30,,,no,https://vermontwoodsstudios.com/products/butterfly-solid-top-dining-table
+193,dining,Vermont Woods Studios,Butterfly Solid Top Dining Table by Copeland,rect,84,48,30,,,no,https://vermontwoodsstudios.com/products/butterfly-solid-top-dining-table
+194,dining,Vermont Woods Studios,Addison Solid Boat-Top Dining Table,boat,60,42,30,,,no,https://vermontwoodsstudios.com/products/addison-solid-boat-top-dining-table
+195,dining,Vermont Woods Studios,Addison Solid Boat-Top Dining Table,boat,96,48,30,,,no,https://vermontwoodsstudios.com/products/addison-solid-boat-top-dining-table
+196,dining,Vermont Woods Studios,Modern American Dining Table,rect,60,36,29,,,no,https://vermontwoodsstudios.com/products/modern-american-dining-table
+197,dining,Vermont Woods Studios,Modern American Dining Table,rect,96,48,29,,,no,https://vermontwoodsstudios.com/products/modern-american-dining-table
+198,dining,Vermont Woods Studios,French Country Solid Top Dining Table,rect,60,36,30,,,no,https://vermontwoodsstudios.com/products/french-country-solid-top-dining-table
+199,dining,Vermont Woods Studios,French Country Solid Top Dining Table,rect,108,48,30,,,no,https://vermontwoodsstudios.com/products/french-country-solid-top-dining-table
+200,dining,Vermont Woods Studios,Vermont Shaker Oval Extension Dining Table,oval,60,36,30,,,yes,https://vermontwoodsstudios.com/products/vermont-shaker-oval-extension-dining-table
+201,dining,Vermont Woods Studios,Vermont Shaker Oval Extension Dining Table,oval,72,48,30,,,yes,https://vermontwoodsstudios.com/products/vermont-shaker-oval-extension-dining-table
+202,dining,Vermont Woods Studios,Vermont Shaker Harvest Extension Dining Table,rect,48,36,30,,,yes,https://vermontwoodsstudios.com/products/vermont-shaker-harvest-extension-dining-table
+203,dining,Vermont Woods Studios,Vermont Shaker Harvest Extension Dining Table,rect,72,42,30,,,yes,https://vermontwoodsstudios.com/products/vermont-shaker-harvest-extension-dining-table
+204,dining,Vermont Woods Studios,Baton Round Solid Top Dining Table by Copeland,round,48,48,30,,,no,https://vermontwoodsstudios.com/products/baton-round-solid-top-dining-table
+205,dining,Vermont Woods Studios,Baton Round Solid Top Dining Table by Copeland,round,54,54,30,,,no,https://vermontwoodsstudios.com/products/baton-round-solid-top-dining-table
+206,dining,Vermont Woods Studios,Baton Round Solid Top Dining Table by Copeland,round,60,60,30,,,no,https://vermontwoodsstudios.com/products/baton-round-solid-top-dining-table
+207,dining,Vermont Woods Studios,Classic Shaker Round Solid Top Dining Table,round,36,36,30,,,no,https://vermontwoodsstudios.com/products/classic-shaker-round-solid-top-dining-table-oak-floor-model
+208,dining,Simply Amish,Hamptons Single Pedestal Table,round,48,48,,,,yes,https://simplyamish.com/products/hamptons-single-pedestal-table
+209,dining,Simply Amish,Hamptons Single Pedestal Table,round,54,54,,,,yes,https://simplyamish.com/products/hamptons-single-pedestal-table
+210,dining,Simply Amish,Hamptons Single Pedestal Table,round,60,60,,,,yes,https://simplyamish.com/products/hamptons-single-pedestal-table
+211,dining,Simply Amish,Aspen Leg Table with Inlay,rect,48,38,,,,yes,https://simplyamish.com/products/aspen-leg-table-with-inlay
+212,dining,Simply Amish,Ironwood Trestle Table,rect,60,38,,,,no,https://simplyamish.com/products/ironwood-trestle-table
+213,dining,Simply Amish,Parkdale Double Pedestal Table,rect,84,48,,,,yes,https://simplyamish.com/products/parkdale-double-pedestal-table
+214,dining,Simply Amish,Parkdale Double Pedestal Table,rect,96,48,,,,yes,https://simplyamish.com/products/parkdale-double-pedestal-table
+215,dining,Simply Amish,"B&O Railroad Trestle Bridge Table, QuickShip",rect,72,42,,,,no,https://simplyamish.com/products/b-o-railroad%C2%A9-trestle-bridge-trestle-table-quickship
+216,dining,Simply Amish,Aria Solid Top Double Pedestal Table,rect,72,42,,,,no,https://simplyamish.com/products/aria-solid-top-double-pedestal-table
+217,dining,Simply Amish,Avery Trestle Table,rect,72,42,,,,yes,https://simplyamish.com/products/avery-trestle-table
+218,dining,Simply Amish,Shenandoah Trestle Table,rect,72,42,,,,yes,https://simplyamish.com/products/shenandoah-trestle-table-1
+219,dining,Simply Amish,McCoy Trestle Table,rect,72,42,,,,yes,https://simplyamish.com/products/mccoy-trestle-table
+220,dining,Simply Amish,"Benedict Trestle Table, No Apron",rect,72,42,,,,no,https://simplyamish.com/products/benedict-trestle-table-no-apron
+221,dining,Simply Amish,Sheffield Leg Table,rect,54,38,,,,yes,https://simplyamish.com/products/sheffield-leg-table-1
+222,dining,Simply Amish,Crawford Single Pedestal Table,round,42,42,,,,yes,https://simplyamish.com/products/crawford-single-pedestal-table
+223,dining,Simply Amish,Crawford Single Pedestal Table,round,48,48,,,,yes,https://simplyamish.com/products/crawford-single-pedestal-table
+224,conference,Safco Products,Sorrento 10 ft Conference Table,not stated,120,48,29.5,,,no,https://www.safcoproducts.com/products/sorrento-10-conference-table-sc10
+225,conference,Safco Products,"Mirella Conference Table, Sitting-Height, 16 ft",rect,192,47.25,29.5,,,no,https://www.safcoproducts.com/products/mirella-conference-table-sitting-height-16-mrs16
+226,conference,Safco Products,"Mirella Conference Table, Standing-Height, 16 ft",rect,192,47.25,42,,,no,https://www.safcoproducts.com/products/mirella-conference-table-standing-height-16-mrh16
+227,conference,Safco Products,"Mirella Conference Table, Standing-Height, 12 ft",rect,144,47.25,42,,,no,https://www.safcoproducts.com/products/mirella-conference-table-standing-height-12-mrh12
+228,conference,Safco Products,Sterling 16 ft Conference Table,rect,192,48,27.5,,,no,https://www.safcoproducts.com/products/sterling-16-conference-table-stc16
+229,conference,Safco Products,"Mirella Conference Table, Sitting-Height, 12 ft",rect,144,47.25,29.5,,,no,https://www.safcoproducts.com/products/mirella-conference-table-sitting-height-12-mrs12
+230,conference,Safco Products,Medina 12 ft Conference Table,not stated,144,48,29.5,,,no,https://www.safcoproducts.com/products/medina-12-conference-table-mnc12
+231,conference,Safco Products,Medina 10 ft Conference Table,not stated,120,48,29.5,,,no,https://www.safcoproducts.com/products/medina-10-conference-table-mnc10
+232,conference,Safco Products,Sterling 10 ft Conference Table,rect,120,48,27.5,,,no,https://www.safcoproducts.com/products/sterling-10-conference-table-stc10
+233,conference,Safco Products,Aberdeen Series 10 ft Conference Table,boat,120,48,29.5,,,no,https://www.safcoproducts.com/products/aberdeen-series-10-conference-table-actb10
+234,conference,Safco Products,Aberdeen Series 6 ft Conference Table,boat,72,36,29.5,,,no,https://www.safcoproducts.com/products/aberdeen-series-6-conference-table-actb6
+235,conference,Safco Products,"Mirella Conference Table, Standing-Height, 8 ft",rect,96,47.25,42,,,no,https://www.safcoproducts.com/products/mirella-conference-table-standing-height-8-mrch8
+236,conference,Safco Products,Aberdeen Series 12 ft Conference Table,boat,144,48,29.5,,,no,https://www.safcoproducts.com/products/aberdeen-series-12-conference-table-actb12
+237,conference,Safco Products,Aberdeen Series 8 ft Conference Table,boat,96,48,29.5,,,no,https://www.safcoproducts.com/products/aberdeen-series-8-conference-table-actb8
+238,conference,Safco Products,Medina 8 ft Conference Table,not stated,96,42,29.5,,,no,https://www.safcoproducts.com/products/medina-8-conference-table-mnc8
+239,conference,Safco Products,Medina 14 ft Conference Table,not stated,168,48,29.5,,,no,https://www.safcoproducts.com/products/medina-14-conference-table-mnc14
+240,conference,Safco Products,Aberdeen Series 18 ft Conference Table,boat,216,48,29.5,,,no,https://www.safcoproducts.com/products/aberdeen-series-18-conference-table-actb18
+241,conference,Safco Products,"Medina Round Conference Table, 48 in",round,48,48,29.5,,,no,https://www.safcoproducts.com/products/medina-round-conference-table-48-w-mncr48
+242,conference,Safco Products,"Mirella Conference Table, Sitting-Height, 8 ft",rect,96,47.25,29.5,,,no,https://www.safcoproducts.com/products/mirella-conference-table-sitting-height-8-mrcs8
+243,conference,Safco Products,Aberdeen Series 42 in Round Conference Table,round,42,42,29.5,,,no,https://www.safcoproducts.com/products/aberdeen-series-42-round-conference-table-actr42
+244,conference,Worthington Direct,KI Connection Zone Rectilinear Conference Table 36 x 108,rect,108,36,29,,,no,https://www.worthingtondirect.com/rectilinear-conference-table-36-x-108-leftright-grommet
+245,conference,Worthington Direct,KI Connection Zone Rectilinear Conference Table 42 x 108,rect,108,42,29,,,no,https://www.worthingtondirect.com/rectilinear-conference-table-42-x-108-leftright-grommet
+246,conference,Worthington Direct,"KFI Rang Rectangle Conference Table, 36 in wide",rect,72,36,30,,,no,https://www.worthingtondirect.com/rang-rectangle-conference-table-36w-72d-30h
+247,conference,Worthington Direct,KI Connection Zone Rectilinear Conference Table 42 x 96,rect,96,42,29,,,no,https://www.worthingtondirect.com/rectilinear-conference-table-42-x-96-leftright-grommet
+248,conference,Worthington Direct,KI Connection Zone Elliptical Conference Table 60 x 108,oval,108,60,29,,,no,https://www.worthingtondirect.com/elliptical-conference-table-60-x-108-leftright-grommet
+249,conference,Worthington Direct,Linea Italia Boat Shape Conference Table,boat,60,40,30,,,no,https://www.worthingtondirect.com/boat-shape-conference-table-60-inch-by-40-inch
+250,conference,Worthington Direct,KI Connection Zone Rectilinear Conference Table 48 x 96,rect,96,48,29,,,no,https://www.worthingtondirect.com/rectilinear-conference-table-48-x-96-leftright-grommet
+251,conference,Worthington Direct,KI Connection Zone Elliptical Conference Table 60 x 120,oval,120,60,29,,,no,https://www.worthingtondirect.com/elliptical-conference-table-60-x-121
+252,conference,Worthington Direct,OfficeSource Boat Shaped Conference Table w/ Oblique Legs (16 ft),boat,189,47.25,29.5,,,no,https://www.worthingtondirect.com/boat-shaped-conference-table-with-oblique-legs-16
+253,conference,Worthington Direct,KFI Rang Round Conference Table,round,42,42,30,,,no,https://www.worthingtondirect.com/rang-round-conference-table-42w-42d-30h
+254,conference,Worthington Direct,"KFI Rang Rectangle Conference Table, 42 in wide",rect,84,42,30,,,no,https://www.worthingtondirect.com/rang-rectangle-conference-table-42w-84d-30h
+255,conference,Worthington Direct,NDI Rustic Boat Shaped Conference Table,boat,96,48,29,,,no,https://www.worthingtondirect.com/wsxa1037-rustic-series-boat-shaped-conference-table
+256,conference,Worthington Direct,OfficeSource Rectangle Conference Table w/ Hairpin Legs (11 ft),rect,132,30,29,,,no,https://www.worthingtondirect.com/rectangle-shaped-conference-table-with-hairpin-legs-11
+257,conference,Worthington Direct,KI Connection Zone Rectilinear Conference Table 36 x 120,rect,120,36,29,,,no,https://www.worthingtondirect.com/rectilinear-conference-table-36-x-120-leftright-grommet
+258,conference,Worthington Direct,KI Connection Zone Rectilinear Conference Table 60 x 120,rect,120,60,29,,,no,https://www.worthingtondirect.com/rectilinear-conference-table-60-x-120-leftright-grommet
+259,conference,Worthington Direct,KI Connection Zone Rectilinear Conference Table 60 x 96,rect,96,60,29,,,no,https://www.worthingtondirect.com/rectilinear-conference-table-60-x-96-leftright-grommet
+260,conference,Worthington Direct,OFD Ultra Premium Laminate Round Conference Table,round,47,47,29,,,no,https://www.worthingtondirect.com/ultra-premium-laminate-series-round-conference-table-47-round
+261,conference,DutchCrafters,Amish Conference Table (first listed size),not stated,96,48,30.75,,,no,https://www.dutchcrafters.com/Amish-Imperial-High-End-Solid-Wood-Large-Conference-Table/p/64338
+262,conference,DutchCrafters,Amish Conference Table (first listed size),not stated,120,48,30.75,,,no,https://www.dutchcrafters.com/Amish-Imperial-High-End-Solid-Wood-Large-Conference-Table/p/64338
+263,conference,DutchCrafters,Harvest Conference Table,not stated,84,34,30.75,,,no,https://www.dutchcrafters.com/Amish-Harvest-Conference-Table/p/44971
+264,conference,DutchCrafters,Stonespire Conference Table,not stated,96,48,30.75,,,no,https://www.dutchcrafters.com/Amish-Stonespire-Conference-Table/p/64340
+265,conference,DutchCrafters,Stonespire Conference Table,not stated,120,48,30.75,,,no,https://www.dutchcrafters.com/Amish-Stonespire-Conference-Table/p/64340
+266,conference,DutchCrafters,Solid Wood Conference Table for Boardrooms,not stated,144,48,32,12,14,no,https://www.dutchcrafters.com/Amish-Solid-Wood-Executive-Conference-Table/p/4444
+267,conference,Cubicles.com,Geneva Office Conference Table,not stated,120,48,30,,,no,https://www.cubicles.com/product/geneva-office-conference-table/
+268,conference,Cubicles.com,MC1 Mid Century Conference Table,not stated,94.5,47.25,29.5,,,no,https://www.cubicles.com/product/mc1-mid-century-conference-table/
+269,conference,Cubicles.com,Grand Imperial High End Conference Table,not stated,432,60,29,,,no,https://www.cubicles.com/product/grand-imperial-high-end-conference-table/
+270,conference,Cubicles.com,Modern Conference Room Table Wood Top 10x4,not stated,120,48,29,,,no,https://www.cubicles.com/product/modern-conference-room-table-wood-top-10x4/
+271,conference,Cubicles.com,Glass Meeting Room Table,not stated,180,60,29,,,no,https://www.cubicles.com/product/glass-meeting-room-table/
+272,conference,Cubicles.com,ID1 Industrial Conference Table,not stated,96,47.2,29.5,,,no,https://www.cubicles.com/product/id1-industrial-conference-table/
+273,conference,Cubicles.com,24 ft Conference Table Industrial Design,not stated,288,60,29,,,no,https://www.cubicles.com/product/24-conference-table-industrial-design/
+274,conference,Cubicles.com,Contemporary Conference Table Novato,not stated,95,44,29,,,no,https://www.cubicles.com/product/contemporary-conference-table-novato/
+275,conference,Cubicles.com,ID5 Industrial Conference Table,not stated,72,36,30,,,no,https://www.cubicles.com/product/id5-industrial-conference-table/
+276,conference,Cubicles.com,ID5 Industrial Conference Table,not stated,96,48,30,,,no,https://www.cubicles.com/product/id5-industrial-conference-table/
+277,conference,Cubicles.com,ID5 Industrial Conference Table,not stated,120,48,30,,,no,https://www.cubicles.com/product/id5-industrial-conference-table/
+278,conference,Cubicles.com,Black Tie Office Conference Table Square,square,48,48,30,,,no,https://www.cubicles.com/product/black-tie-office-conference-table-square/
+279,conference,Cubicles.com,ID1 Modern Conference Table,not stated,72,47.24,29.5,,,no,https://www.cubicles.com/product/id1-modern-conference-table/
+280,conference,Cubicles.com,ID1 Modern Conference Table,not stated,96,47.24,29.5,,,no,https://www.cubicles.com/product/id1-modern-conference-table/
+281,conference,Cubicles.com,Black Tie Long Conference Table,not stated,96,48,30,,,no,https://www.cubicles.com/product/black-tie-long-conference-table/
+282,conference,Cubicles.com,Black Tie Long Conference Table,not stated,120,48,30,,,no,https://www.cubicles.com/product/black-tie-long-conference-table/
+283,conference,Cubicles.com,Black Tie Long Conference Table,not stated,144,48,30,,,no,https://www.cubicles.com/product/black-tie-long-conference-table/
+284,conference,Cubicles.com,Nexus Boat Shape Conference Table,boat,95,44,29.5,,,no,https://www.cubicles.com/product/nexus-boat-sape-conference-table-metal-base/
+285,conference,Cubicles.com,Nexus Boat Shape Conference Table,boat,120,48,29.5,,,no,https://www.cubicles.com/product/nexus-boat-sape-conference-table-metal-base/
+286,conference,Cubicles.com,Nexus Boat Shape Conference Table,boat,144,48,29.5,,,no,https://www.cubicles.com/product/nexus-boat-sape-conference-table-metal-base/
+287,conference,Cubicles.com,Black Tie Office Conference Table Round,round,48,48,30,,,no,https://www.cubicles.com/product/black-tie-office-conference-table-round/
+288,conference,Cubicles.com,Attract Modern Conference Table Rectangular,rect,71,42,29.5,,,no,https://www.cubicles.com/product/attract-modern-conference-table-rectangular/
+289,conference,Cubicles.com,Attract Modern Conference Table Rectangular,rect,96,44,29.5,,,no,https://www.cubicles.com/product/attract-modern-conference-table-rectangular/
+290,conference,Cubicles.com,Attract Modern Conference Table Rectangular,rect,120,48,29.5,,,no,https://www.cubicles.com/product/attract-modern-conference-table-rectangular/
+291,conference,Cubicles.com,Attract Conference Table Racetrack,racetrack,71,36,29.5,,,no,https://www.cubicles.com/product/attract-conference-table-for-office-racetrack/
+292,conference,Cubicles.com,Attract Conference Table Racetrack,racetrack,95,44,29.5,,,no,https://www.cubicles.com/product/attract-conference-table-for-office-racetrack/
+293,conference,Cubicles.com,Attract Conference Table Racetrack,racetrack,120,48,29.5,,,no,https://www.cubicles.com/product/attract-conference-table-for-office-racetrack/
+294,conference,Vari,Executive Conference Table 4x8,not stated,96,48,29,,,no,https://www.vari.com/executive-conference-table-4x8/TBL-EXECCNF8.html
+295,conference,Vari,Executive Conference Table 4x10,not stated,120,48,29,,,no,https://www.vari.com/executive-conference-table-4x10/TBL-EXECCNF10.html
+296,conference,Vari,Executive Conference Table 4x12,not stated,144,48,29,,,no,https://www.vari.com/executive-conference-table-4x12/TBL-EXECCNF12.html
+297,conference,Vari,Conference Table,not stated,71.5,41.25,29,,,no,https://www.vari.com/conference-table/TBL-CNFND.html
+298,conference,Vari,Standing Conference Table,not stated,71.5,41.25,42,,,no,https://www.vari.com/standing-conference-table/TBL-STNDCNFND.html
+299,conference,OfficeAnything,Special-T Aim XL Conference Table,not stated,96,36,29,,,no,https://www.officeanything.com/special-t-aim-xl-conference-table-size-and-finish-options/
+300,conference,OfficeAnything,Special-T Structure Cube Round Conference Table,round,48,48,29,,,no,https://www.officeanything.com/special-t-structure-cube-round-conference-table/
+301,conference,OfficeAnything,Special-T Structure Cube Round Conference Table,round,60,60,29,,,no,https://www.officeanything.com/special-t-structure-cube-round-conference-table/
+302,conference,OfficeAnything,Global Zira Series Rectangular Conference Table,rect,120,48,29.5,,,no,https://www.officeanything.com/global-zira-series-rectangular-conference-table
+303,conference,OfficeAnything,Special-T Zia Super Rectangular Conference Table,not stated,84,36,29,,,no,https://www.officeanything.com/special-t-zia-super-rectangular-conference-room-table/
+304,conference,OfficeAnything,KFI Vaux Metal Base Conference Table,not stated,72,36,30,,,no,https://www.officeanything.com/kfi-vaux-36-x-72-metal-base-conference-table-power-options/
+305,conference,OfficeAnything,Element Contract Stance YY Base Conference Table,not stated,96,48,29,,,no,https://www.officeanything.com/element-contract-stance-collection-96x48-metal-yy-base-conference-table-with-arc-shaped-laminate-top/
+306,conference,OfficeAnything,i5 Industries Kai Racetrack Conference Table CT144,racetrack,144,48,29,,,no,https://www.officeanything.com/i5-industries-kai-collection-12-racetrack-laminate-conference-table-ct144/
+307,conference,OfficeAnything,Office Source Lucca Small Laminate Conference Table,not stated,60,30,30.91,4,4,no,https://www.officeanything.com/office-source-lucca-60w-x-30d-small-laminate-conference-table-osxc2006/
+308,conference,OfficeAnything,Special-T Structure Fountain Base Boat Shaped Conference Table,boat,120,48,29,,,no,https://www.officeanything.com/special-t-structure-fountain-base-10-long-boat-shaped-conference-table/
+309,conference,OfficeAnything,Global Zira Series 10 ft Boat Shaped Table,boat,120,48,29.5,,,no,https://www.officeanything.com/global-zira-series-10-boat-shaped-table
+310,conference,OfficeAnything,KFI Midtown Standing Conference Table,not stated,108,36,41,,,no,https://www.officeanything.com/kfi-high-pressure-laminate-midtown-standing-conference-table-size-and-power-options/
+311,conference,OfficeAnything,Offices To Go 42 in Superior Laminate Round Table,round,42,42,29.5,,,no,https://www.officeanything.com/offices-to-go-42-superior-laminate-round-table
+312,conference,OfficeAnything,"KFI Midtown Solid Wood Top Conference Table, 84 in",not stated,84,36,29,,,no,https://www.officeanything.com/kfi-84w-x-36d-x-29h-midtown-solid-wood-top-conference-table-available-with-power/
+313,conference,OfficeAnything,SurfaceWorks Rapport Boat Shaped Conference Table,boat,96,48,29,,,no,https://www.officeanything.com/surfaceworks-rapport-8-x-4-powered-boat-shaped-conference-table/
+314,conference,OfficeAnything,Special-T Zia Ellipse Conference Table,oval,120,42,29,,,no,https://www.officeanything.com/special-t-zia-42d-x-120w-ellipse-conference-table/
+315,conference,OfficeAnything,Special-T Sienna Boat Shaped Conference Table,boat,60,36,29,,,no,https://www.officeanything.com/special-t-sienna-boat-shaped-laminate-top-conference-table-with-metal-disc-bases-available-with-power/
+316,conference,OfficeAnything,Element Contract Stance A-Frame Leg Conference Table,not stated,72,36,29,,,no,https://www.officeanything.com/element-contract-stance-collection-a-frame-leg-conference-table-size-shape-power-options/
+317,conference,OfficeAnything,Special-T Structure 4X Rectangular Conference Table,rect,84,48,29,,,no,https://www.officeanything.com/special-t-structure-4x-rectangular-conference-table/
+318,conference,OfficeAnything,Global Zira Slim Base Rectangular Conference Table,rect,120,48,30.1,,,no,https://www.officeanything.com/global-zira-slim-base-conference-room-table-size-power-options/
+319,conference,OfficeAnything,"KFI Midtown Solid Wood Top Conference Table, 72 in",not stated,72,36,29,,,no,https://www.officeanything.com/kfi-72w-x-36d-x-29h-midtown-solid-wood-top-conference-table-available-with-power/
+320,conference,OfficeAnything,Office Source OS Laminate Rectangular Conference Table,rect,94.48,43.3,29.48,,,no,https://www.officeanything.com/office-source-os-laminate-rectangular-conference-table-with-wire-management-surface-grommet-os436/
+321,conference,OfficeAnything,Global Zira Series 12 ft Boat Shaped Boardroom Table,boat,144,48,29.5,,,no,https://www.officeanything.com/global-zira-series-12-boat-shaped-boardroom-table
+322,conference,Bush Business Furniture,42-inch Round Conference Table with Wood Base,round,41.38,41.38,28.65,,,no,https://bushbusinessfurniture.com/deals/42-inch-round-conference-table-with-wood-base
+323,conference,Bush Business Furniture,42-inch Round Conference Table with Metal Base,round,41.38,41.38,30.33,,,no,https://bushbusinessfurniture.com/deals/42-inch-round-conference-table-with-metal-base
+324,conference,Bush Business Furniture,72-inch Office Conference Table with Wood Base,not stated,71.53,35.98,28.65,,,no,https://bushbusinessfurniture.com/deals/72-inch-office-conference-table-with-wood-base
+325,conference,Office Depot,Flash Furniture Round Multipurpose Conference Table,round,35.5,35.5,30,4,4,no,https://www.officedepot.com/a/products/8209731/Flash-Furniture-Round-Multipurpose-Conference-Table/
+326,conference,Office Depot,Lorell Essentials Laminate Oval Conference Table,oval,72,36,29.5,,,no,https://www.officedepot.com/a/products/735771/Lorell-Essentials-Laminate-Oval-Conference-Table/
+327,conference,Office Depot,Office Star Prado Round Conference Table,round,42,42,29.5,,,no,https://www.officedepot.com/a/products/9356543/Office-Star-Prado-Round-Conference-Table/

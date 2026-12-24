@@ -207,7 +207,7 @@
     const t = TOOLS[id];
     const f = t.fields.map((x) => x.items
       ? `<fieldset data-k="${x.k}"><legend>${x.label}</legend><div class="opts-row">${x.items.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === x.value}">${l}</button>`).join('')}</div></fieldset>`
-      : `<div class="field"${x.only ? ` data-only="${x.only}"` : ''}><label for="sz-${id}-${x.k}">${x.label}${x.unit ? ` <span>${x.unit}</span>` : ''}</label><input type="number" inputmode="decimal" id="sz-${id}-${x.k}" data-k="${x.k}" value="${x.value}" min="${x.min}" max="${x.max}"></div>`).join('');
+      : `<div class="field"${x.only ? ` data-only="${x.only}"${x.only.split(' ').includes(defaults(id).shape) ? '' : ' hidden'}` : ''}><label for="sz-${id}-${x.k}">${x.label}${x.unit ? ` <span>${x.unit}</span>` : ''}</label><input type="number" inputmode="decimal" id="sz-${id}-${x.k}" data-k="${x.k}" value="${x.value}" min="${x.min}" max="${x.max}"></div>`).join('');
     return `<section class="sizer" data-tool="${id}" aria-label="${t.title}"><div class="controls"><h2>${t.title}</h2>${f}<button type="button" class="copycode">Copy code for your site</button></div><div class="output" aria-live="polite">${results(id, defaults(id))}</div></section>`;
   }
   const api = { ft, POOL, PONG, PONG_ROOM, EVENT, poolRoom, desk, diningLength, diningSeats, roundSeats, roundFor, eventArea, cloth, rug, diningRoom, uSetup, setups, TOOLS, defaults, results, widget };
