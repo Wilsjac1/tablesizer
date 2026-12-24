@@ -194,6 +194,10 @@
         return { say: any ? `${ft(r.L)} × ${ft(r.W)}: ${all.find((x) => x.id === 'theater').seats} in theater rows${top.seats ? `, or up to ${top.seats} at tables` : ''}.` : 'Too small for these setups.', bad: !any, stats: [], plan: `<ul class="setups">${all.map((x) => `<li>${roomPlan(r.L, r.W, x.t, x.c, `${x.name} in a room ${ft(r.L)} by ${ft(r.W)}, ${x.seats} seats`)}<b>${x.name}</b><span class="n">${x.seats ? x.seats + ' seats' : 'Does not fit'}</span><span>${x.why}</span></li>`).join('')}</ul>` };
       } },
   };
+  // Calculators that live in their own file: tools/<id>.js. Each gets the helpers below and gives back a TOOLS entry.
+  const H = { ft, half, up6, cm, num, opt, plan, roomPlan, spots, fits, feet, cloth, rug, diningLength, diningSeats, roundSeats, roundFor, eventArea, EVENT, RUGS };
+  if (typeof module !== 'undefined' && module.exports) { const fs = require('fs'), dir = __dirname + '/tools'; for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.js')).sort()) TOOLS[f.slice(0, -3)] = require(dir + '/' + f)(H); }
+  else for (const [id, make] of root.TABLESIZER_TOOLS || []) TOOLS[id] = make(H);
   const defaults = (id) => Object.fromEntries(TOOLS[id].fields.map((f) => [f.k, f.value]));
   function results(id, v) {
     const r = TOOLS[id].calc(v);
@@ -217,7 +221,7 @@
       try { await navigator.clipboard.writeText(`<iframe src="https://tablesizer.com/embed/${id}.html" title="${TOOLS[id].title}" width="100%" height="${id === 'layouts' ? 900 : 760}" style="border:0" loading="lazy"></iframe>`); say('Code copied'); if (root.tsTrack) root.tsTrack('embed_copied', { tool: id }); } catch { say('Copying is blocked here'); }
     });
     const draw = () => {
-      el.querySelectorAll('[data-only]').forEach((x) => { x.hidden = x.dataset.only !== v.shape; });
+      el.querySelectorAll('[data-only]').forEach((x) => { x.hidden = !x.dataset.only.split(' ').includes(v.shape); });
       out.innerHTML = results(id, v);
       clearTimeout(timer); timer = setTimeout(() => root.tsTrack && root.tsTrack('sizer_used', { tool: id }), 1500);
     };

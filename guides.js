@@ -116,3 +116,6 @@ body:`<h2>Dining room size by number of people</h2>${table(['People','Table','Ro
 faq:[['What is a good size for a dining room?','12 by 14 ft handles a table for six to eight with room to move. 10 by 12 ft works for six if nobody needs to walk behind the chairs.'],['What size table fits a 10 by 10 ft dining room?','A 4 ft square or round table, or a rectangle 4 ft long, which leaves 36 inches on every side.'],['What size table fits a 12 by 12 ft room?','Up to 6 ft long, seating six. A 60 inch round also fits and seats eight.'],['How much space do you need behind a dining chair?','36 inches from the table to the wall to sit and get up, and 44 inches if people walk past while others are seated.']],
 quote:['dining-room','Have a table built for your room']},
 ];
+// Guides that live in their own file: guides/<page name>.js, each with its calculator in tools/<id>.js.
+const fs=require('fs'),HELP={S,ft,a,table,list,SRC,ART:require('./art.js')};
+for(const f of fs.readdirSync(__dirname+'/guides').filter(x=>x.endsWith('.js')).sort())module.exports.push(require('./guides/'+f)(HELP));
