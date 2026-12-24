@@ -2394,7 +2394,7 @@
    "classroom": 8,
    "theater": 24,
    "banquet": 24,
-   "note": "Conference is the closed rectangle setup",
+   "note": "Conference is the closed rectangle setup; the page gives both 12 and 16 for the open square",
    "source": "https://www.ndsu.edu/event-services/lark"
   },
   {
@@ -2413,7 +2413,7 @@
    "classroom": 12,
    "theater": 30,
    "banquet": 32,
-   "note": "Conference is the closed rectangle setup",
+   "note": "Conference is the closed rectangle setup; the page gives both 12 and 20 for classroom",
    "source": "https://www.ndsu.edu/event-services/meadow"
   },
   {
@@ -2603,7 +2603,7 @@
    "classroom": null,
    "theater": null,
    "banquet": null,
-   "note": "",
+   "note": "The page also calls it a room for 10 people",
    "source": "https://www.ndsu.edu/event-services/gunkelman"
   },
   {
@@ -2774,7 +2774,7 @@
    "classroom": 216,
    "theater": 400,
    "banquet": 250,
-   "note": "",
+   "note": "The chart also lists 23 boardroom, 33 U-shape and 45 hollow square, left out as small setups in a large hall",
    "source": "https://www.plu.edu/hospitality/wp-content/uploads/sites/531/2016/04/anderson-university-center-room-capacities.pdf"
   },
   {

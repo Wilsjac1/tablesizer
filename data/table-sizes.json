@@ -405,7 +405,7 @@
 "height_in": 30,
 "seats_min": null,
 "seats_max": null,
-"extends": false,
+"extends": true,
 "url": "https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cooper-round-dining-table/156733.html"
 },
 {
@@ -475,7 +475,7 @@
 "height_in": 30,
 "seats_min": null,
 "seats_max": null,
-"extends": false,
+"extends": true,
 "url": "https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-round-dining-table/156743.html"
 },
 {
@@ -755,7 +755,7 @@
 "height_in": 30,
 "seats_min": null,
 "seats_max": null,
-"extends": false,
+"extends": true,
 "url": "https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cooper-rustic-round-dining-table/156753.html"
 },
 {
@@ -1944,7 +1944,7 @@
 "width_in": 47,
 "height_in": 30,
 "seats_min": null,
-"seats_max": null,
+"seats_max": 6,
 "extends": false,
 "url": "https://modway.com/products/column-47-round-pine-wood-dining-table"
 },
@@ -1958,7 +1958,7 @@
 "width_in": 71,
 "height_in": 29.5,
 "seats_min": null,
-"seats_max": null,
+"seats_max": 10,
 "extends": false,
 "url": "https://modway.com/products/stitch-71-round-pine-wood-dining-table"
 },
@@ -2238,7 +2238,7 @@
 "width_in": 72,
 "height_in": 30,
 "seats_min": null,
-"seats_max": null,
+"seats_max": 6,
 "extends": false,
 "url": "https://hookerfurnishings.com/driftwood-72in-round-dining-table-6820-75203-85"
 },
@@ -2321,8 +2321,8 @@
 "length_in": 86,
 "width_in": 44,
 "height_in": 30.25,
-"seats_min": null,
-"seats_max": null,
+"seats_min": 8,
+"seats_max": 8,
 "extends": true,
 "url": "https://hookerfurnishings.com/serenity-topsail-rectangle-dining-table-with-2-18in-leaves-6350-75207-80"
 },
@@ -2350,7 +2350,7 @@
 "width_in": 60,
 "height_in": 30,
 "seats_min": null,
-"seats_max": null,
+"seats_max": 6,
 "extends": false,
 "url": "https://hookerfurnishings.com/nouveau-chic-round-pedestal-dining-table-6500-75203-80"
 },
@@ -2392,7 +2392,7 @@
 "width_in": 54,
 "height_in": 30,
 "seats_min": null,
-"seats_max": null,
+"seats_max": 6,
 "extends": true,
 "url": "https://hookerfurnishings.com/charleston-round-pedestal-dining-table-with-1-20in-leaf-6750-75203-00"
 },
@@ -2405,8 +2405,8 @@
 "length_in": 48,
 "width_in": 48,
 "height_in": 30,
-"seats_min": null,
-"seats_max": null,
+"seats_min": 4,
+"seats_max": 4,
 "extends": false,
 "url": "https://hookerfurnishings.com/driftwood-48in-round-dining-table-6820-75213-85"
 },
@@ -2631,7 +2631,7 @@
 "height_in": 30,
 "seats_min": null,
 "seats_max": null,
-"extends": false,
+"extends": true,
 "url": "https://www.dutchcrafters.com/Amish-Lexington-Modern-Twisted-Leg-Dining-Table-Quick-Ship/p/64405"
 },
 {
@@ -3009,7 +3009,7 @@
 "height_in": null,
 "seats_min": null,
 "seats_max": null,
-"extends": false,
+"extends": true,
 "url": "https://simplyamish.com/products/b-o-railroad%C2%A9-trestle-bridge-trestle-table-quickship"
 },
 {
@@ -3188,7 +3188,7 @@
 "shape": "rect",
 "length_in": 192,
 "width_in": 48,
-"height_in": 27.5,
+"height_in": 29.5,
 "seats_min": null,
 "seats_max": null,
 "extends": false,
@@ -3244,7 +3244,7 @@
 "shape": "rect",
 "length_in": 120,
 "width_in": 48,
-"height_in": 27.5,
+"height_in": 29.5,
 "seats_min": null,
 "seats_max": null,
 "extends": false,
@@ -3484,7 +3484,7 @@
 "width_in": 40,
 "height_in": 30,
 "seats_min": null,
-"seats_max": null,
+"seats_max": 6,
 "extends": false,
 "url": "https://www.worthingtondirect.com/boat-shape-conference-table-60-inch-by-40-inch"
 },
@@ -3646,7 +3646,7 @@
 "id": 261,
 "group": "conference",
 "seller": "DutchCrafters",
-"product": "Amish Conference Table (first listed size)",
+"product": "Amish Conference Table",
 "shape": "not stated",
 "length_in": 96,
 "width_in": 48,
@@ -3660,7 +3660,7 @@
 "id": 262,
 "group": "conference",
 "seller": "DutchCrafters",
-"product": "Amish Conference Table (first listed size)",
+"product": "Amish Conference Table",
 "shape": "not stated",
 "length_in": 120,
 "width_in": 48,
@@ -4114,7 +4114,7 @@
 "width_in": 48,
 "height_in": 29,
 "seats_min": null,
-"seats_max": null,
+"seats_max": 8,
 "extends": false,
 "url": "https://www.vari.com/executive-conference-table-4x8/TBL-EXECCNF8.html"
 },
@@ -4128,7 +4128,7 @@
 "width_in": 48,
 "height_in": 29,
 "seats_min": null,
-"seats_max": null,
+"seats_max": 10,
 "extends": false,
 "url": "https://www.vari.com/executive-conference-table-4x10/TBL-EXECCNF10.html"
 },
@@ -4142,7 +4142,7 @@
 "width_in": 48,
 "height_in": 29,
 "seats_min": null,
-"seats_max": null,
+"seats_max": 12,
 "extends": false,
 "url": "https://www.vari.com/executive-conference-table-4x12/TBL-EXECCNF12.html"
 },
@@ -4156,7 +4156,7 @@
 "width_in": 41.25,
 "height_in": 29,
 "seats_min": null,
-"seats_max": null,
+"seats_max": 6,
 "extends": false,
 "url": "https://www.vari.com/conference-table/TBL-CNFND.html"
 },
@@ -4170,7 +4170,7 @@
 "width_in": 41.25,
 "height_in": 42,
 "seats_min": null,
-"seats_max": null,
+"seats_max": 6,
 "extends": false,
 "url": "https://www.vari.com/standing-conference-table/TBL-STNDCNFND.html"
 },

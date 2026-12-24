@@ -14,8 +14,8 @@ module.exports = ({ S, ft, a, table, list, SRC, ART }) => {
     card: ['meetroom', 'Conference room', `${rm(ten)}, seats 10`],
     related: ['conference-room-tv-size.html', 'event-space-calculator.html', 'dining-room-size.html', 'folding-table-sizes.html'],
     body: `<h2>Conference room dimensions by number of people</h2>${table(['People', 'Table', 'Room size', 'Floor area', 'Room at 30 in each'], [4, 6, 8, 10, 12, 14, 16, 18, 20, 22].map((n) => { const r = size({ n }), t = size({ n, sp: '30' }); return [String(n), top(r), rm(r), `${r.RL * r.RW} sq ft`, rm(t)]; }))}
-<p>The first room column gives each person 36 inches of table and rounds up to the next whole foot. The last column squeezes people to 30 inches, the least we would plan for. Both seat one person at each end. The spacing follows the ${pd}. For table lengths on their own, see the ${a('conference-table-size-chart.html', 'conference table size chart')}.</p>
-<h2>How to work out the size</h2><p>Start with the table, not the room. Add 48 inches to all four sides and you have the smallest comfortable room. That gap lets a chair roll back while somebody squeezes past. ${os} gives 42 to 48 inches for the same space.</p>
+<p>The first room column gives each person 36 inches of table and rounds up to the next whole foot. The last column squeezes people to 30 inches, the least we would plan for. Both seat one person at each end. The ${pd} calls 30 inches the minimum and 36 more comfortable. For table lengths on their own, see the ${a('conference-table-size-chart.html', 'conference table size chart')}.</p>
+<h2>How to work out the size</h2><p>Start with the table, not the room. Add 48 inches to all four sides and you have the smallest comfortable room. That gap lets a chair roll back while somebody squeezes past. ${os} uses 48 inches too: about 24 for the pulled-out chair and 24 for the person passing. It calls 36 inches tight, with no room to walk behind anyone seated.</p>
 <figure style="margin:0 0 24px;max-width:42rem">${pic}<figcaption class="note">Ten people at a ${top(ten)} table. Add 8 ft to the length and the width of the table to get the room: ${ft(L)} × ${ft(W)}, or ${rm(ten)} rounded up.</figcaption></figure>
 <h2>Huddle room, meeting room or boardroom?</h2>${table(['Room', 'People', 'Size', 'Table'], [['Huddle', '4', rm(hud), top(hud)], ['Small meeting', '6', rm(six), top(six)], ['Medium meeting', '10', rm(ten), top(ten)], ['Boardroom', '16', rm(size({ n: 16, type: 'board' })), top(size({ n: 16, type: 'board' }))]])}
 <p>The ${mi} calls a room for up to 4 people a huddle room, up to 6 small, up to 10 medium and up to 15 large. Ours uses a round table for a huddle so everyone is the same distance apart. The boardroom adds a 20 inch deep credenza on the screen wall. It also suits wider spacing, so try 42 inches each.</p>
@@ -28,7 +28,7 @@ module.exports = ({ S, ft, a, table, list, SRC, ART }) => {
       ['How big is a standard conference room?', `There is no single standard. A room for 6 is about ${rm(six)} and a room for 12 is about ${rm(twelve)}.`],
       ['How many square feet per person do you need in a conference room?', 'Plan 25 square feet per person around one table as a first guess. University and state guidelines run from 15 to 25. Rooms for fewer than 8 people need more, because the walkway takes up a bigger share.'],
       ['What size is a huddle room?', `About ${rm(hud)} for four people at a ${hud.t.L} inch round table with 48 inches around it.`],
-      ['How much space should be around a conference table?', '48 inches from the table edge to the wall on every side. 42 inches works in a tight room where people rarely walk behind a seated person.'],
+      ['How much space should be around a conference table?', '48 inches from the table edge to the wall on every side, which is what this calculator uses. At 36 inches chairs still pull out, but nobody can walk behind a seated person.'],
     ],
   };
 };

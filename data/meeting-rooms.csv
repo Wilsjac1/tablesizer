@@ -124,8 +124,8 @@ Iowa State University,university,IA,Scheman Building,088 Conference Room,300,pub
 Iowa State University,university,IA,Scheman Building,098 Conference Room,300,published,,,10,,,,,,,https://www.center.iastate.edu/files/2020/01/Scheman-Spec-by-Room.pdf
 North Dakota State University,university,ND,Memorial Union,Badlands,840,published,41,20,20,24,22,36,64,48,Conference is the closed rectangle setup,https://www.ndsu.edu/event-services/badlands
 North Dakota State University,university,ND,Memorial Union,Hidatsa,1361,published,44,31,24,24,24,30,80,80,Conference is the closed rectangle setup,https://www.ndsu.edu/event-services/hidatsa
-North Dakota State University,university,ND,Memorial Union,Lark,408,published,31,13,16,12,14,8,24,24,Conference is the closed rectangle setup,https://www.ndsu.edu/event-services/lark
-North Dakota State University,university,ND,Memorial Union,Meadow,430,published,31,14,16,16,14,12,30,32,Conference is the closed rectangle setup,https://www.ndsu.edu/event-services/meadow
+North Dakota State University,university,ND,Memorial Union,Lark,408,published,31,13,16,12,14,8,24,24,Conference is the closed rectangle setup; the page gives both 12 and 16 for the open square,https://www.ndsu.edu/event-services/lark
+North Dakota State University,university,ND,Memorial Union,Meadow,430,published,31,14,16,16,14,12,30,32,Conference is the closed rectangle setup; the page gives both 12 and 20 for classroom,https://www.ndsu.edu/event-services/meadow
 North Dakota State University,university,ND,Memorial Union,Meadow Lark,838,published,31,27,16,24,24,40,72,64,Conference is the closed rectangle setup,https://www.ndsu.edu/event-services/meadowlark
 North Dakota State University,university,ND,Memorial Union,Nueta,963,published,38.5,25,20,24,22,24,48,48,Conference is the closed rectangle setup,https://www.ndsu.edu/event-services/nueta
 North Dakota State University,university,ND,Memorial Union,Prairie Rose,2448,published,68,36,28,32,28,64,130,136,Conference is the closed rectangle setup,https://www.ndsu.edu/event-services/prairie-rose
@@ -135,7 +135,7 @@ North Dakota State University,university,ND,Memorial Union,Sahnish,1444,publishe
 North Dakota State University,university,ND,Memorial Union,Room of Nations,1010,published,43,23.5,20,28,20,24,60,64,Conference is the closed rectangle setup,https://www.ndsu.edu/event-services/room-nations
 North Dakota State University,university,ND,,Dawson Conference Room,150,published,15,10,8,,,,,,,https://www.ndsu.edu/event-services/dawson-conference-room
 North Dakota State University,university,ND,,Roers Conference Room,150,published,15,10,8,,,,,,,https://www.ndsu.edu/event-services/roers-conference-room
-North Dakota State University,university,ND,,Gunkelman,216,published,,,8,,,,,,,https://www.ndsu.edu/event-services/gunkelman
+North Dakota State University,university,ND,,Gunkelman,216,published,,,8,,,,,,The page also calls it a room for 10 people,https://www.ndsu.edu/event-services/gunkelman
 North Dakota State University,university,ND,,Lower Level Conference Room,222,published,,,10,,,,,,,https://www.ndsu.edu/event-services/lower-level-conference-room
 North Dakota State University,university,ND,,Meinecke Board Room,945,published,47,20,22,,,,,,19 people with a computer setup,https://www.ndsu.edu/event-services/meinecke
 North Dakota State University,university,ND,,Peace Garden,649,published,35,18.5,20,,,,,,,https://www.ndsu.edu/event-services/peace-garden
@@ -144,7 +144,7 @@ North Dakota State University,university,ND,Memorial Union,Ballroom B,5140,publi
 Pacific Lutheran University,university,WA,Anderson University Center,Room 201,703,published,37,19,30,30,24,36,56,40,,https://www.plu.edu/hospitality/wp-content/uploads/sites/531/2016/04/anderson-university-center-room-capacities.pdf
 Pacific Lutheran University,university,WA,Anderson University Center,Regency Room (203),2301,published,59,39,26,48,36,108,192,120,,https://www.plu.edu/hospitality/wp-content/uploads/sites/531/2016/04/anderson-university-center-room-capacities.pdf
 Pacific Lutheran University,university,WA,Anderson University Center,Room 213,360,published,20,18,14,14,10,16,25,20,,https://www.plu.edu/hospitality/wp-content/uploads/sites/531/2016/04/anderson-university-center-room-capacities.pdf
-Pacific Lutheran University,university,WA,Anderson University Center,Chris Knutzen Hall (214),4602,published,78,59,,,,216,400,250,,https://www.plu.edu/hospitality/wp-content/uploads/sites/531/2016/04/anderson-university-center-room-capacities.pdf
+Pacific Lutheran University,university,WA,Anderson University Center,Chris Knutzen Hall (214),4602,published,78,59,,,,216,400,250,"The chart also lists 23 boardroom, 33 U-shape and 45 hollow square, left out as small setups in a large hall",https://www.plu.edu/hospitality/wp-content/uploads/sites/531/2016/04/anderson-university-center-room-capacities.pdf
 Pacific Lutheran University,university,WA,Anderson University Center,Scandinavian Cultural Center (100),4256,published,76,56,,,,100,180,160,,https://www.plu.edu/hospitality/wp-content/uploads/sites/531/2016/04/anderson-university-center-room-capacities.pdf
 Pacific Lutheran University,university,WA,Anderson University Center,Union Pacific Room (133),1872,published,48,39,36,25,36,50,86,70,,https://www.plu.edu/hospitality/wp-content/uploads/sites/531/2016/04/anderson-university-center-room-capacities.pdf
 Pacific Lutheran University,university,WA,Anderson University Center,Room 134,532,published,28,19,14,,,,,,,https://www.plu.edu/hospitality/wp-content/uploads/sites/531/2016/04/anderson-university-center-room-capacities.pdf

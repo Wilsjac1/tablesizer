@@ -1,7 +1,7 @@
 /* Table by height: dining 30 in, counter 36 in, bar 42 in. Seats at 24 in each, or standing guests at 30 in round cocktail tops. */
 (function (root) {
   const make = ({ ft, num, opt, diningLength, roundFor, spots }) => {
-    const KIND = { 30: { name: 'dining height', seat: '17 to 19 in', s: 18, w: 'Dining chairs' }, 36: { name: 'counter height', seat: '24 to 26 in', s: 24, w: 'Counter stools' }, 42: { name: 'bar height', seat: '28 to 32 in', s: 30, w: 'Bar stools' } };
+    const KIND = { 30: { name: 'dining height', seat: '16 to 19 in', s: 18, w: 'Dining chairs' }, 36: { name: 'counter height', seat: '24 to 26 in', s: 24, w: 'Counter stools' }, 42: { name: 'bar height', seat: '28 to 32 in', s: 30, w: 'Bar stools' } };
     const STAND = 4, TOP = 30, WOOD = '#8a6f5b', INK = '#252522', GRAY = '#8b877d';
     function size(n, shape) {
       if (shape === 'round') { const d = n <= 3 ? 30 : roundFor(n, 24); return { L: d, W: d, round: true }; }

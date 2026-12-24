@@ -19,7 +19,7 @@ module.exports = (S, a, fs) => {
   const med = (x) => { x = [...x].sort((p, q) => p - q); return (x[(x.length - 1) >> 1] + x[x.length >> 1]) / 2; };
   const calc = (v) => S.TOOLS.onsale.calc({ ...S.defaults('onsale'), ...v });
   for (const n of [4, 6, 8, 10]) { const x = D.filter((r) => r.seats_max === n && r.length_in > r.width_in), s = calc({ shape: 'lp', n }).stats; a.equal(s[0][1].split(' ')[0], String(med(x.map((r) => r.length_in)))); a.equal(s[1][1], S.diningLength(n, 24) + ' in long'); }
-  a.ok(calc({ shape: 'lp', n: 6 }).stats[0][1].startsWith('72 ×') && calc({ shape: 'lp', n: 8 }).stats[0][1].startsWith('84.5 ×'));
+  a.ok(calc({ shape: 'lp', n: 6 }).stats[0][1].startsWith('72 ×') && calc({ shape: 'lp', n: 8 }).stats[0][1].startsWith('85.25 ×'));
   a.equal(calc({ shape: 'rp', n: 4 }).stats[0][1], '48 in across'); a.equal(calc({ shape: 'rp', n: 6 }).stats[0][1], '60 in across');
   a.ok(/No long table/.test(calc({ shape: 'lp', n: 14 }).say) && /exactly 5/.test(calc({ shape: 'lp', n: 5 }).say));
   a.ok(/^\d+ of \d+$/.test(calc({ shape: 'lz', L: 72 }).stats[0][1])); for (const [L, n] of [[60, 6], [90, 8], [120, 10], [240, 18]]) a.equal(calc({ shape: 'cz', L }).stats[2][1], n + ' people'); // same as the conference table size chart

@@ -27,12 +27,12 @@ id,group,seller,product,shape,length_in,width_in,height_in,seats_min,seats_max,e
 26,dining,Ethan Allen,Aelin Rectangular Extension Dining Table,rect,72,38,30,,6,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/aelin-rectangular-extension-dining-table/C56544.html
 27,dining,Ethan Allen,Cameron Dining Table,rect,86,42,30,,,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-dining-table/156714B.html
 28,dining,Ethan Allen,Cooper Round Dining Table,round,42,42,30,,4,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cooper-round-dining-table/156733.html
-29,dining,Ethan Allen,Cooper Round Dining Table,round,48,48,30,,,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cooper-round-dining-table/156733.html
+29,dining,Ethan Allen,Cooper Round Dining Table,round,48,48,30,,,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cooper-round-dining-table/156733.html
 30,dining,Ethan Allen,Corin Rough-Sawn Round Extension Dining Table,round,48,48,30,,4,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/corin-rough-sawn-round-extension-dining-table/CorinRndTableRS.html
 31,dining,Ethan Allen,Corin Rough-Sawn Round Extension Dining Table,round,60,60,30,,6,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/corin-rough-sawn-round-extension-dining-table/CorinRndTableRS.html
 32,dining,Ethan Allen,Piermont Extension Dining Table with Double Pedestal,rect,68,38,30.25,,6,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/piermont-extension-dining-table/C56203.html
 33,dining,Ethan Allen,Cameron Round Dining Table,round,42,42,30,,4,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-round-dining-table/156743.html
-34,dining,Ethan Allen,Cameron Round Dining Table,round,48,48,30,,,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-round-dining-table/156743.html
+34,dining,Ethan Allen,Cameron Round Dining Table,round,48,48,30,,,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-round-dining-table/156743.html
 35,dining,Ethan Allen,"Corin Trestle Dining Table, Fixed Top",rect,86,44,30,,8,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/corin-trestle-dining-table/C56324.html
 36,dining,Ethan Allen,Abbott Double Pedestal Dining Table,rect,74,46,30,,,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/abbott-dining-table/346414.html
 37,dining,Ethan Allen,Stanton Dining Table,round,60,60,30,,4,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/stanton-round-dining-table/276003.html
@@ -52,7 +52,7 @@ id,group,seller,product,shape,length_in,width_in,height_in,seats_min,seats_max,e
 51,dining,Ethan Allen,Andie Dining Table,rect,81.25,44,30,4,6,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/andie-dining-table/196003.html
 52,dining,Ethan Allen,Cameron Extension Rustic Dining Table,rect,86,42,30,,,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cameron-extension-rustic-dining-table/156804B.html
 53,dining,Ethan Allen,Hoyt Rectangular Dining Table,rect,75,36,30,,8,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/hoyt-rectangular-dining-table/146743.html
-54,dining,Ethan Allen,Cooper Rustic Round Dining Table,round,60,60,30,,,no,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cooper-rustic-round-dining-table/156753.html
+54,dining,Ethan Allen,Cooper Rustic Round Dining Table,round,60,60,30,,,yes,https://www.ethanallen.com/en_US/shop-furniture-dining-room-tables/cooper-rustic-round-dining-table/156753.html
 55,dining,Chilton Furniture,Rigby Dining Table,round,48,48,30,4,4,no,https://www.chiltons.com/products/rigby-dining-table-white-oak
 56,dining,Chilton Furniture,Hygge Dining Table,rect,84,42,30,,,no,https://www.chiltons.com/products/hygge-dining-table-maple
 57,dining,Chilton Furniture,Hygge Dining Table,rect,78,36,30,,,no,https://www.chiltons.com/products/hygge-dining-table-maple
@@ -137,8 +137,8 @@ id,group,seller,product,shape,length_in,width_in,height_in,seats_min,seats_max,e
 136,dining,Modway,Lippa Oval Artificial Travertine Dining Table,oval,60,35.5,29,6,6,no,https://modway.com/products/lippa-oval-artificial-travertine-dining-table-by-modway-eei-6757
 137,dining,Modway,Ashlan 110 in Rectangle Dining Table,rect,110.3,39.5,29.6,10,10,no,https://modway.com/products/ashlan-110-rectangle-dining-table-by-modway-eei-7463
 138,dining,Modway,Ashcroft 69 in Rectangular Dining Table,rect,69.3,33.9,29.5,4,6,no,https://modway.com/products/ashcroft-69-rectangular-dining-table-by-modway-eei-7466
-139,dining,Modway,Column 47 in Round Pine Wood Dining Table,round,47,47,30,,,no,https://modway.com/products/column-47-round-pine-wood-dining-table
-140,dining,Modway,Stitch 71 in Round Pine Wood Dining Table,round,71,71,29.5,,,no,https://modway.com/products/stitch-71-round-pine-wood-dining-table
+139,dining,Modway,Column 47 in Round Pine Wood Dining Table,round,47,47,30,,6,no,https://modway.com/products/column-47-round-pine-wood-dining-table
+140,dining,Modway,Stitch 71 in Round Pine Wood Dining Table,round,71,71,29.5,,10,no,https://modway.com/products/stitch-71-round-pine-wood-dining-table
 141,dining,Nathan James,Solace Wood Dining Table,rect,68.5,32.3,29.4,6,6,no,https://nathanjames.com/products/wood-dining-table-for-6-with-u-shaped-legs
 142,dining,Nathan James,Briggs Dining Table,rect,69.9,31.5,30,6,6,no,https://nathanjames.com/products/wood-modern-farmhouse-dining-table
 143,dining,Nathan James,Willow Dining Table,rect,70,31.5,30,6,6,no,https://nathanjames.com/products/bohemian-natural-wood-rattan-dining-table
@@ -158,19 +158,19 @@ id,group,seller,product,shape,length_in,width_in,height_in,seats_min,seats_max,e
 157,dining,Greenington,Suuri Dining Table,round,60,60,30,,,no,https://greenington.com/products/suuri-dining-table
 158,dining,Greenington,Currant Dining Table,rect,72,36,30,,,yes,https://greenington.com/products/currant-dining-table-black-walnut
 159,dining,Greenington,Vetra Dining Table,rect,84,38,29.5,,,no,https://greenington.com/products/vetra-dining-table
-160,dining,Hooker Furnishings,Driftwood 72in Round Dining Table,round,72,72,30,,,no,https://hookerfurnishings.com/driftwood-72in-round-dining-table-6820-75203-85
+160,dining,Hooker Furnishings,Driftwood 72in Round Dining Table,round,72,72,30,,6,no,https://hookerfurnishings.com/driftwood-72in-round-dining-table-6820-75203-85
 161,dining,Hooker Furnishings,Driftwood 60 in Round Dining Table,round,60,60,30,,,no,https://hookerfurnishings.com/driftwood-60in-round-dining-table-6820-75223-85
 162,dining,Hooker Furnishings,Eleana Round Dining Table,round,48,48,30,,,no,https://hookerfurnishings.com/eleana-round-dining-table-7252-75213-00
 163,dining,Hooker Furnishings,Castella 60in Round Dining Table,round,60,60,30,,6,no,https://hookerfurnishings.com/castella-60in-round-dining-table-5878-75203-80
 164,dining,Hooker Furnishings,Rhapsody Rectangle Dining Table,rect,88,46,30,,,yes,https://hookerfurnishings.com/rhapsody-rectangle-dining-table-5070-75207
 165,dining,Hooker Furnishings,Rhapsody 60 in. Round Dining Table,round,60,60,30,,6,no,https://hookerfurnishings.com/rhapsody-60-in-round-dining-table-5070-75203
-166,dining,Hooker Furnishings,Serenity Topsail Rectangle Dining Table,rect,86,44,30.25,,,yes,https://hookerfurnishings.com/serenity-topsail-rectangle-dining-table-with-2-18in-leaves-6350-75207-80
+166,dining,Hooker Furnishings,Serenity Topsail Rectangle Dining Table,rect,86,44,30.25,8,8,yes,https://hookerfurnishings.com/serenity-topsail-rectangle-dining-table-with-2-18in-leaves-6350-75207-80
 167,dining,Hooker Furnishings,Eleana Round Dining Table with One 20-inch Leaf,round,54,54,30,,,yes,https://hookerfurnishings.com/eleana-round-dining-table-with-one-20-inch-leaf-7252-75203-85
-168,dining,Hooker Furnishings,Nouveau Chic Round Pedestal Dining Table,round,60,60,30,,,no,https://hookerfurnishings.com/nouveau-chic-round-pedestal-dining-table-6500-75203-80
+168,dining,Hooker Furnishings,Nouveau Chic Round Pedestal Dining Table,round,60,60,30,,6,no,https://hookerfurnishings.com/nouveau-chic-round-pedestal-dining-table-6500-75203-80
 169,dining,Hooker Furnishings,Westwood Round Dining Table,round,54,54,30,,,no,https://hookerfurnishings.com/westwood-round-dining-table-6133-75212-80
 170,dining,Hooker Furnishings,Modern Mood Round Dining Table,round,54,54,30.5,,,yes,https://hookerfurnishings.com/modern-mood-round-dining-table-with-1-18in-leaf-6850-75201-80
-171,dining,Hooker Furnishings,Charleston Round Pedestal Dining Table,round,54,54,30,,,yes,https://hookerfurnishings.com/charleston-round-pedestal-dining-table-with-1-20in-leaf-6750-75203-00
-172,dining,Hooker Furnishings,Driftwood 48in Round Dining Table,round,48,48,30,,,no,https://hookerfurnishings.com/driftwood-48in-round-dining-table-6820-75213-85
+171,dining,Hooker Furnishings,Charleston Round Pedestal Dining Table,round,54,54,30,,6,yes,https://hookerfurnishings.com/charleston-round-pedestal-dining-table-with-1-20in-leaf-6750-75203-00
+172,dining,Hooker Furnishings,Driftwood 48in Round Dining Table,round,48,48,30,4,4,no,https://hookerfurnishings.com/driftwood-48in-round-dining-table-6820-75213-85
 173,dining,Hooker Furnishings,Chatelet Round Dining Table,round,54,54,30,,,yes,https://hookerfurnishings.com/chatelet-round-dining-table-with-one-20-leaf-5350-75203
 174,dining,DutchCrafters,Oxford Reclaimed Barn Wood Dining Table,square,42,42,30,,,no,https://www.dutchcrafters.com/Oxford-Reclaimed-Barn-Wood-Dining-Table/p/61714
 175,dining,DutchCrafters,Alpharetta Extension Trestle Dining Table,rect,66,42,30,,,yes,https://www.dutchcrafters.com/Amish-Alpharetta-Extension-Trestle-Dining-Table/p/69883
@@ -186,7 +186,7 @@ id,group,seller,product,shape,length_in,width_in,height_in,seats_min,seats_max,e
 185,dining,DutchCrafters,Custom Made Shaker Leg Dining Table,rect,60,42,30,,,no,https://www.dutchcrafters.com/Amish-Handcrafted-Custom-Denver-Solid-Wood-Leg-Dining-Table/p/48472
 186,dining,DutchCrafters,Modern Farmhouse Dining Table,rect,84,42,30,,,no,https://www.dutchcrafters.com/Amish-Handcrafted-Durango-Large-Rectangular-Trestle-Dining-Table/p/78452
 187,dining,DutchCrafters,Flare Leg Dining Table,rect,60,42,30,,,no,https://www.dutchcrafters.com/Amish-Handcrafted-Newbury-Solid-Wood-Flare-Leg-Dining-Table/p/48506
-188,dining,DutchCrafters,Quick Ship Modern Dining Table,rect,72,42,30,,,no,https://www.dutchcrafters.com/Amish-Lexington-Modern-Twisted-Leg-Dining-Table-Quick-Ship/p/64405
+188,dining,DutchCrafters,Quick Ship Modern Dining Table,rect,72,42,30,,,yes,https://www.dutchcrafters.com/Amish-Lexington-Modern-Twisted-Leg-Dining-Table-Quick-Ship/p/64405
 189,dining,Vermont Woods Studios,Exeter Round Solid Top Dining Table by Copeland,round,48,48,30,,,no,https://vermontwoodsstudios.com/products/exeter-round-solid-top-dining-table
 190,dining,Vermont Woods Studios,Exeter Round Solid Top Dining Table by Copeland,round,54,54,30,,,no,https://vermontwoodsstudios.com/products/exeter-round-solid-top-dining-table
 191,dining,Vermont Woods Studios,Exeter Round Solid Top Dining Table by Copeland,round,60,60,30,,,no,https://vermontwoodsstudios.com/products/exeter-round-solid-top-dining-table
@@ -213,7 +213,7 @@ id,group,seller,product,shape,length_in,width_in,height_in,seats_min,seats_max,e
 212,dining,Simply Amish,Ironwood Trestle Table,rect,60,38,,,,no,https://simplyamish.com/products/ironwood-trestle-table
 213,dining,Simply Amish,Parkdale Double Pedestal Table,rect,84,48,,,,yes,https://simplyamish.com/products/parkdale-double-pedestal-table
 214,dining,Simply Amish,Parkdale Double Pedestal Table,rect,96,48,,,,yes,https://simplyamish.com/products/parkdale-double-pedestal-table
-215,dining,Simply Amish,"B&O Railroad Trestle Bridge Table, QuickShip",rect,72,42,,,,no,https://simplyamish.com/products/b-o-railroad%C2%A9-trestle-bridge-trestle-table-quickship
+215,dining,Simply Amish,"B&O Railroad Trestle Bridge Table, QuickShip",rect,72,42,,,,yes,https://simplyamish.com/products/b-o-railroad%C2%A9-trestle-bridge-trestle-table-quickship
 216,dining,Simply Amish,Aria Solid Top Double Pedestal Table,rect,72,42,,,,no,https://simplyamish.com/products/aria-solid-top-double-pedestal-table
 217,dining,Simply Amish,Avery Trestle Table,rect,72,42,,,,yes,https://simplyamish.com/products/avery-trestle-table
 218,dining,Simply Amish,Shenandoah Trestle Table,rect,72,42,,,,yes,https://simplyamish.com/products/shenandoah-trestle-table-1
@@ -226,11 +226,11 @@ id,group,seller,product,shape,length_in,width_in,height_in,seats_min,seats_max,e
 225,conference,Safco Products,"Mirella Conference Table, Sitting-Height, 16 ft",rect,192,47.25,29.5,,,no,https://www.safcoproducts.com/products/mirella-conference-table-sitting-height-16-mrs16
 226,conference,Safco Products,"Mirella Conference Table, Standing-Height, 16 ft",rect,192,47.25,42,,,no,https://www.safcoproducts.com/products/mirella-conference-table-standing-height-16-mrh16
 227,conference,Safco Products,"Mirella Conference Table, Standing-Height, 12 ft",rect,144,47.25,42,,,no,https://www.safcoproducts.com/products/mirella-conference-table-standing-height-12-mrh12
-228,conference,Safco Products,Sterling 16 ft Conference Table,rect,192,48,27.5,,,no,https://www.safcoproducts.com/products/sterling-16-conference-table-stc16
+228,conference,Safco Products,Sterling 16 ft Conference Table,rect,192,48,29.5,,,no,https://www.safcoproducts.com/products/sterling-16-conference-table-stc16
 229,conference,Safco Products,"Mirella Conference Table, Sitting-Height, 12 ft",rect,144,47.25,29.5,,,no,https://www.safcoproducts.com/products/mirella-conference-table-sitting-height-12-mrs12
 230,conference,Safco Products,Medina 12 ft Conference Table,not stated,144,48,29.5,,,no,https://www.safcoproducts.com/products/medina-12-conference-table-mnc12
 231,conference,Safco Products,Medina 10 ft Conference Table,not stated,120,48,29.5,,,no,https://www.safcoproducts.com/products/medina-10-conference-table-mnc10
-232,conference,Safco Products,Sterling 10 ft Conference Table,rect,120,48,27.5,,,no,https://www.safcoproducts.com/products/sterling-10-conference-table-stc10
+232,conference,Safco Products,Sterling 10 ft Conference Table,rect,120,48,29.5,,,no,https://www.safcoproducts.com/products/sterling-10-conference-table-stc10
 233,conference,Safco Products,Aberdeen Series 10 ft Conference Table,boat,120,48,29.5,,,no,https://www.safcoproducts.com/products/aberdeen-series-10-conference-table-actb10
 234,conference,Safco Products,Aberdeen Series 6 ft Conference Table,boat,72,36,29.5,,,no,https://www.safcoproducts.com/products/aberdeen-series-6-conference-table-actb6
 235,conference,Safco Products,"Mirella Conference Table, Standing-Height, 8 ft",rect,96,47.25,42,,,no,https://www.safcoproducts.com/products/mirella-conference-table-standing-height-8-mrch8
@@ -247,7 +247,7 @@ id,group,seller,product,shape,length_in,width_in,height_in,seats_min,seats_max,e
 246,conference,Worthington Direct,"KFI Rang Rectangle Conference Table, 36 in wide",rect,72,36,30,,,no,https://www.worthingtondirect.com/rang-rectangle-conference-table-36w-72d-30h
 247,conference,Worthington Direct,KI Connection Zone Rectilinear Conference Table 42 x 96,rect,96,42,29,,,no,https://www.worthingtondirect.com/rectilinear-conference-table-42-x-96-leftright-grommet
 248,conference,Worthington Direct,KI Connection Zone Elliptical Conference Table 60 x 108,oval,108,60,29,,,no,https://www.worthingtondirect.com/elliptical-conference-table-60-x-108-leftright-grommet
-249,conference,Worthington Direct,Linea Italia Boat Shape Conference Table,boat,60,40,30,,,no,https://www.worthingtondirect.com/boat-shape-conference-table-60-inch-by-40-inch
+249,conference,Worthington Direct,Linea Italia Boat Shape Conference Table,boat,60,40,30,,6,no,https://www.worthingtondirect.com/boat-shape-conference-table-60-inch-by-40-inch
 250,conference,Worthington Direct,KI Connection Zone Rectilinear Conference Table 48 x 96,rect,96,48,29,,,no,https://www.worthingtondirect.com/rectilinear-conference-table-48-x-96-leftright-grommet
 251,conference,Worthington Direct,KI Connection Zone Elliptical Conference Table 60 x 120,oval,120,60,29,,,no,https://www.worthingtondirect.com/elliptical-conference-table-60-x-121
 252,conference,Worthington Direct,OfficeSource Boat Shaped Conference Table w/ Oblique Legs (16 ft),boat,189,47.25,29.5,,,no,https://www.worthingtondirect.com/boat-shaped-conference-table-with-oblique-legs-16
@@ -259,8 +259,8 @@ id,group,seller,product,shape,length_in,width_in,height_in,seats_min,seats_max,e
 258,conference,Worthington Direct,KI Connection Zone Rectilinear Conference Table 60 x 120,rect,120,60,29,,,no,https://www.worthingtondirect.com/rectilinear-conference-table-60-x-120-leftright-grommet
 259,conference,Worthington Direct,KI Connection Zone Rectilinear Conference Table 60 x 96,rect,96,60,29,,,no,https://www.worthingtondirect.com/rectilinear-conference-table-60-x-96-leftright-grommet
 260,conference,Worthington Direct,OFD Ultra Premium Laminate Round Conference Table,round,47,47,29,,,no,https://www.worthingtondirect.com/ultra-premium-laminate-series-round-conference-table-47-round
-261,conference,DutchCrafters,Amish Conference Table (first listed size),not stated,96,48,30.75,,,no,https://www.dutchcrafters.com/Amish-Imperial-High-End-Solid-Wood-Large-Conference-Table/p/64338
-262,conference,DutchCrafters,Amish Conference Table (first listed size),not stated,120,48,30.75,,,no,https://www.dutchcrafters.com/Amish-Imperial-High-End-Solid-Wood-Large-Conference-Table/p/64338
+261,conference,DutchCrafters,Amish Conference Table,not stated,96,48,30.75,,,no,https://www.dutchcrafters.com/Amish-Imperial-High-End-Solid-Wood-Large-Conference-Table/p/64338
+262,conference,DutchCrafters,Amish Conference Table,not stated,120,48,30.75,,,no,https://www.dutchcrafters.com/Amish-Imperial-High-End-Solid-Wood-Large-Conference-Table/p/64338
 263,conference,DutchCrafters,Harvest Conference Table,not stated,84,34,30.75,,,no,https://www.dutchcrafters.com/Amish-Harvest-Conference-Table/p/44971
 264,conference,DutchCrafters,Stonespire Conference Table,not stated,96,48,30.75,,,no,https://www.dutchcrafters.com/Amish-Stonespire-Conference-Table/p/64340
 265,conference,DutchCrafters,Stonespire Conference Table,not stated,120,48,30.75,,,no,https://www.dutchcrafters.com/Amish-Stonespire-Conference-Table/p/64340
@@ -292,11 +292,11 @@ id,group,seller,product,shape,length_in,width_in,height_in,seats_min,seats_max,e
 291,conference,Cubicles.com,Attract Conference Table Racetrack,racetrack,71,36,29.5,,,no,https://www.cubicles.com/product/attract-conference-table-for-office-racetrack/
 292,conference,Cubicles.com,Attract Conference Table Racetrack,racetrack,95,44,29.5,,,no,https://www.cubicles.com/product/attract-conference-table-for-office-racetrack/
 293,conference,Cubicles.com,Attract Conference Table Racetrack,racetrack,120,48,29.5,,,no,https://www.cubicles.com/product/attract-conference-table-for-office-racetrack/
-294,conference,Vari,Executive Conference Table 4x8,not stated,96,48,29,,,no,https://www.vari.com/executive-conference-table-4x8/TBL-EXECCNF8.html
-295,conference,Vari,Executive Conference Table 4x10,not stated,120,48,29,,,no,https://www.vari.com/executive-conference-table-4x10/TBL-EXECCNF10.html
-296,conference,Vari,Executive Conference Table 4x12,not stated,144,48,29,,,no,https://www.vari.com/executive-conference-table-4x12/TBL-EXECCNF12.html
-297,conference,Vari,Conference Table,not stated,71.5,41.25,29,,,no,https://www.vari.com/conference-table/TBL-CNFND.html
-298,conference,Vari,Standing Conference Table,not stated,71.5,41.25,42,,,no,https://www.vari.com/standing-conference-table/TBL-STNDCNFND.html
+294,conference,Vari,Executive Conference Table 4x8,not stated,96,48,29,,8,no,https://www.vari.com/executive-conference-table-4x8/TBL-EXECCNF8.html
+295,conference,Vari,Executive Conference Table 4x10,not stated,120,48,29,,10,no,https://www.vari.com/executive-conference-table-4x10/TBL-EXECCNF10.html
+296,conference,Vari,Executive Conference Table 4x12,not stated,144,48,29,,12,no,https://www.vari.com/executive-conference-table-4x12/TBL-EXECCNF12.html
+297,conference,Vari,Conference Table,not stated,71.5,41.25,29,,6,no,https://www.vari.com/conference-table/TBL-CNFND.html
+298,conference,Vari,Standing Conference Table,not stated,71.5,41.25,42,,6,no,https://www.vari.com/standing-conference-table/TBL-STNDCNFND.html
 299,conference,OfficeAnything,Special-T Aim XL Conference Table,not stated,96,36,29,,,no,https://www.officeanything.com/special-t-aim-xl-conference-table-size-and-finish-options/
 300,conference,OfficeAnything,Special-T Structure Cube Round Conference Table,round,48,48,29,,,no,https://www.officeanything.com/special-t-structure-cube-round-conference-table/
 301,conference,OfficeAnything,Special-T Structure Cube Round Conference Table,round,60,60,29,,,no,https://www.officeanything.com/special-t-structure-cube-round-conference-table/
