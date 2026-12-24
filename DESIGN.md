@@ -16,9 +16,13 @@
 - `art.js` the to-scale line drawings, `below.js` the live plan cards and plan sheet under the planner, `img/rooms` and `img/family` the scale-model pictures.
 - `guides.js` page text, `sizes.js` the other calculators, `build.js` page layout.
 
+- New calculators each have three files: `tools/<id>.js` (the math and drawing), `guides/<page>.js` (the text) and `tests/<id>.js` (known answers). `build.js` picks them up on its own. Drawings can't use negative coordinates.
+- `data/` holds the two original data sets, with a source link on every row. The data pages count from these files.
+- `scripts/pictures/` makes the scale-model pictures (Python with `bpy`). Merge each new size into `img/family/family.json` as [inches wide, px wide, px high].
+
 ## For any agent or bot editing this site
 
-- Edit `guides.js`, `sizes.js`, `build.js` or `style.css`, never the built HTML. Then run `node build.js && node test.js`.
+- Edit `guides/`, `tools/`, `guides.js`, `sizes.js`, `build.js` or `style.css`, never the built HTML. Then run `node build.js && node test.js`.
 - Do not restyle the planner or add banners, badges or pop-ups to it.
 - Pull `main` first. Copies from before Dec 24 2026 hold an old design and must not be pushed back.
 - One owner: the weekly guide sites agent runs this site from the Production OS playbook `guide-sites`.
