@@ -46,12 +46,65 @@
     return w < 30 || l < 48 ? null : { L: l, W: Math.min(w, l < 84 ? 40 : 44), seats: diningSeats(l, 24) };
   }
 
+  // Meeting setups from standard tables. Tables are 6 or 8 ft long; people sit on one side, 18 in deep seminar or 30 in deep banquet tables.
+  const SETUP = { spread: { easy: { 72: 2, 96: 3, edge: 36, back: 48, name: 'comfortable' }, close: { 72: 3, 96: 4, edge: 24, back: 36, name: 'close' } }, front: 72 };
+  /** Fewest tables in a U for n people: b tables across the closed end, a down each side. Of the ways to use that many, the smallest room wins.
+      The opening stays at least 5 ft wide, and the U stays between a little wider than deep and about twice as deep as wide, so everyone can see. */
+  function uSetup(n, T, D, per) {
+    let best = null;
+    for (let b = 1; b <= 40; b++) {
+      if (b * T - 2 * D < 60) continue;
+      const a = Math.max(1, Math.ceil((n / per - b) / 2)), tables = 2 * a + b, L = a * T + D, W = b * T, shape = L / W, off = (L + 120) * (W + 96) * (shape > 2.2 || shape < .6 ? 100 : 1);
+      if (!best || tables < best.tables || (tables === best.tables && off < best.off)) best = { a, b, tables, seats: tables * per, L, W, off };
+    }
+    return best;
+  }
+  const spots = (n, a, len) => Array.from({ length: n }, (_, i) => a + (len * (i + .5)) / n);
+  /** Tables as [x, y, w, h] and chairs as [x, y] centers for a U whose closed end is at the right. */
+  function uShape(u, T, D, per, x, y) {
+    const t = [], c = [], R = x + u.a * T;
+    for (let i = 0; i < u.a; i++) { t.push([x + i * T, y, T, D], [x + i * T, y + u.W - D, T, D]); for (const s of spots(per, x + i * T, T)) c.push([s, y - 12], [s, y + u.W + 12]); }
+    for (let i = 0; i < u.b; i++) { t.push([R, y + i * T, D, T]); for (const s of spots(per, y + i * T, T)) c.push([R + D + 12, s]); }
+    return { t, c };
+  }
+  /** Six ways to fill a room L x W inches, screen on one short wall. 6 ft x 18 in tables except the boardroom and rounds. */
+  function setups(L, W, spread) {
+    const s = SETUP.spread[spread], per = s[72], T = 72, D = 18, k = s.back, F = SETUP.front, out = [];
+    const add = (id, name, t, c, why) => out.push({ id, name, seats: c.length, tables: t.length, t, c, why });
+    { const t = [], c = [], len = Math.min(288, Math.floor((L - 2 * k) / 6) * 6), wide = Math.min(len <= 72 ? 42 : len <= 120 ? 48 : len <= 192 ? 54 : 60, W - 2 * k), e = spread === 'easy' ? 36 : 30;
+      if (len >= 72 && wide >= 36) { const x = (L - len) / 2, y = (W - wide) / 2; t.push([x, y, len, wide]); for (const p of spots(Math.floor(len / e), x, len)) c.push([p, y - 12], [p, y + wide + 12]); c.push([x - 12, W / 2], [x + len + 12, W / 2]); }
+      add('board', 'Boardroom', t, c, 'One table, everyone faces everyone'); }
+    { const a = Math.floor((L - F - k - D) / T), b = Math.floor((W - 2 * k) / T); let r = { t: [], c: [] };
+      if (a >= 1 && b >= 2) r = uShape({ a, b, W: b * T }, T, D, per, F, (W - b * T) / 2);
+      add('u', 'U-shape', r.t, r.c, 'Screen in view, presenter walks in'); }
+    { const a = Math.floor((L - 2 * k - 2 * D) / T), b = Math.floor((W - 2 * k) / T), t = [], c = [];
+      if (a >= 1 && b >= 2) { const x = (L - a * T) / 2, y = (W - b * T) / 2, u = uShape({ a, b, W: b * T }, T, D, per, x, y); t.push(...u.t); c.push(...u.c); for (let i = 0; i < b; i++) { t.push([x - D, y + i * T, D, T]); for (const p of spots(per, y + i * T, T)) c.push([x - D - 12, p]); } }
+      add('square', 'Hollow square', t, c, 'Group talks, no single presenter'); }
+    { const t = [], c = []; let n = 0; while ((n + 1) * T + (n + 1 > 2 ? 48 : 0) + 72 <= W) n++;
+      const rows = Math.floor((L - F) / 60), gap = n > 2 ? 48 : 0, y0 = (W - n * T - gap) / 2, half = Math.ceil(n / 2);
+      for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) { const x = F + r * 60, y = y0 + i * T + (gap && i >= half ? gap : 0); t.push([x, y, D, T]); for (const p of spots(per, y, T)) c.push([x + D + 12, p]); }
+      add('class', 'Classroom', t, c, 'Notes and laptops, facing front'); }
+    { const c = [], rows = Math.max(0, Math.floor((L - F - 36) / 36)); let n = Math.max(0, Math.floor((W - 72) / 22)), gap = 0; if (n > 14) { gap = 48; n = Math.floor((W - 72 - 48) / 22); }
+      const y0 = (W - n * 22 - gap) / 2, half = Math.ceil(n / 2);
+      for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) c.push([F + r * 36 + 18, y0 + i * 22 + 11 + (gap && i >= half ? gap : 0)]);
+      add('theater', 'Theater', [], c, 'Most people, no tables'); }
+    { const pitch = spread === 'easy' ? 120 : 108, fitN = (x) => Math.max(0, Math.floor((x - 2 * k - 60) / pitch) + 1), nx = fitN(L), ny = fitN(W), t = [], c = [];
+      if (nx && ny) for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = L / 2 + (i - (nx - 1) / 2) * pitch, y = W / 2 + (j - (ny - 1) / 2) * pitch; t.push([x, y, 30]); for (let q = 0; q < 8; q++) c.push([x + 42 * Math.cos((Math.PI * (q + .5)) / 4), y + 42 * Math.sin((Math.PI * (q + .5)) / 4)]); }
+      add('rounds', '60 in rounds', t, c, 'Meals and small-group work'); }
+    return out;
+  }
+
   /** To-scale plan of a table in a room. */
   function plan(room, table, label) {
     const k = 560 / Math.max(room.L, room.W * 1.4), w = room.L * k, h = room.W * k, n = (x) => x.toFixed(1), over = table.L > room.L || table.W > room.W;
     const tl = table.L * k, tw = table.W * k, x = 40 + (w - tl) / 2, y = 34 + (h - tw) / 2;
     const top = table.round ? `<circle cx="${n(40 + w / 2)}" cy="${n(34 + h / 2)}" r="${n(tl / 2)}" class="tbl"/>` : `<rect x="${n(x)}" y="${n(y)}" width="${n(tl)}" height="${n(tw)}" class="tbl"/>`;
     return `<div class="plan sz-plan"><svg viewBox="0 0 ${n(w + 80)} ${n(h + 68)}" role="img" aria-label="${label}: room ${ft(room.L)} by ${ft(room.W)}, table ${ft(table.L)}${table.round ? ' round' : ' by ' + ft(table.W)}"><rect x="40" y="34" width="${n(w)}" height="${n(h)}" class="room${over ? ' over' : ''}" stroke-width="2"/>${top}<text x="${n(40 + w / 2)}" y="22" text-anchor="middle" font-size="12">${ft(room.L)}</text><text x="${n(40 + w / 2)}" y="${n(h + 58)}" text-anchor="middle" font-size="12">${label}</text><text x="24" y="${n(34 + h / 2)}" text-anchor="middle" font-size="12" transform="rotate(-90 24 ${n(34 + h / 2)})">${ft(room.W)}</text></svg></div>`;
+  }
+  /** To-scale plan of tables and chairs in a room, screen on the left wall. */
+  function roomPlan(L, W, t, c, label) {
+    const n = (x) => String(Math.round(x)), m = Math.max(L, W) / 60;
+    return `<svg viewBox="0 0 ${n(L + 2 * m)} ${n(W + 2 * m)}" role="img" aria-label="${label}"><g transform="translate(${n(m)} ${n(m)})"><rect width="${n(L)}" height="${n(W)}" class="floor" stroke-width="${n(m / 2)}"/><rect x="0" y="${n(W / 2 - 42)}" width="${n(m)}" height="84" class="screen"/>${c.map(([x, y]) => `<rect x="${n(x - 9)}" y="${n(y - 9)}" width="18" height="18" rx="5" class="seat"/>`).join('')}${t.map((r) => r.length === 3 ? `<circle cx="${n(r[0])}" cy="${n(r[1])}" r="${r[2]}" class="tbl"/>` : `<rect x="${n(r[0])}" y="${n(r[1])}" width="${n(r[2])}" height="${n(r[3])}" class="tbl edge"/>`).join('')}</g></svg>`;
   }
   const num = (k, label, value, min, max, unit = 'in') => ({ k, label, value, min, max, unit });
   const opt = (k, label, value, items) => ({ k, label, value, items });
@@ -128,24 +181,41 @@
         if (!t) return { say: 'A full table is too tight here. Try a small round, or push one side against a wall or bench.', bad: true, stats: [['Largest table', 'None', 'With this much space around it'], ['Try', '36 in round', 'Seats up to 4'], ['Needs', '9 ft square', '36 in clear all around']] };
         return { say: `The room takes a table up to ${ft(t.L)} long, which seats ${t.seats}.`, stats: [['Largest table', `${ft(t.L)} × ${t.W} in`, t.L >= 180 ? 'We stop at 15 ft' : 'Rounded down to 6 in'], ['Seats', String(t.seats), 'At 24 in each'], ['Behind chairs', v.c + ' in', 'Table edge to wall or sideboard']], plan: plan(room, t, 'Largest table in your room') };
       } },
+    ushape: {
+      title: 'Set up a U', fields: [num('n', 'People', 16, 4, 60, ''), opt('t', 'Table length', '72', [['72', '6 ft'], ['96', '8 ft']]), opt('d', 'Table depth', '18', [['18', '18 in seminar'], ['30', '30 in banquet']]), opt('s', 'Seating', 'easy', [['easy', 'Comfortable'], ['close', 'Close']])],
+      calc(v) {
+        const T = +v.t, D = +v.d, s = SETUP.spread[v.s], u = uSetup(v.n, T, D, s[T]), L = u.L + SETUP.front + s.back, W = u.W + 2 * s.back, g = uShape(u, T, D, s[T], SETUP.front, s.back);
+        return { say: `${u.tables} tables: ${u.b} across the closed end and ${u.a} down each side.`, stats: [['Seats', String(u.seats), `${s[T]} at each table`], ['Tables', String(u.tables), `${T / 12} ft × ${D} in`], ['Room', `${Math.ceil(L / 12)} × ${Math.ceil(W / 12)} ft`, `${s.back} in from table edge to wall`]], plan: `<div class="plan sz-plan">${roomPlan(L, W, g.t, g.c, `U-shape for ${u.seats} people in a room ${ft(L)} by ${ft(W)}`)}</div>` };
+      } },
+    layouts: {
+      title: 'What fits your room?', fields: [num('rl', 'Room length', 30, 10, 60, 'ft'), num('rw', 'Room width', 24, 10, 60, 'ft'), opt('s', 'Seating', 'easy', [['easy', 'Comfortable'], ['close', 'Close']])],
+      calc(v) {
+        const r = feet(v), all = setups(r.L, r.W, v.s), top = all.filter((x) => x.id !== 'theater').sort((a, b) => b.seats - a.seats)[0], any = all.some((x) => x.seats);
+        return { say: any ? `${ft(r.L)} × ${ft(r.W)}: ${all.find((x) => x.id === 'theater').seats} in theater rows${top.seats ? `, or up to ${top.seats} at tables` : ''}.` : 'Too small for these setups.', bad: !any, stats: [], plan: `<ul class="setups">${all.map((x) => `<li>${roomPlan(r.L, r.W, x.t, x.c, `${x.name} in a room ${ft(r.L)} by ${ft(r.W)}, ${x.seats} seats`)}<b>${x.name}</b><span class="n">${x.seats ? x.seats + ' seats' : 'Does not fit'}</span><span>${x.why}</span></li>`).join('')}</ul>` };
+      } },
   };
   const defaults = (id) => Object.fromEntries(TOOLS[id].fields.map((f) => [f.k, f.value]));
   function results(id, v) {
     const r = TOOLS[id].calc(v);
-    return `<p class="${r.bad ? 'warn' : 'summary'}">${r.say}</p><div class="result sz-result">${r.stats.map(([a, b, c]) => `<div class="stat"><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('')}</div>${r.plan || ''}`;
+    return `<p class="${r.bad ? 'warn' : 'summary'}">${r.say}</p>${r.stats.length ? `<div class="result sz-result">${r.stats.map(([a, b, c]) => `<div class="stat"><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('')}</div>` : ''}${r.plan || ''}`;
   }
   function widget(id) {
     const t = TOOLS[id];
     const f = t.fields.map((x) => x.items
       ? `<fieldset data-k="${x.k}"><legend>${x.label}</legend><div class="opts-row">${x.items.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === x.value}">${l}</button>`).join('')}</div></fieldset>`
       : `<div class="field"${x.only ? ` data-only="${x.only}"` : ''}><label for="sz-${id}-${x.k}">${x.label}${x.unit ? ` <span>${x.unit}</span>` : ''}</label><input type="number" inputmode="decimal" id="sz-${id}-${x.k}" data-k="${x.k}" value="${x.value}" min="${x.min}" max="${x.max}"></div>`).join('');
-    return `<section class="sizer" data-tool="${id}" aria-label="${t.title}"><div class="controls"><h2>${t.title}</h2>${f}</div><div class="output" aria-live="polite">${results(id, defaults(id))}</div></section>`;
+    return `<section class="sizer" data-tool="${id}" aria-label="${t.title}"><div class="controls"><h2>${t.title}</h2>${f}<button type="button" class="copycode">Copy code for your site</button></div><div class="output" aria-live="polite">${results(id, defaults(id))}</div></section>`;
   }
-  const api = { ft, POOL, PONG, PONG_ROOM, EVENT, poolRoom, desk, diningLength, diningSeats, roundSeats, roundFor, eventArea, cloth, rug, diningRoom, TOOLS, defaults, results, widget };
+  const api = { ft, POOL, PONG, PONG_ROOM, EVENT, poolRoom, desk, diningLength, diningSeats, roundSeats, roundFor, eventArea, cloth, rug, diningRoom, uSetup, setups, TOOLS, defaults, results, widget };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   root.TABLESIZER_SIZES = api;
   document.querySelectorAll('.sizer').forEach((el) => {
     const id = el.dataset.tool, v = defaults(id), out = el.querySelector('.output'); let timer;
+    const code = el.querySelector('.copycode');
+    if (code) code.addEventListener('click', async () => {
+      const say = (t) => { code.textContent = t; setTimeout(() => { code.textContent = 'Copy code for your site'; }, 2500); };
+      try { await navigator.clipboard.writeText(`<iframe src="https://tablesizer.com/embed/${id}.html" title="${TOOLS[id].title}" width="100%" height="${id === 'layouts' ? 900 : 760}" style="border:0" loading="lazy"></iframe>`); say('Code copied'); if (root.tsTrack) root.tsTrack('embed_copied', { tool: id }); } catch { say('Copying is blocked here'); }
+    });
     const draw = () => {
       el.querySelectorAll('[data-only]').forEach((x) => { x.hidden = x.dataset.only !== v.shape; });
       out.innerHTML = results(id, v);
