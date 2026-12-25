@@ -194,6 +194,10 @@
         return { say: any ? `${ft(r.L)} × ${ft(r.W)}: ${all.find((x) => x.id === 'theater').seats} in theater rows${top.seats ? `, or up to ${top.seats} at tables` : ''}.` : 'Too small for these setups.', bad: !any, stats: [], plan: `<ul class="setups">${all.map((x) => `<li>${roomPlan(r.L, r.W, x.t, x.c, `${x.name} in a room ${ft(r.L)} by ${ft(r.W)}, ${x.seats} seats`)}<b>${x.name}</b><span class="n">${x.seats ? x.seats + ' seats' : 'Does not fit'}</span><span>${x.why}</span></li>`).join('')}</ul>` };
       } },
   };
+  // Calculators that live in their own file: tools/<id>.js. Each gets the helpers below and gives back a TOOLS entry.
+  const H = { ft, half, up6, cm, num, opt, plan, roomPlan, spots, fits, feet, cloth, rug, diningLength, diningSeats, roundSeats, roundFor, eventArea, EVENT, RUGS };
+  if (typeof module !== 'undefined' && module.exports) { const fs = require('fs'), dir = __dirname + '/tools'; for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.js')).sort()) TOOLS[f.slice(0, -3)] = require(dir + '/' + f)(H); }
+  else for (const [id, make] of root.TABLESIZER_TOOLS || []) TOOLS[id] = make(H);
   const defaults = (id) => Object.fromEntries(TOOLS[id].fields.map((f) => [f.k, f.value]));
   function results(id, v) {
     const r = TOOLS[id].calc(v);
@@ -203,7 +207,7 @@
     const t = TOOLS[id];
     const f = t.fields.map((x) => x.items
       ? `<fieldset data-k="${x.k}"><legend>${x.label}</legend><div class="opts-row">${x.items.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === x.value}">${l}</button>`).join('')}</div></fieldset>`
-      : `<div class="field"${x.only ? ` data-only="${x.only}"` : ''}><label for="sz-${id}-${x.k}">${x.label}${x.unit ? ` <span>${x.unit}</span>` : ''}</label><input type="number" inputmode="decimal" id="sz-${id}-${x.k}" data-k="${x.k}" value="${x.value}" min="${x.min}" max="${x.max}"></div>`).join('');
+      : `<div class="field"${x.only ? ` data-only="${x.only}"${x.only.split(' ').includes(defaults(id).shape) ? '' : ' hidden'}` : ''}><label for="sz-${id}-${x.k}">${x.label}${x.unit ? ` <span>${x.unit}</span>` : ''}</label><input type="number" inputmode="decimal" id="sz-${id}-${x.k}" data-k="${x.k}" value="${x.value}" min="${x.min}" max="${x.max}"></div>`).join('');
     return `<section class="sizer" data-tool="${id}" aria-label="${t.title}"><div class="controls"><h2>${t.title}</h2>${f}<button type="button" class="copycode">Copy code for your site</button></div><div class="output" aria-live="polite">${results(id, defaults(id))}</div></section>`;
   }
   const api = { ft, POOL, PONG, PONG_ROOM, EVENT, poolRoom, desk, diningLength, diningSeats, roundSeats, roundFor, eventArea, cloth, rug, diningRoom, uSetup, setups, TOOLS, defaults, results, widget };
@@ -217,7 +221,7 @@
       try { await navigator.clipboard.writeText(`<iframe src="https://tablesizer.com/embed/${id}.html" title="${TOOLS[id].title}" width="100%" height="${id === 'layouts' ? 900 : 760}" style="border:0" loading="lazy"></iframe>`); say('Code copied'); if (root.tsTrack) root.tsTrack('embed_copied', { tool: id }); } catch { say('Copying is blocked here'); }
     });
     const draw = () => {
-      el.querySelectorAll('[data-only]').forEach((x) => { x.hidden = x.dataset.only !== v.shape; });
+      el.querySelectorAll('[data-only]').forEach((x) => { x.hidden = !x.dataset.only.split(' ').includes(v.shape); });
       out.innerHTML = results(id, v);
       clearTimeout(timer); timer = setTimeout(() => root.tsTrack && root.tsTrack('sizer_used', { tool: id }), 1500);
     };
