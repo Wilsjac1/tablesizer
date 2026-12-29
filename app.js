@@ -41,10 +41,12 @@ function solve(S){
 function door(S){var m=/^([0-3])\.(-?\d+)\.(-?1)$/.exec(S.door);if(!m)return null;var w=+m[1],len=w%2?S.w:S.l,lim=len/2-22;return{wall:w,at:Math.max(-lim,Math.min(lim,+m[2])),hinge:+m[3],w:36}}
 
 /* ---------- changing things ---------- */
-var past=[],next=[],R=null,ears=[],held=null;
+var past=[],next=[],R=null,ears=[],held=null,flip=null; // flip = the one room side just typed that made length and width trade places
 function set(patch,live){ // live = still dragging: one undo step for the whole drag
- var before=JSON.stringify(S);if(!held)held=before;Object.keys(patch).forEach(function(k){S[k]=patch[k]});
- S.l=Math.min(720,Math.max(96,S.l));S.w=Math.min(720,Math.max(96,S.w));if(!live&&S.w>S.l){var x=S.l;S.l=S.w;S.w=x}
+ var before=JSON.stringify(S);if(!held)held=before;var one='l' in patch!==('w' in patch)?('l' in patch?'l':'w'):'';
+ if(!live&&flip&&one&&one!==flip.k&&S.l===flip.l&&S.w===flip.w)S[flip.k]=flip.v; // the other side was typed next: keep the first number
+ Object.keys(patch).forEach(function(k){S[k]=patch[k]});
+ S.l=Math.min(720,Math.max(96,S.l));S.w=Math.min(720,Math.max(96,S.w));if(!live){flip=null;if(S.w>S.l){var x=S.l;S.l=S.w;S.w=x;if(one)flip={k:one,v:one==='l'?S.w:S.l,l:S.l,w:S.w}}}
  if(!live){if(held!==JSON.stringify(S)){past.push(held);if(past.length>80)past.shift();next=[]}held=null}go(live)}
 function step(a,b){if(!a.length)return;b.push(JSON.stringify(S));S=JSON.parse(a.pop());api.S=S;go()}
 var _pt;function track(n,d){clearTimeout(_pt);_pt=setTimeout(function(){var tries=0;(function go2(){if(window.tsTrack)window.tsTrack(n,d||{shape:S.sh,seats:S.n,room_in:[S.l,S.w]});else if(++tries<20)setTimeout(go2,500)})()},900)}
