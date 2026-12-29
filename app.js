@@ -33,7 +33,7 @@ function solve(S){
  Object.keys(clear).forEach(function(k){clear[k]=Math.round(clear[k]*10)/10;if(sat[k]&&clear[k]<low){low=clear[k];side=k}});
  var seats=chairs.length,used=seats;
  if(!S.tl&&S.n&&!r.fits){var need=TP.tableFor(S.sh,S.n,S.s),nf=TP.footprint(S.sh,need),gl=Math.ceil((nf.x+2*S.c+cz)/12)*12,gw=Math.ceil((nf.y+2*S.c)/12)*12;
-  notes.push({bad:1,text:S.n+' seats need a '+fmt(need.L)+' '+short(S.sh)+' table. This room takes '+(r.max?r.max.seats:'fewer')+'.',fix:'Grow the room to '+fmt(Math.max(RL,gl,gw))+' × '+fmt(Math.max(RW,Math.min(gl,gw))),set:{l:Math.max(RL,gl,gw),w:Math.max(RW,Math.min(gl,gw)),ox:0,oy:0}})}
+  notes.push({bad:1,text:S.n+' seats need '+(/^(8|11|18)(?!\d)/.test(fmt(need.L))?'an ':'a ')+fmt(need.L)+' '+short(S.sh)+' table. This room takes '+(r.max?r.max.seats:'fewer')+'.',fix:'Grow the room to '+fmt(Math.max(RL,gl,gw))+' × '+fmt(Math.max(RW,Math.min(gl,gw))),set:{l:Math.max(RL,gl,gw),w:Math.max(RW,Math.min(gl,gw)),ox:0,oy:0}})}
  if(low<S.c-.6)notes.push({bad:low<30,text:'Only '+fmt(low)+' from the table to the '+({left:S.wall?'credenza':'left wall',right:'right wall',back:'back wall',front:'front wall'})[side]+'. '+(low<30?'Chairs cannot pull out.':'Chairs pull out, but nobody can pass.'),fix:S.ox||S.oy?'Center the table':S.tl?'Fit the table to the room':'',set:S.ox||S.oy?{ox:0,oy:0}:{tl:0,tw:0,n:0}});
  var d=door(S);if(d){var c=Math.cos,q=[[0,-1],[1,0],[0,1],[-1,0]][d.wall],cx=d.wall%2?q[0]*RL/2:(d.wall===0?d.at:-d.at),czz=d.wall%2?(d.wall===1?d.at:-d.at):q[1]*RW/2,ix=cx-q[0]*18,iz=czz-q[1]*18;
   if(chairs.some(function(h){return Math.abs(at[0]+h.x-ix)<31&&Math.abs(at[1]+h.y-iz)<31}))notes.push({text:'The door swings into a chair.',fix:'Swing it the other way',set:{door:d.wall+'.'+d.at+'.'+(-d.hinge)}});}
