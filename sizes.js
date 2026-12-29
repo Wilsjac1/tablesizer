@@ -201,7 +201,7 @@
   const defaults = (id) => Object.fromEntries(TOOLS[id].fields.map((f) => [f.k, f.value]));
   function results(id, v) {
     const r = TOOLS[id].calc(v);
-    return `<p class="${r.bad ? 'warn' : 'summary'}">${r.say}</p>${r.stats.length ? `<div class="result sz-result">${r.stats.map(([a, b, c]) => `<div class="stat"><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('')}</div>` : ''}${r.plan || ''}`;
+    return `<p class="${r.bad ? 'warn' : 'summary'}">${r.say.replace(/\b([Aa]) (?=(8\d{0,2}|11|18)(?!\d))/g, '$1n ')}</p>${r.stats.length ? `<div class="result sz-result">${r.stats.map(([a, b, c]) => `<div class="stat"><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('')}</div>` : ''}${r.plan || ''}`;
   }
   function widget(id) {
     const t = TOOLS[id];
