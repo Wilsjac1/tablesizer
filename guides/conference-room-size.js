@@ -1,7 +1,7 @@
 module.exports = ({ S, ft, a, table, list, SRC, ART }) => {
   const T = S.TOOLS.meetroom, size = (o) => T.size({ ...S.defaults('meetroom'), ...o }), rm = (r) => `${r.RL} × ${r.RW} ft`;
   const per = (n, r) => Math.round(r.RL * r.RW / n), top = (r) => r.t.round ? `${r.t.L} in round` : `${ft(r.t.L)} × ${r.t.W} in`;
-  const six = size({ n: 6 }), ten = size({ n: 10 }), twelve = size({ n: 12 }), tight = size({ n: 10, sp: '30' }), twenty = size({ n: 20 }), hud = size({ n: 4, type: 'huddle', sp: '30' });
+  const six = size({ n: 6 }), ten = size({ n: 10 }), twelve = size({ n: 12 }), tight = size({ n: 10, sp: '30' }), twenty = size({ n: 20 }), hud = size({ n: 4, type: 'huddle' });
   const cu = a('https://www.colorado.edu/space-optimization/media/24', 'University of Colorado Boulder'), uw = a('https://facilities.uw.edu/files/media/uwf-ds-space-guidelines.pdf', 'University of Washington'), va = a('https://dgs.virginia.gov/globalassets/business-units/bcom/documents/deb-notices/2009-05-01-deb-notice-050109-guidelines-for-space-planning.pdf', 'State of Virginia'), mi = a('https://umaec.umich.edu/desguide/5.0-SBA/SBA5.18.pdf', 'University of Michigan'), pd = a('https://www.custom-conference-tables.com/about-tables/size-seating-guide/number-of-seats/', 'Paul Downs seating guide'), os = a('https://www.officesimpli.com/pages/conference-table-size-calculator', 'OfficeSimpli');
   // Plan of a 10 person room: clear space, table, clear space, in both directions.
   const { v, h, set, svg } = ART, L = ten.L, W = ten.W, x = 18, y = 44;
